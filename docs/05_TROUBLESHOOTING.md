@@ -24,7 +24,7 @@
 | `환경 변수 LOG_ARCHIVE_MONTHS(N) × 28일이 LOG_RETENTION_DAYS(M)보다 짧습니다` (기동 거부) | 월 테이블 보관이 운영 보관보다 짧다 | `LOG_ARCHIVE_MONTHS`를 늘리거나 `LOG_RETENTION_DAYS`를 줄인다 |
 | `환경 변수 DELIVERY_INTERVAL_MS·DELIVERY_STALL_SEC·DELIVERY_BACKLOG_MAX은(는) 1 이상이어야 합니다` (기동 거부) | 보상 전달 잡 설정을 0 이하로 넣었다 | 1 이상으로 설정. 경고를 끄는 설정은 없다 |
 | `worker startup failed` | 워커가 기동 시 랭킹 정의를 읽지 못했다 | DB 연결과 `SP_LIST_RANKING_DEFINITION` 적용 여부 확인. 워커가 없으면 새 시즌 센티넬이 생기지 않아 조회가 계속 2007이다 |
-| `no active api credential — all requests will be rejected` | 활성 API 키가 없다 | `npm run credential -- create <이름> <권한>` |
+| `no active api credential — all requests will be rejected` | 활성 API 키가 없다 | `node dist/apikey.js create <이름> <권한>` |
 | `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER` (1419, migrate가 `CREATE FUNCTION`에서 멈춤) | binlog가 켜진 MySQL에서 `log_bin_trust_function_creators = 0` | root로 `SET PERSIST log_bin_trust_function_creators = 1;` 후 다시 migrate ([D-80](02_DECISIONS.md#d-80)) |
 | `ER_NO_SUCH_USER` (1449, 모든 SP 호출 실패) | SP DEFINER인 migrate 계정이 지워졌거나 호스트가 바뀌었다 | 같은 이름·호스트로 migrate 계정과 권한을 다시 만든다 ([09_OPERATIONS 2](09_OPERATIONS.md#2-패키지와-설치)) |
 | `admin listening ... (ADMIN_ORIGINS empty: browser writes are rejected)` | 허용 Origin이 비어 있다 | 운영 화면 주소를 `ADMIN_ORIGINS`에 넣는다. curl·CLI처럼 Origin이 없는 호출은 그대로 된다 |
@@ -107,7 +107,7 @@
 | result / HTTP | 의미 | GM 조치 |
 |---|---|---|
 | 1401 / 401 | 아이디 또는 비밀번호가 틀림. 없는 아이디·사용중지 계정도 같다. 비밀번호 변경에서는 현재 비밀번호가 틀림 | 다시 입력. 연속 5회면 잠긴다 |
-| 1402 / 423 | 연속 5회 실패로 15분 잠김. 잠긴 동안은 맞는 비밀번호도 거부(비밀번호 변경 포함) | 15분 뒤 재시도, 또는 admin이 `unlock`. 모든 admin이 잠기면 `npm run admin -- reset-password --login-id <아이디>` |
+| 1402 / 423 | 연속 5회 실패로 15분 잠김. 잠긴 동안은 맞는 비밀번호도 거부(비밀번호 변경 포함) | 15분 뒤 재시도, 또는 admin이 `unlock`. 모든 admin이 잠기면 `node dist/adminctl.js reset-password --login-id <아이디>` |
 | 1403 / 403 | 초기 비밀번호 상태 | `POST /admin/v1/auth/password`로 먼저 바꾼다 |
 | 1404 / 404 | 없는 계정 ID | ID 확인 |
 | 1405 / 403 | SP가 요청자 역할을 다시 확인해 거부 (사용중지·역할 부족) | 정상 경로에서는 2003이 먼저 난다. 이 코드가 보이면 앱의 역할 확인 누락을 조사 |

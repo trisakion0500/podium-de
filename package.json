@@ -8,7 +8,8 @@
     },
     "scripts": {
         "prepare": "husky",
-        "build": "tsc",
+        "build": "tsc && tsc -p web && vite build web",
+        "dev:web": "vite web",
         "package": "node scripts/package.mjs",
         "package:offline": "node scripts/package.mjs --offline",
         "migrate": "node dist/migrate.js",
@@ -20,6 +21,7 @@
         "credential": "node dist/apikey.js"
     },
     "dependencies": {
+        "@fastify/static": "10.1.12",
         "@fastify/swagger": "9.9.1",
         "@fastify/swagger-ui": "6.1.1",
         "ajv": "8.20.0",
@@ -30,7 +32,13 @@
     },
     "devDependencies": {
         "@types/node": "22.20.4",
+        "@types/react": "19.3.3",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "6.3.0",
         "husky": "9.1.7",
-        "typescript": "7.0.2"
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "typescript": "7.0.2",
+        "vite": "8.4.0"
     }
 }

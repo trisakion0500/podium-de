@@ -176,6 +176,7 @@ podiumDE/
 │   ├── api/             # 게임 서버용 API: 인증, 제출, 순위 조회, 결과·보상
 │   ├── admin/           # 관리 API: 세션·역할, 계정, 랭킹 등록·수정, 제재, 감사 로그
 │   └── worker/          # 워커 잡: 스케줄러, 자가 복구, 정산, 보상 전달, 백업 분리, 로그 정리
+├── web/                 # 운영 웹(React+Vite, 관리 API가 제공, D-85)
 ├── database/            # 메인 DB: tables(버전 마이그레이션), functions·procedures(반복 마이그레이션), TABLE_LOCK_ORDER.md
 ├── database_log/        # 로그 DB(podium_de_log), database/와 같은 규칙
 ├── config/log4js.json   # 로깅 설정(재빌드 없이 파일만 수정하면 반영)
@@ -194,10 +195,10 @@ podiumDE/
 ```bash
 npm install
 cp .env.example .env    # DB 접속 정보(앱·migrate 계정) 채우기
-npm run build           # TypeScript 컴파일(dist/)
+npm run build           # TypeScript 컴파일(dist/), 운영 웹 빌드(dist/web/)
 npm run migrate         # 테이블·SP 적용
-npm run admin -- create --login-id <아이디> --name <이름>   # 첫 관리 계정
-npm run credential -- create <이름> write,read,reward      # 게임 서버용 API 키
+node dist/adminctl.js create --login-id <아이디> --name <이름>   # 첫 관리 계정
+node dist/apikey.js create <이름> write,read,reward             # 게임 서버용 API 키
 ```
 
 MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 먼저 만들어 둔다. 상세 절차는
@@ -214,7 +215,7 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
 |---|---|---|
 | `npm run start:api` | API | 게임 서버의 S2S 요청(제출, 순위 조회, 보상 목록·ack) |
 | `npm run start:worker` | 워커 | 스케줄러, 리컨실러, 정산, 보상 전달, 아카이브 |
-| `npm run start:admin` | 관리 API | GM 계정·세션 쿠키 인증 관리 기능 |
+| `npm run start:admin` | 관리 API | GM 계정·세션 쿠키 인증 관리 기능, 운영 웹 제공 |
 
 권장 대수, 배포(중단 패치·롤링), `npm run upgrade`, migrate 거부 대응, 마이그레이션 규칙은
 [`docs/09_OPERATIONS.md`](docs/09_OPERATIONS.md)에 있다.
@@ -268,7 +269,12 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
   - ✅ Anti-cheat — 소프트 탐지 4규칙(리컨실러 Redis 기준선, 거부는 제출 SP), 시즌·멤버·규칙당 1회 적재 ([D-76](docs/02_DECISIONS.md#d-76), [D-77](docs/02_DECISIONS.md#d-77), [D-83](docs/02_DECISIONS.md#d-83))
   - ✅ 정리 — `reward_held` 조건 제거(SP, 회귀 테스트, 03_DEV_SETUP 문구) ([D-77](docs/02_DECISIONS.md#d-77))
   - ✅ 설치 패키징 — 빌드된 tarball(`npm run package`), 서버는 `npm ci --omit=dev`만, 폐쇄망용 `package:offline`(`node_modules` 포함), 설치 요구사항·DEFINER 계정 경고 ([D-84](docs/02_DECISIONS.md#d-84))
-- ⬜ 7단계: 운영 웹 프론트엔드 (보상 공백 표시 포함, [D-69](docs/02_DECISIONS.md#d-69))
+- ⬜ 7단계: 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](docs/02_DECISIONS.md#d-85))
+  - ✅ 로그인·셸 — 관리 API가 `dist/web/` 제공(화면 내 경로는 `index.html`), 로그인, 초기 비밀번호 변경 강제, 역할별 메뉴, 비밀번호 변경·로그아웃
+  - ⬜ 랭킹
+  - ⬜ 검수·전달 (보상 공백 표시, [D-69](docs/02_DECISIONS.md#d-69))
+  - ⬜ 제재
+  - ⬜ 계정·감사 로그
 
 ---
 

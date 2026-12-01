@@ -2372,6 +2372,21 @@ async function adminScenarios() {
         && failRows >= 10 && cliRows >= 2 && updateRow?.b?.status === 1 && updateRow?.a?.status === 2
         && !auditText.includes('root-password-0001') && !auditText.includes(opInitial),
         `(${[...actions].join(',')}, 실패 ${failRows}, CLI ${cliRows})`);
+
+    // 운영 웹(D-85): 관리 API가 dist/web을 같은 출처로 준다. 화면 내 경로는 index.html, API 경로의 없는 주소는 2004 JSON.
+    const page = async (p) => {
+        const res = await fetch(`${ADMIN_BASE}${p}`);
+        const sec = (res.headers.get('content-security-policy') ?? '').includes("frame-ancestors 'none'") && res.headers.get('x-frame-options') === 'DENY';
+        return { status: res.status, type: res.headers.get('content-type') ?? '', text: await res.text(), sec };
+    };
+    const [home, deep, apiMiss] = [await page('/'), await page('/rankings/12'), await page('/admin/v1/nope')];
+    const asset = /src="(\/assets\/[^"]+\.js)"/.exec(home.text)?.[1];
+    const js = asset ? await page(asset) : { status: 0, type: '', sec: false };
+    check('G16 운영 웹: /와 화면 내 경로는 index.html, 번들 JS, 보안 헤더(CSP·X-Frame-Options), API 경로 404는 2004',
+        home.status === 200 && home.type.startsWith('text/html') && home.text.includes('id="root"') && deep.status === 200 && deep.text === home.text
+        && home.sec && deep.sec && js.sec
+        && js.status === 200 && js.type.includes('javascript') && apiMiss.status === 404 && JSON.parse(apiMiss.text).result === 2004,
+        `(${home.status}, ${deep.status}, ${js.status}, ${apiMiss.status})`);
 }
 
 /**

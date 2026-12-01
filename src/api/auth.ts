@@ -61,7 +61,7 @@ async function load(pool: Pool): Promise<number> {
 export async function startCredentialRefresh(pool: Pool, intervalMs = REFRESH_INTERVAL_MS): Promise<() => void> {
     const { count, stop } = await startPeriodicLoad('api credentials', () => load(pool), intervalMs, 'revocations are not applied');
     if (count === 0)
-        logger.warn('no active api credential — all requests will be rejected (npm run credential -- create)');
+        logger.warn('no active api credential — all requests will be rejected (node dist/apikey.js create)');
     return stop;
 }
 

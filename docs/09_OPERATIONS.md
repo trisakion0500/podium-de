@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `npm run start:api` | API | 게임 서버의 S2S 요청(제출, 순위 조회) | 2 (목표 피크 460건/초 기준 N+1, [07_K6_LOAD_TEST 1.2](07_K6_LOAD_TEST.md)) |
 | `npm run start:worker` | 워커 | 스케줄러, 리컨실러, 정산, 보상 전달, 아카이브 | 2 (장애 대비, 아래 배포 절 참고) |
-| `npm run start:admin` | 관리 API | GM 계정·세션 쿠키 인증 관리 기능 | 1 |
+| `npm run start:admin` | 관리 API | GM 계정·세션 쿠키 인증 관리 기능, 운영 웹 제공([D-85](02_DECISIONS.md#d-85)) | 1 |
 
 MySQL 메인, MySQL 로그 DB, Redis는 이 저장소 밖에서 따로 운영하는 인프라다.
 
@@ -48,7 +48,7 @@ API와 워커 대수는 따로 정한다. API는 처리량에 맞춰 늘린다. 
 
 | 내용 | 용도 |
 |---|---|
-| `dist/` | 실행 파일 |
+| `dist/` | 실행 파일, 운영 웹(`dist/web/`) |
 | `database/`, `database_log/` | 마이그레이션 파일 |
 | `config/log4js.json` | 로깅 설정 |
 | `package.json`, `package-lock.json` | 버전, 의존성 고정 |
@@ -121,8 +121,8 @@ mkdir podium && tar -xzf podium-de-<version>.tgz -C podium && cd podium
 npm ci --omit=dev --ignore-scripts   # prepare(husky)를 건너뛴다
 cp .env.example .env                 # 또는 프로세스 환경 변수로 주입(.env는 있으면 읽는다)
 npm run migrate
-npm run admin -- create --login-id <아이디> --name <이름>
-npm run credential -- create <이름> write,read,reward
+node dist/adminctl.js create --login-id <아이디> --name <이름>
+node dist/apikey.js create <이름> write,read,reward
 # pm2 등록은 4절 설정 예시, 확인은 GET /health
 ```
 

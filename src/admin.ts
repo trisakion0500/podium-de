@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import fastifyStatic from '@fastify/static';
 import { registerAccountRoutes } from './admin/accounts.js';
 import { createAuditWriter, registerAuditRoutes } from './admin/audit.js';
 import { registerAuthRoutes } from './admin/auth.js';
@@ -6,9 +9,10 @@ import { registerRankingRoutes } from './admin/rankings.js';
 import { registerReviewRoutes } from './admin/review.js';
 import { originGuard, SESSION_COOKIE } from './admin/session.js';
 import { bootstrap } from './core/bootstrap.js';
-import { ProcessType } from './core/codes.js';
+import { ApiResult, ProcessType } from './core/codes.js';
 import { config } from './core/config.js';
 import { createPool } from './core/db.js';
+import { BusinessException } from './core/errors.js';
 import { logger } from './core/logger.js';
 import { closeRedis, createRedis } from './core/redis.js';
 import { buildServer } from './core/server.js';
@@ -34,6 +38,31 @@ registerAuditRoutes(app, { pool, logPool });
 registerRankingRoutes(app, { pool, audit });
 registerExclusionRoutes(app, { pool, audit, redis });
 registerReviewRoutes(app, { pool, audit });
+
+// 운영 웹(D-85). `npm run build`가 dist/web에 만든다. tsc만 돌린 개발 환경처럼 없으면 API만 연다.
+const webRoot = join(import.meta.dirname, 'web');
+if (existsSync(webRoot)) {
+    // wildcard: false — 기동할 때 있는 파일만 경로로 등록한다. 나머지 경로는 아래에서 index.html(화면 내 경로)로 돌린다.
+    // 화면 응답(정적 파일과 아래 index.html 폴백 모두)에 붙이는 보안 헤더. 번들이 인라인 스크립트·외부 출처를 쓰지 않으므로 'self'만 허용한다.
+    // frame-ancestors·X-Frame-Options: 다른 사이트가 로그인 화면을 iframe으로 덮는 클릭재킹을 막는다.
+    await app.register(fastifyStatic, {
+        root: webRoot,
+        wildcard: false,
+        setHeaders: (reply) => {
+            reply.header('Content-Security-Policy', "default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+            reply.header('X-Frame-Options', 'DENY');
+            reply.header('X-Content-Type-Options', 'nosniff');
+        },
+    });
+    app.get('/*', { schema: { hide: true } }, async (req, reply) => {
+        // API·문서 경로의 없는 주소는 화면이 아니라 2004 JSON이다.
+        if (req.url.startsWith('/admin/') || req.url.startsWith('/docs'))
+            throw new BusinessException(ApiResult.NOT_FOUND);
+        return reply.sendFile('index.html');
+    });
+} else {
+    logger.info(`admin web not built (${webRoot}), serving API only`);
+}
 
 // 새 요청 수신을 멈추고 진행 중 요청이 끝날 때까지 기다린 뒤, 남은 감사 로그를 적재하고 Redis와 로그 DB 풀을 닫는다.
 const shutdown = onShutdown(async () => {

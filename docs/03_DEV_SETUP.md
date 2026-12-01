@@ -118,22 +118,29 @@ Redis 접속은 `REDIS_URL`, `REDIS_PASSWORD`에 채운다. 다른 서비스와 
 ## 4.2 빌드, 마이그레이션, 실행
 
 ```bash
-npm run build          # tsc → dist/
+npm run build          # tsc → dist/, 운영 웹 타입 검사·빌드 → dist/web/
 npm run migrate        # 테이블·SP 적용 (migrate 계정)
 npm run start:api      # API 실행 (http://localhost:3000, API_PORT로 변경 가능)
                        # API_DOCS=1이면 http://localhost:3000/docs 에 Swagger UI
 npm run start:worker   # 워커 실행
 npm run start:admin    # 관리 API 실행 (http://localhost:3200, ADMIN_PORT로 변경 가능)
+                       # 같은 주소에서 운영 웹도 연다 (dist/web/이 있을 때)
 ```
 
 관리 API에 처음 로그인하려면 admin 계정을 CLI로 만든다. 초기 비밀번호는 이때 한 번만 출력되고, 첫 로그인 때 바꿔야 한다.
+CLI는 `node dist/...`로 직접 실행한다. PowerShell 5.1은 `npm run x -- --옵션`의 `--`를 지워 옵션이 npm으로 넘어간다.
 
 ```bash
-npm run admin -- create --login-id <아이디> --name <이름>
-npm run admin -- reset-password --login-id <아이디>   # 모든 admin이 비밀번호를 잃었거나 잠겼을 때
+node dist/adminctl.js create --login-id <아이디> --name <이름>
+node dist/adminctl.js reset-password --login-id <아이디>   # 모든 admin이 비밀번호를 잃었거나 잠겼을 때
 ```
 
 세션 쿠키에 `Secure`가 붙으므로 브라우저는 HTTPS나 `localhost`에서만 쿠키를 보낸다. 브라우저에서 쓰기 요청을 보내려면 `ADMIN_ORIGINS`에 화면 주소를 넣는다.
+
+운영 웹([D-85](02_DECISIONS.md#d-85))은 `web/`에 있다. 화면을 고치는 동안에는 관리 API를 띄운 채 `npm run dev:web`을 실행하고
+`http://localhost:5173`을 연다. 저장하면 바로 반영되고, `/admin/v1` 요청은 `ADMIN_PORT`의 관리 API로 넘어간다.
+이때 `ADMIN_ORIGINS`에 `http://localhost:5173`을 넣는다. 포트는 `.env`의 `WEB_DEV_PORT`(개발 서버), `ADMIN_PORT`(관리 API)다. 개발 서버는 포트가 쓰이고 있으면 다른 포트로 옮기지 않고 실패한다.
+포트를 바꾸면 `ADMIN_ORIGINS`도 같이 바꾼다.
 
 로컬에서는 API·워커(필요하면 관리 API)를 터미널마다 직접 띄우고 Ctrl+C로 끈다(정상 종료 처리됨).
 `.env`의 `UPGRADE_STOP_CMD`/`UPGRADE_START_CMD`는 비워 두며, 이 상태에서 `npm run upgrade`는
@@ -149,7 +156,7 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 1. `.env`에 `API_DOCS=1`을 두고 API를 띄운 뒤 http://localhost:3000/docs 를 연다.
 2. API 키를 발급한다. 키 원문은 이때 한 번만 출력된다.
    ```bash
-   npm run credential -- create swagger-test write,read   # 제출은 write, 조회는 read
+   node dist/apikey.js create swagger-test write,read   # 제출은 write, 조회는 read
    ```
 3. 화면 오른쪽 위 **Authorize**에 키를 넣는다. 이후 요청에 `x-api-key` 헤더가 붙는다.
    API는 키 목록을 30초마다 다시 읽으므로 발급 직후 잠깐은 401이 날 수 있다.

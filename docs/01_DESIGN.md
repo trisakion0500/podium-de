@@ -1189,13 +1189,14 @@ CREATE TABLE `api_credential` (
 
 ### <a id="s-10-4"></a>10.4 관리 API
 
-운영 도구의 HTTP API다([D-74](02_DECISIONS.md#d-74)). 7단계 웹 프론트엔드가 이 API를 쓴다.
+운영 도구의 HTTP API다([D-74](02_DECISIONS.md#d-74)). 7단계 운영 웹이 이 API를 쓰고, 관리 API가 운영 웹 파일도 같은 출처로 제공한다([D-85](02_DECISIONS.md#d-85)).
 
 **프로세스와 설정**
 
 - `npm run start:admin`(`dist/admin.js`)으로 S2S API와 따로 띄운다. 경로 접두어는 `/admin/v1`이다.
 - 조회도 메인 DB(마스터)에서 한다. 관리 트래픽은 적고, 목록은 작은 페이지로 나눠 읽는다.
 - TLS는 앞단(리버스 프록시)이 맡는다. 쿠키에 `Secure`를 붙이므로 HTTPS가 아니면 브라우저가 쿠키를 보내지 않는다(`localhost`는 예외).
+- 운영 웹 응답(정적 파일, `index.html`)에는 CSP·`X-Frame-Options: DENY`·`X-Content-Type-Options: nosniff`를 붙인다([D-85](02_DECISIONS.md#d-85)). API 응답(JSON)에는 붙이지 않는다.
 
 | 환경 변수 | 기본값 | 설명 |
 | --- | --- | --- |
@@ -1211,7 +1212,7 @@ CREATE TABLE `api_credential` (
 - 역할은 1:viewer(조회), 2:operator(GM 조작), 3:admin(operator 권한과 계정 관리)이다. 숫자가 클수록 권한이 크다. 알 수 없는 값은 viewer로 본다.
 - 계정 상태는 1:활성, 2:사용중지다. 계정을 지우지 않는다. 감사 로그의 `admin_account_id`를 추적하기 위해서다.
 - 자기 계정의 역할 변경과 사용중지는 거부한다(1406). admin이 한 명도 남지 않는 실수를 막는다.
-- 첫 admin은 CLI로 만든다: `npm run admin -- create --login-id <id> --name <이름>`. 초기 비밀번호는 CLI가 난수로 만들어 stdout에 한 번만 출력한다. 모든 admin이 비밀번호를 잃으면 같은 CLI의 `reset-password --login-id <id>`로 초기화한다. CLI 조작은 감사 로그에 SYSTEM(0)으로 남는다.
+- 첫 admin은 CLI로 만든다: `node dist/adminctl.js create --login-id <id> --name <이름>`. 초기 비밀번호는 CLI가 난수로 만들어 stdout에 한 번만 출력한다. 모든 admin이 비밀번호를 잃으면 같은 CLI의 `reset-password --login-id <id>`로 초기화한다. CLI 조작은 감사 로그에 SYSTEM(0)으로 남는다.
 - SP의 역할 재확인(`FN_GET_ADMIN_ROLE`)은 요청자 0을 SYSTEM(ADMIN)으로 본다. 세션의 계정 ID는 1부터라 관리 API 경로는 0을 넘길 수 없다.
 
 **비밀번호**
@@ -1687,4 +1688,9 @@ GET_LOCK('podium:migrate') → 하트비트 검사 → 역행 검사 → 적용 
    5. 소프트 탐지 ([9.2](#s-9-2))
    6. `reward_held` 정리
    7. 설치 패키징
-7. 운영 웹 프론트엔드 (관리 API 사용)
+7. 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](02_DECISIONS.md#d-85))
+   1. 로그인·셸 (비밀번호 변경 강제, 역할별 메뉴)
+   2. 랭킹 (목록·등록·수정)
+   3. 검수·전달 (검수 목록, 보류·해제·조기 확정, 강제 종료, 보상 공백 표시 [D-69](02_DECISIONS.md#d-69))
+   4. 제재 (등록·해제·목록)
+   5. 계정·감사 로그

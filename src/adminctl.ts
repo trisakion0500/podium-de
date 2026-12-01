@@ -9,8 +9,8 @@ import { logger, shutdownLogger } from './core/logger.js';
 
 const USAGE = [
     '사용법:',
-    '  npm run admin -- create --login-id <아이디> --name <이름>    admin 역할 계정을 만들고 초기 비밀번호를 한 번 출력',
-    '  npm run admin -- reset-password --login-id <아이디>           비밀번호 초기화(잠금 해제, 세션 모두 종료), 새 초기 비밀번호 출력',
+    '  node dist/adminctl.js create --login-id <아이디> --name <이름>    admin 역할 계정을 만들고 초기 비밀번호를 한 번 출력',
+    '  node dist/adminctl.js reset-password --login-id <아이디>           비밀번호 초기화(잠금 해제, 세션 모두 종료), 새 초기 비밀번호 출력',
     '',
     '비밀번호는 명령줄로 받지 않는다(셸 기록에 남는다). CLI가 만들어 표준 출력에만 쓴다.',
 ].join('\n');
