@@ -27,6 +27,8 @@
 | MySQL | 8.4 | 원장. 모든 DB 로직은 Stored Procedure |
 | Redis | 7.4 | 실시간 랭킹 (MySQL의 투영) |
 
+프로세스(S2S API, 워커, 관리 API+운영 웹)와 저장소(Redis, MySQL 메인·로그 DB)의 archify 다이어그램: [diagrams/architecture.html](diagrams/architecture.html) (브라우저에서 열기, 원본 `diagrams/architecture.json`). 프로세스나 저장소 연결을 바꾸면 이 그림도 고친다.
+
 ### <a id="s-1-4"></a>1.4 명명 규칙
 
 | 대상 | 표기 |

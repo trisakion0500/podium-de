@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "시스템 구성 (프로세스와 저장소)",
+    "locale": "ko",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/architecture.html",
+    "repository": {
+      "url": "https://github.com/trisakion0500/podium-de.git",
+      "provider": "github",
+      "revision": "72f7803e9620a77fb07c8ab560af7f64dda730dc"
+    }
+  },
+  "components": [
+    { "id": "game", "type": "external", "label": "게임 서버", "sublabel": "S2S 호출", "pos": [40, 220], "size": [130, 64],
+      "sources": [{ "path": "src/api/results.ts", "line": 263, "label": "보상 대기 시즌 조회" }] },
+    { "id": "api", "type": "backend", "label": "S2S API", "sublabel": "start:api · API_PORT", "pos": [300, 220], "size": [190, 64], "tag": "API 키 인증",
+      "sources": [{ "path": "src/api.ts", "line": 14, "end_line": 36, "label": "풀·Redis·라우트 등록" }, { "path": "src/api/submit.ts", "line": 147, "label": "점수 제출" }] },
+    { "id": "worker", "type": "backend", "label": "워커", "sublabel": "스케줄러·정산·전달·복구", "pos": [590, 220], "size": [190, 64],
+      "sources": [{ "path": "src/worker.ts", "line": 15, "end_line": 50, "label": "잡 기동" }] },
+    { "id": "admin", "type": "backend", "label": "관리 API + 운영 웹", "sublabel": "start:admin · ADMIN_PORT", "pos": [880, 220], "size": [190, 64], "tag": "세션 쿠키",
+      "sources": [{ "path": "src/admin.ts", "line": 21, "end_line": 40, "label": "풀·Redis·라우트 등록" }, { "path": "src/admin.ts", "line": 42, "end_line": 65, "label": "운영 웹 같은 출처 제공" }] },
+    { "id": "operator", "type": "frontend", "label": "운영자 브라우저", "sublabel": "React 운영 웹", "pos": [1170, 220], "size": [130, 64],
+      "sources": [{ "path": "web/src/api.ts", "line": 1, "label": "관리 API 호출" }] },
+    { "id": "redis", "type": "database", "label": "Redis", "sublabel": "실시간 순위 (MySQL의 투영)", "pos": [300, 40], "size": [770, 64],
+      "sources": [{ "path": "src/core/redis.ts", "line": 139, "label": "createRedis" }] },
+    { "id": "main", "type": "database", "label": "MySQL 메인 DB", "sublabel": "원장 · 모든 로직은 SP", "pos": [300, 420], "size": [480, 64],
+      "sources": [{ "path": "src/core/bootstrap.ts", "line": 24, "label": "메인 풀" }, { "path": "src/core/db.ts", "line": 64, "end_line": 65, "label": "MAIN·LOG 선택" }] },
+    { "id": "logdb", "type": "database", "label": "MySQL 로그 DB", "sublabel": "제출 이력 · 감사 로그", "pos": [880, 420], "size": [190, 64],
+      "sources": [{ "path": "src/core/db.ts", "line": 64, "end_line": 65, "label": "MAIN·LOG 선택" }, { "path": "src/admin.ts", "line": 22, "end_line": 24, "label": "감사 로그 전용 풀" }] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Node.js 프로세스 (pm2)", "wraps": ["api", "worker", "admin"] },
+    { "kind": "region", "label": "MySQL 8.4", "wraps": ["main", "logdb"] }
+  ],
+  "connections": [
+    { "id": "game-api", "from": "game", "to": "api", "label": "제출·조회·보상 ack", "variant": "emphasis" },
+    { "id": "operator-admin", "from": "operator", "to": "admin", "label": "화면·관리 API", "variant": "security" },
+    { "id": "api-redis", "from": "api", "to": "redis", "label": "순위 반영·조회" },
+    { "id": "worker-redis", "from": "worker", "to": "redis", "label": "리컨실러 복구" },
+    { "id": "admin-redis", "from": "admin", "to": "redis", "label": "제재 반영" },
+    { "id": "api-main", "from": "api", "to": "main", "label": "SP" },
+    { "id": "worker-main", "from": "worker", "to": "main", "label": "SP" },
+    { "id": "admin-main", "from": "admin", "to": "main", "label": "SP" },
+    { "id": "admin-log", "from": "admin", "to": "logdb", "label": "감사 로그", "variant": "dashed" },
+    { "id": "api-log", "from": "api", "to": "logdb", "label": "제출 이력", "variant": "dashed" },
+    { "id": "worker-log", "from": "worker", "to": "logdb", "label": "보관 정리", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "원장과 투영", "items": ["MySQL이 원장, Redis는 투영이라 언제든 재구축한다 (01_DESIGN 1.5)", "워커 리컨실러가 이격을 찾아 Redis를 맞춘다 (6.2)"] },
+    { "dot": "cyan", "title": "프로세스 분리", "items": ["관리 API는 S2S API와 다른 프로세스·포트 (D-74)", "운영 웹은 관리 API가 같은 출처로 제공 (D-85)", "로그 DB는 전용 풀로 쓴다 (D-48)"] },
+    { "dot": "rose", "title": "보상 전달", "items": ["게임 서버가 보상 목록을 가져가고 ack한다 (7.7)", "DB 변경은 npm run migrate로만 한다"] }
+  ]
+}
