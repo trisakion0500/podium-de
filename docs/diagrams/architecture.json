@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "podium-de(싱글테넌트 랭킹 플랫폼)",
+    "title": "Podium DE (싱글테넌트 랭킹 플랫폼)",
     "subtitle": "시스템 구성 (프로세스와 저장소)",
     "locale": "ko",
     "quality_profile": "showcase",

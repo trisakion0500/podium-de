@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "podium-de(싱글테넌트 랭킹 플랫폼)",
+    "title": "Podium DE (싱글테넌트 랭킹 플랫폼)",
     "subtitle": "시즌 상태 흐름 (SeasonStatus)",
     "locale": "ko",
     "quality_profile": "showcase",
