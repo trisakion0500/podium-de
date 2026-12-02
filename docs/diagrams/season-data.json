@@ -2,7 +2,8 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "데이터 흐름 (등록부터 백업까지)",
+    "title": "podium-de(싱글테넌트 랭킹 플랫폼)",
+    "subtitle": "데이터 흐름 (등록부터 백업까지)",
     "locale": "ko",
     "quality_profile": "showcase",
     "output": "docs/diagrams/season-data.html",
