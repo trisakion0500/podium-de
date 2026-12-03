@@ -193,7 +193,7 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 | 관리 제재 (J) | `$env:ONLY='제재'; node tests/recovery.mjs 1` | 9초 |
 | 관리 검수 (V) | `$env:ONLY='검수'; node tests/recovery.mjs 1` | 11초 |
 | 소프트 탐지 (Q) | `$env:ONLY='소프트'; node tests/recovery.mjs 1` | 12초 |
-| 관리 세 구간 | `$env:ONLY='관리'; node tests/recovery.mjs 1` | 30초 |
+| 관리 네 구간 | `$env:ONLY='관리'; node tests/recovery.mjs 1` | 약 40초 |
 | 장애 주입 API (X) | `$env:ONLY='장애 주입 API'; node tests/recovery.mjs 1` | 33초 |
 | 장애 주입 워커 (X) | `$env:ONLY='장애 주입 워커'; node tests/recovery.mjs 1` | 12초 |
 | 장애 주입 두 구간 | `$env:ONLY='장애'; node tests/recovery.mjs 1` | 45초 |
@@ -203,6 +203,7 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 
 로컬 DB·Redis에서 워커·API를 직접 띄워 확인한다. 테스트 랭킹 940\~982를 쓰고 끝나면 지운다(시즌 백업 테이블 포함). API 포트는 TEST_PORT(기본 3199)부터 6개(3199\~3204)를 쓴다. 끝난 뒤 30초 동안은 migrate가 거부된다(강제 종료로 남은 하트비트).
 관리 API는 그다음 포트 2개(3205, Redis 없는 관리 API 3206)를 쓰고, `rtest-`로 시작하는 관리 계정·세션·감사 로그를 만들고 지운다.
+직접 띄운 관리 API·워커는 끄고 돌린다. 관리 API 기본 포트 3200이 테스트 API 포트와 겹치고, 외부 워커는 같은 DB·Redis에서 잡을 돌려 시간에 민감한 항목을 흔든다. 개발용 시드(`dummy-`) 랭킹은 남아 있어도 된다.
 `ONLY`는 구간 이름에 그 문자열이 든 구간만 돌린다. 고치는 중 확인용이고, 커밋 전에는 전체 3회를 돌린다.
 `KEEP_BACKUP_TABLES=1`로 실행하면 테스트가 만든 시즌 백업 테이블을 남긴다(확인용, 랭킹 정의·시즌 행은 지워진다). 다음 실행 시작 때 지워진다.
 
@@ -222,7 +223,7 @@ PASS J6 시즌 제재 해제: SREM, 원장 값(재제출 7999)으로 바로 재�
 | `시즌 제재 해제: ...` | 이 항목이 확인하는 것 (기대 결과) |
 | `( ... )` | 실제로 나온 값. 결과 코드·HTTP 상태, 건수, 걸린 시간(ms) 등. FAIL이면 여기를 기대 결과와 비교한다 |
 
-마지막 줄 `590/590 passed`는 통과 수/전체 수다. 3회 반복이면 회마다 센 수를 합친 값이다. 바로 앞의 `테스트 항목 문서(...)가 테스트와 일치`는 항목 번호나 문구를 고친 뒤 [08_TEST_CASES](08_TEST_CASES.md)를 다시 만들지 않으면 FAIL이다. `node tests/cases-doc.mjs`로 다시 만든다.
+마지막 줄 `590/590 passed`는 통과 수/전체 수다. 3회 반복이면 회마다 센 수를 합친 값이다. FAIL이 있으면 그 바로 위에 `실패 N건:` 아래로 실패 줄만 다시 모아 `[run N / 구간]`을 붙여 보여 준다. 바로 앞의 `테스트 항목 문서(...)가 테스트와 일치`는 항목 번호나 문구를 고친 뒤 [08_TEST_CASES](08_TEST_CASES.md)를 다시 만들지 않으면 FAIL이다. `node tests/cases-doc.mjs`로 다시 만든다.
 
 **FAIL이 나오면**
 

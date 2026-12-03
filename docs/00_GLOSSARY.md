@@ -49,6 +49,7 @@
 | 검수 보류 (`review_hold`) | GM이 확정을 미루는 표시. 풀 때까지 검수 기간이 지나도 확정하지 않는다 | [01_DESIGN 7.5](01_DESIGN.md#s-7-5) |
 | 확정 | 제재 대상을 빼고 순위를 다시 매긴 뒤 보상을 정하는 단계(FINALIZING). 이후 순위는 바뀌지 않는다 | [01_DESIGN 7.6](01_DESIGN.md#s-7-6) |
 | 보상 구간 (RANK / PERCENT) | 보상을 받는 순위 범위와 `reward_code`. RANK는 순위(1\~3위), PERCENT는 참가자 대비 비율(상위 10%)이다. 겹치면 RANK가 먼저다 | [01_DESIGN 2.6](01_DESIGN.md#s-2-6) |
+| 보상 공백 | 보상받는 순위 사이에 어느 보상 구간에도 들지 않는 순위. 확정 때 경고 로그를 남기고, 검수 목록 API·운영 웹이 확정 전에 예상값을 보여 준다. 마지막 보상 순위 뒤는 공백이 아니다 | [01_DESIGN 2.6](01_DESIGN.md#s-2-6) |
 | `reward_code` | 보상 구간에 붙은 코드. 이 서버는 코드만 정하고, 무엇을 줄지는 게임 서버가 해석한다 | [01_DESIGN 2.6](01_DESIGN.md#s-2-6) |
 | 보상 상태 (`reward_status`) | NONE(대상 아님) / PENDING(전달 전) / DELIVERED(게임 서버가 지급 완료를 알림) / REJECTED(제재로 지급 안 함) | [01_DESIGN 7.4](01_DESIGN.md#s-7-4) |
 | ack | 게임 서버가 "이 보상을 지급했다"고 알리는 호출. 받은 행은 DELIVERED가 된다 | [01_DESIGN 7.7](01_DESIGN.md#s-7-7) |
