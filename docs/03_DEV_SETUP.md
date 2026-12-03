@@ -142,6 +142,10 @@ node dist/adminctl.js reset-password --login-id <아이디>   # 모든 admin이 
 이때 `ADMIN_ORIGINS`에 `http://localhost:5173`을 넣는다. 포트는 `.env`의 `WEB_DEV_PORT`(개발 서버), `ADMIN_PORT`(관리 API)다. 개발 서버는 포트가 쓰이고 있으면 다른 포트로 옮기지 않고 실패한다.
 포트를 바꾸면 `ADMIN_ORIGINS`도 같이 바꾼다.
 
+화면을 손으로 확인할 데이터는 `npm run seed`로 넣는다(관리 API가 떠 있어야 한다). 실행 중에 operator 이상 계정의 아이디·비밀번호를 묻고,
+관리 API로 랭킹 3개(주간 BEST, 일간 SUM, 8시간 FIXED ASC·PAUSED)를 지금 + 5분 시작으로 등록한다. 코드 끝에 실행 시각이 붙어 여러 번 실행해도 겹치지 않는다.
+랭킹은 지우는 API가 없으므로 필요 없으면 ENDED로 바꾼다. 검수·전달·제재 화면용 데이터는 7단계 해당 화면에서 추가할 예정이다.
+
 로컬에서는 API·워커(필요하면 관리 API)를 터미널마다 직접 띄우고 Ctrl+C로 끈다(정상 종료 처리됨).
 `.env`의 `UPGRADE_STOP_CMD`/`UPGRADE_START_CMD`는 비워 두며, 이 상태에서 `npm run upgrade`는
 아무것도 멈추지 않고 중단한다. DB 변경(테이블·SP)을 반영할 때는 모두 끄고 → `npm run build` →

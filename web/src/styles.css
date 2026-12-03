@@ -27,11 +27,12 @@
 body { margin: 0; background: var(--bg); color: var(--text); }
 h1 { font-size: 20px; margin: 0 0 16px; }
 h2 { font-size: 16px; margin: 0 0 12px; }
+h3 { font-size: 14px; margin: 8px 0 0; }
 a { color: var(--accent); text-decoration: none; }
 
 form { display: flex; flex-direction: column; gap: 12px; }
 label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
-input { padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; }
+input, select, textarea { padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--text); font: inherit; }
 button { padding: 8px 12px; border: 0; border-radius: 4px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
 button:disabled { opacity: 0.5; cursor: default; }
 button.link { padding: 0; background: none; color: var(--accent); }
@@ -47,3 +48,17 @@ button.link { padding: 0; background: none; color: var(--accent); }
 .shell nav a.active { color: var(--text); font-weight: 600; }
 .shell .who { display: flex; gap: 12px; color: var(--muted); }
 .shell main { padding: 16px; }
+
+/* 목록·상세 화면 */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.bar h2 { margin: 0; }
+.panel { margin-bottom: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.grid .wide { grid-column: 1 / -1; }
+textarea { font-family: ui-monospace, Consolas, monospace; resize: vertical; }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.7; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; }
+td input, td select { width: 100%; min-width: 80px; }

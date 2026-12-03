@@ -5,7 +5,8 @@
  * 생성: 2026.12.01 trisakion
  */
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { api, ApiError, Role, ROLE_NAMES, UNAUTHORIZED, type Me } from './api';
+import { api, ApiError, errorText, Role, ROLE_NAMES, UNAUTHORIZED, type Me } from './api';
+import { Rankings } from './rankings';
 
 /** 메뉴. minRole 미만이면 메뉴에 나오지 않는다 (API가 같은 기준으로 다시 거부한다) */
 const MENU: { path: string; label: string; minRole: number }[] = [
@@ -15,15 +16,6 @@ const MENU: { path: string; label: string; minRole: number }[] = [
     { path: '/accounts', label: '계정', minRole: Role.ADMIN },
     { path: '/audit', label: '감사 로그', minRole: Role.ADMIN },
 ];
-
-/**
- * 실패 메시지. 관리 API 메시지는 이미 사용자용 문구다.
- * @param err 잡은 오류
- * @returns 표시할 문구
- */
-function errorText(err: unknown): string {
-    return err instanceof ApiError ? `${err.message} (${err.result})` : '서버에 연결할 수 없습니다.';
-}
 
 export function App() {
     // undefined: 확인 중, null: 로그인 안 됨
@@ -186,7 +178,9 @@ function Shell({ me, path, go, setMe }: { me: Me; path: string; go: (to: string)
             <main>
                 {path === '/password'
                     ? <div className="card"><PasswordForm me={me} onDone={setMe} onExpired={() => setMe(null)} /></div>
-                    : current && <Placeholder label={current.label} />}
+                    : current?.path === '/rankings'
+                        ? <Rankings me={me} path={path} go={go} onExpired={() => setMe(null)} />
+                        : current && <Placeholder label={current.label} />}
             </main>
         </div>
     );

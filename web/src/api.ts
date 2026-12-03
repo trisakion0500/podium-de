@@ -29,6 +29,15 @@ export class ApiError extends Error {
 }
 
 /**
+ * 실패 메시지. 관리 API 메시지는 이미 사용자용 문구다.
+ * @param err 잡은 오류
+ * @returns 표시할 문구
+ */
+export function errorText(err: unknown): string {
+    return err instanceof ApiError ? `${err.message} (${err.result})` : '서버에 연결할 수 없습니다.';
+}
+
+/**
  * 관리 API를 부른다.
  * @param method HTTP 메서드
  * @param path /admin/v1 뒤 경로
