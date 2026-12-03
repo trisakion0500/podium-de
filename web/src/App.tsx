@@ -7,6 +7,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, errorText, Role, ROLE_NAMES, UNAUTHORIZED, type Me } from './api';
 import { Rankings } from './rankings';
+import { Review } from './review';
 
 /** 메뉴. minRole 미만이면 메뉴에 나오지 않는다 (API가 같은 기준으로 다시 거부한다) */
 const MENU: { path: string; label: string; minRole: number }[] = [
@@ -180,7 +181,9 @@ function Shell({ me, path, go, setMe }: { me: Me; path: string; go: (to: string)
                     ? <div className="card"><PasswordForm me={me} onDone={setMe} onExpired={() => setMe(null)} /></div>
                     : current?.path === '/rankings'
                         ? <Rankings me={me} path={path} go={go} onExpired={() => setMe(null)} />
-                        : current && <Placeholder label={current.label} />}
+                        : current?.path === '/review'
+                            ? <Review me={me} path={path} go={go} onExpired={() => setMe(null)} />
+                            : current && <Placeholder label={current.label} />}
             </main>
         </div>
     );

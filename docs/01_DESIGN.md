@@ -225,7 +225,7 @@ CREATE TABLE `ranking_reward_tier` (
   - **1위:** 앞 사람이 없어(0%) 참가자 수와 무관하게 첫 구간이다. 참가자가 적으면 중간 구간이 빌 수 있다(예: P=10이면 2\~10% 구간은 0명 — 2위는 앞 사람이 10%다).
   - **인접 구간:** `[1,10] [11,50]`처럼 맞붙은 구간은 빈틈이나 겹침 없이 순위를 나눈다(P 1\~5,000 전수 확인).
 - **권장 구성:** 정확한 인원이 필요한 상위권(1위, 2\~3위, 4\~10위)은 RANK로, 그 아래는 PERCENT를 1%부터 둔다. RANK가 먼저 판정되므로 상위 10% 구간과 겹쳐도 상위권은 RANK 보상을 받는다.
-- **보상 공백 경고:** 보상받는 순위 사이에 어느 구간에도 들지 않는 순위가 있으면 확정 때 경고 로그(`reward tiers leave ranks a..b without reward`)를 남긴다. 의도된 공백일 수 있어 막지는 않는다. 대표적인 실수는 RANK 1\~10위 + PERCENT 11%부터로, 11위부터 상위 10% 경계까지가 빈다.
+- **보상 공백 경고:** 보상받는 순위 사이에 어느 구간에도 들지 않는 순위가 있으면 확정 때 경고 로그(`reward tiers leave ranks a..b without reward`)를 남긴다. 의도된 공백일 수 있어 막지는 않는다. 대표적인 실수는 RANK 1\~10위 + PERCENT 11%부터로, 11위부터 상위 10% 경계까지가 빈다. 검수 목록 API도 가순위 참가자 수(제재 전)와 지금 구간으로 계산한 예상 공백(`rewardGaps`)을 돌려주어, 운영 웹이 확정 전에 보여 준다. 구간은 확정 때 고정되므로 검수 중에 고치면 그 시즌에 반영된다.
 - 백분율은 정수만 쓴다(0.1% 단위 불가). 등록과 구간 교체 때 `1 ≤ from ≤ to`, PERCENT는 `to ≤ 100`, `tier_no` 중복 없음, 100개 이하를 검증한다(2012).
 
 ### <a id="s-2-7"></a>2.7 등록 검증
@@ -1286,6 +1286,7 @@ CREATE TABLE `api_credential` (
 | --- | --- | --- | --- |
 | GET | `/admin/v1/rankings?name&status&offset&size` | viewer | 랭킹 목록 (ID순, 이름 부분 일치·상태로 거르기) |
 | GET | `/admin/v1/rankings/{id}` | viewer | 정의, 보상 구간, 끝나지 않은 시즌 |
+| GET | `/admin/v1/rankings/{id}/seasons?offset&size` | viewer | 시즌 이력 (모든 상태, 최신 시즌부터, 확정 참가자 수·완료 시각·강제 종료 계정과 사유) |
 | POST | `/admin/v1/rankings` | operator | 등록 (정의 + 보상 구간) → `rankingId` |
 | PATCH | `/admin/v1/rankings/{id}` | operator | 수정. 보낸 필드만 바뀐다. 불변 필드를 보내면 2001 |
 | PUT | `/admin/v1/rankings/{id}/tiers` | operator | 보상 구간 전체 교체 |
@@ -1316,7 +1317,7 @@ CREATE TABLE `api_credential` (
 | 메서드 | 경로 | 역할 | 설명 |
 | --- | --- | --- | --- |
 | GET | `/admin/v1/seasons/actionable?offset&size` | viewer | 작업 대기 시즌 (REVIEW·DELIVERING, 전 랭킹) |
-| GET | `/admin/v1/rankings/{id}/seasons/{n}/review?offset&size` | viewer | 검수 목록 |
+| GET | `/admin/v1/rankings/{id}/seasons/{n}/review?offset&size` | viewer | 검수 목록, 가순위 참가자 수(`participants`), 예상 보상 공백(`rewardGaps`, [2.6](#s-2-6)) |
 | POST | `/admin/v1/rankings/{id}/seasons/{n}/review/hold` | operator | 검수 보류 |
 | DELETE | `/admin/v1/rankings/{id}/seasons/{n}/review/hold` | operator | 보류 해제 |
 | POST | `/admin/v1/rankings/{id}/seasons/{n}/review/finalize` | operator | 조기 확정 |
@@ -1692,7 +1693,7 @@ GET_LOCK('podium:migrate') → 하트비트 검사 → 역행 검사 → 적용 
    7. 설치 패키징
 7. 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](02_DECISIONS.md#d-85))
    1. 로그인·셸 (비밀번호 변경 강제, 역할별 메뉴)
-   2. 랭킹 (목록·등록·수정)
+   2. 랭킹 (목록·등록·수정, 시즌 이력)
    3. 검수·전달 (검수 목록, 보류·해제·조기 확정, 강제 종료, 보상 공백 표시 [D-69](02_DECISIONS.md#d-69))
    4. 제재 (등록·해제·목록)
    5. 계정·감사 로그

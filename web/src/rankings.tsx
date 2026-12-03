@@ -1,5 +1,5 @@
 /**
- * 랭킹 화면 (01_DESIGN 12.3 7단계 2번): 목록, 등록, 조회·수정, 보상 구간 교체.
+ * 랭킹 화면 (01_DESIGN 12.3 7단계 2번): 목록, 등록, 조회·수정, 시즌 이력, 보상 구간 교체.
  * 검증은 관리 API가 한다(01_DESIGN 2.7, 2.8). 화면은 입력 형식만 맞추고 서버 메시지를 그대로 보여 준다.
  * 시각은 브라우저 시간대로 입력·표시하고 API에는 UTC ISO 8601로 보낸다.
  *
@@ -16,7 +16,7 @@ const SORT_ORDER: Opt[] = [[1, 'DESC (큰 값이 위)'], [2, 'ASC (작은 값이
 const TIME_UNIT: Opt[] = [[1, 'MS'], [2, 'SEC'], [3, 'MIN'], [4, 'DAY']];
 const CYCLE_TYPE: Opt[] = [[0, 'NONE (반복 없음)'], [1, 'DAILY'], [2, 'WEEKLY'], [3, 'MONTHLY (시작일 1~28일)'], [4, 'FIXED (길이 지정)']];
 const RANGE_TYPE: Opt[] = [[1, 'RANK (순위)'], [2, 'PERCENT (백분율)']];
-const SEASON_STATUS: Opt[] = [[1, 'SCHEDULED'], [2, 'OPEN']];
+const SEASON_STATUS: Opt[] = [[1, 'SCHEDULED'], [2, 'OPEN'], [3, 'CLOSED'], [4, 'SETTLING'], [5, 'REVIEW'], [6, 'FINALIZING'], [7, 'DELIVERING'], [8, 'SETTLED']];
 
 const PAGE_SIZE = 20;
 
@@ -48,7 +48,6 @@ interface Definition extends Record<string, unknown> {
     rankingId: number;
     timeBits: number;
     tiers: Tier[];
-    seasons: { seasonNo: number; status: number; startAt: string; endAt: string }[];
     createdAt: string;
     updatedAt: string;
 }
@@ -119,7 +118,7 @@ function optLabel(options: Opt[], v: number): string {
  * @param iso ISO 8601
  * @returns 표시 문구
  */
-function fmt(iso: string | null): string {
+export function fmt(iso: string | null): string {
     return iso ? new Date(iso).toLocaleString('ko-KR', { hour12: false }) : '-';
 }
 
@@ -180,7 +179,7 @@ function toValue(f: Field, s: string): unknown {
  * @param setError 메시지 표시
  * @returns catch에 넘길 함수
  */
-function failWith(onExpired: () => void, setError: (s: string) => void) {
+export function failWith(onExpired: () => void, setError: (s: string) => void) {
     return (err: unknown) => {
         if (err instanceof ApiError && err.result === UNAUTHORIZED)
             onExpired();
@@ -189,7 +188,7 @@ function failWith(onExpired: () => void, setError: (s: string) => void) {
     };
 }
 
-interface Props {
+export interface Props {
     me: Me;
     path: string;
     go: (to: string) => void;
@@ -207,7 +206,7 @@ export function Rankings(props: Props) {
 }
 
 /** 경로 이동 링크 */
-function Link({ to, go, children }: { to: string; go: (to: string) => void; children: ReactNode }) {
+export function Link({ to, go, children }: { to: string; go: (to: string) => void; children: ReactNode }) {
     return <a href={to} onClick={(e) => { e.preventDefault(); go(to); }}>{children}</a>;
 }
 
@@ -402,6 +401,73 @@ function RankingCreate({ go, onExpired }: Props) {
     );
 }
 
+/** 시즌 이력 한 행 (/rankings/{id}/seasons) */
+interface SeasonRow {
+    seasonNo: number;
+    status: number;
+    startAt: string;
+    endAt: string;
+    reviewUntil: string | null;
+    reviewHold: number;
+    participants: number | null;
+    settledAt: string | null;
+    forcedBy: number | null;
+    forcedByName: string | null;
+    forcedReason: string | null;
+}
+
+/** 시즌 이력 (모든 상태, 최신 시즌부터). 검수·전달 조작은 검수·전달 화면에서 한다 */
+function SeasonHistory({ id, go, onExpired }: { id: number; go: (to: string) => void; onExpired: () => void }) {
+    const [offset, setOffset] = useState(0);
+    const [page, setPage] = useState<{ total: number; items: SeasonRow[] } | null>(null);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        setError('');
+        api<{ total: number; items: SeasonRow[] }>('GET', `/rankings/${id}/seasons?offset=${offset}&size=${PAGE_SIZE}`)
+            .then(setPage, failWith(onExpired, setError));
+    }, [offset]);
+
+    return (
+        <div className="panel">
+            <h2>시즌 이력</h2>
+            <p className="note">모든 시즌을 최신 순으로 보여 줍니다. 검수(REVIEW)·전달(DELIVERING) 조작은 <Link to="/review" go={go}>검수·전달</Link>에서 합니다.</p>
+            {error && <p className="error">{error}</p>}
+            {page && (
+                <>
+                    <div className="scroll">
+                        <table>
+                            <thead>
+                                <tr><th>시즌</th><th>상태</th><th>시작 (포함)</th><th>종료 (미포함)</th><th>검수 종료</th><th>확정 참가자</th><th>완료</th><th>강제 종료</th></tr>
+                            </thead>
+                            <tbody>
+                                {page.items.map((s) => (
+                                    <tr key={s.seasonNo}>
+                                        <td>{s.seasonNo}</td>
+                                        <td>{optLabel(SEASON_STATUS, s.status)}{s.reviewHold ? ' (보류)' : ''}</td>
+                                        <td>{fmt(s.startAt)}</td>
+                                        <td>{fmt(s.endAt)}</td>
+                                        <td>{fmt(s.reviewUntil)}</td>
+                                        <td>{s.participants ?? '-'}</td>
+                                        <td>{fmt(s.settledAt)}</td>
+                                        <td>{s.forcedBy === null ? '-' : `${s.forcedByName ?? s.forcedBy}: ${s.forcedReason}`}</td>
+                                    </tr>
+                                ))}
+                                {page.items.length === 0 && <tr><td colSpan={8} className="note">시즌이 없습니다. 새 랭킹은 스케줄러가 곧 만듭니다.</td></tr>}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div className="bar">
+                        <span className="note">전체 {page.total}개</span>
+                        <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
+                        <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
+                    </div>
+                </>
+            )}
+        </div>
+    );
+}
+
 function RankingDetail({ me, go, onExpired, id }: Props & { id: number }) {
     const canEdit = me.role >= Role.OPERATOR;
     const [def, setDef] = useState<Definition | null>(null);
@@ -485,19 +551,9 @@ function RankingDetail({ me, go, onExpired, id }: Props & { id: number }) {
                         <p className="note">
                             시간 비트 {def.timeBits} · 등록 {fmt(def.createdAt)} · 수정 {fmt(def.updatedAt)}
                         </p>
-                        <h3>끝나지 않은 시즌</h3>
-                        <div className="scroll">
-                            <table>
-                                <thead><tr><th>시즌</th><th>상태</th><th>시작 (포함)</th><th>종료 (미포함)</th></tr></thead>
-                                <tbody>
-                                    {def.seasons.map((s) => (
-                                        <tr key={s.seasonNo}><td>{s.seasonNo}</td><td>{optLabel(SEASON_STATUS, s.status)}</td><td>{fmt(s.startAt)}</td><td>{fmt(s.endAt)}</td></tr>
-                                    ))}
-                                    {def.seasons.length === 0 && <tr><td colSpan={4} className="note">없습니다. 새 랭킹은 스케줄러가 곧 만듭니다.</td></tr>}
-                                </tbody>
-                            </table>
-                        </div>
                     </div>
+
+                    <SeasonHistory id={id} go={go} onExpired={onExpired} />
 
                     <form onSubmit={save} className="panel">
                         <h2>정의</h2>

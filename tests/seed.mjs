@@ -3,13 +3,14 @@
  * API를 거치므로 등록 검증과 감사 로그가 운영과 같다. 관리 API(`npm run start:admin`)가 떠 있어야 한다.
  *
  *   npm run seed         랭킹 3개 (주간 BEST, 일간 SUM, 8시간 FIXED ASC·PAUSED), 지금 + 5분 시작
+ *   npm run seed:review  검수·전달 화면용 랭킹 1개 (DELIVERING·REVIEW 시즌, 보상 공백). DB에 직접 넣는다
  *   npm run seed:clean   코드가 dummy-로 시작하는 랭킹을 모두 지운다 (목록을 보여 주고 확인받는다)
  *
  * 아이디·비밀번호는 실행 중에 입력받는다(비밀번호는 화면에 표시하지 않고 어디에도 남기지 않는다). operator 이상 계정이 필요하다.
  * 랭킹 코드 끝에 실행 시각을 붙여 여러 번 실행해도 겹치지 않는다.
  * 지우기는 랭킹 삭제 API가 없어 회귀 테스트의 clean()과 같은 순서로 DB(migrate 계정)·Redis를 직접 지운다. 개발 DB 전용이고 npm run build가 먼저 필요하다.
- * 감사 로그는 남긴다(누가 언제 등록했는지 기록).
- * 검수·전달·제재 화면용 데이터(시즌 진행, 점수 제출)는 7단계 해당 화면에서 추가한다.
+ * 검수·전달 데이터도 같은 이유로 DB에 직접 넣는다(--review). 감사 로그는 남긴다(누가 언제 등록했는지 기록).
+ * 제재 화면용 데이터는 7단계 해당 화면에서 추가한다.
  * @author trisakion
  */
 import readline from 'node:readline';
@@ -98,15 +99,75 @@ function rankings(tag, start) {
 }
 
 /**
+ * DB를 직접 다루는 명령(--clean, --review)이 쓰는 빌드 결과 모듈
+ * @returns createPool, withLock, callSp, config, SCHEDULE_LOCK
+ */
+async function devModules() {
+    const root = new URL('../dist/', import.meta.url).href;
+    const { createPool, withLock, callSp } = await import(root + 'core/db.js');
+    const { config } = await import(root + 'core/config.js');
+    const { SCHEDULE_LOCK } = await import(root + 'worker/scheduler.js');
+    return { createPool, withLock, callSp, config, SCHEDULE_LOCK };
+}
+
+/**
+ * 검수·전달 화면용 랭킹 하나를 DB에 직접 넣는다. 시즌이 끝나 검수에 들어가려면 하루가 걸리고 점수 제출에는 API 키가 필요해서다.
+ * 정의는 ENDED라 스케줄러가 시즌을 더 만들지 않는다. 시즌 1은 DELIVERING(남은 전달 2건), 시즌 2는 REVIEW(참가 10명, 검수 기간 1일)다.
+ * 보상 구간은 1~2위 GOLD + 상위 41~50% SILVER라 참가 10명이면 3~4위가 보상 공백이다(D-69).
+ * 회귀 테스트 픽스처(createDefinition, createSeason)와 같은 방식이다.
+ * @returns 없음
+ */
+async function seedReview() {
+    const { createPool, withLock, callSp, SCHEDULE_LOCK } = await devModules();
+    const M = createPool('MIGRATE');
+    try {
+        const code = `${DUMMY_PREFIX}review-${Date.now().toString(36)}`;
+        const id = await withLock(M, SCHEDULE_LOCK, 30, async (conn) => {
+            const q = async (sql, params = []) => (await conn.query(sql, params))[0];
+            // score_max 8000 → time_bits 40 (53 − 13비트)
+            const { insertId } = await q(`INSERT INTO ranking_definition (ranking_code, ranking_name, status, update_rule, sort_order, score_max, time_unit, time_bits,
+                    timezone, start_at, end_at, cycle_type, cycle_value, settle_delay, wait_period, review_period, history_retention, max_delta, max_submit_per_min, created_at, updated_at)
+                VALUES (?, '더미 검수·전달 (ENDED)', 3, 1, 1, 8000, 2, 40, 'Asia/Seoul', UTC_TIMESTAMP(3) - INTERVAL 3 DAY, UTC_TIMESTAMP(3) - INTERVAL 1 HOUR,
+                        1, NULL, 600, 0, 86400, 30, NULL, NULL, UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))`, [code]);
+            const tiers = [[1, 1, 1, 2, 'GOLD'], [2, 2, 41, 50, 'SILVER']];
+            await q('INSERT INTO ranking_reward_tier (ranking_id, tier_no, range_type, range_from, range_to, reward_code) VALUES ?', [tiers.map((t) => [insertId, ...t])]);
+            const snapshot = JSON.stringify(tiers.map(([tier_no, range_type, range_from, range_to, reward_code]) => ({ tier_no, range_type, range_from, range_to, reward_code })));
+            await q(`INSERT INTO ranking_season (ranking_id, season_no, start_at, end_at, settle_at, status, review_until, participant_count, tier_snapshot) VALUES
+                     (?, 1, UTC_TIMESTAMP(3) - INTERVAL 3 DAY, UTC_TIMESTAMP(3) - INTERVAL 2 DAY, UTC_TIMESTAMP(3) - INTERVAL 2 DAY, 7, UTC_TIMESTAMP(3) - INTERVAL 1 DAY, 4, ?),
+                     (?, 2, UTC_TIMESTAMP(3) - INTERVAL 2 DAY, UTC_TIMESTAMP(3) - INTERVAL 1 HOUR, UTC_TIMESTAMP(3) - INTERVAL 50 MINUTE, 5, UTC_TIMESTAMP(3) + INTERVAL 1 DAY, NULL, NULL)`,
+            [insertId, snapshot, insertId]);
+            for (const no of [1, 2]) {
+                const { result } = await callSp(conn, 'SP_PARTITION_ADD', [insertId, no]);
+                if (result !== 0)
+                    throw new Error(`SP_PARTITION_ADD ${insertId}/${no}: ${result}`);
+            }
+            const now = new Date();
+            // 시즌 1(확정, 참가 4명): 1~2위 GOLD 전달 대기. SILVER 41~50%는 4명이면 0명이라 3·4위는 보상 없음(마지막 보상 뒤라 공백 아님)
+            await q('INSERT INTO ranking_entry (ranking_id, season_no, member_id, score, achieved_at, version, updated_at, final_rank, reward_code, reward_status) VALUES ?',
+                [[0, 1, 2, 3].map((i) => [insertId, 1, `dummy-w${i}`, 5000 - i * 100, now, 1, now, i + 1, i < 2 ? 'GOLD' : null, i < 2 ? 1 : 0])]);
+            await q('INSERT INTO ranking_entry (ranking_id, season_no, member_id, score, achieved_at, version, updated_at, final_rank) VALUES ?',
+                [Array.from({ length: 10 }, (_, i) => [insertId, 2, `dummy-n${i}`, 7000 - i * 300, now, 1, now, i + 1])]);
+            // 검수 대상: n1(2위 GOLD, 포인트 70), n4(5위 SILVER, 거부 2회). n3(4위)은 공백 순위라 목록에 나오지 않는다
+            const sus = (m, rule, weight) => [insertId, 2, m, rule, weight, '{}', now];
+            await q('INSERT INTO ranking_suspicion (ranking_id, season_no, member_id, rule_code, weight, evidence, created_at) VALUES ?',
+                [[sus('dummy-n1', 'VELOCITY', 40), sus('dummy-n1', 'RANK_JUMP', 30), sus('dummy-n3', 'VELOCITY', 50)]]);
+            await q('INSERT INTO ranking_submit_key (ranking_id, season_no, request_id, member_id, input_value, rejected, created_at) VALUES ?',
+                [[1, 2].map((k) => [insertId, 2, `dummy-r${k}`, 'dummy-n4', 9999, 'SCORE_RANGE', now])]);
+            return insertId;
+        });
+        console.log(`랭킹 등록: rankingId=${id} ${code} — 시즌 1 DELIVERING(남은 전달 2건), 시즌 2 REVIEW(3~4위 보상 공백). 지우기는 npm run seed:clean`);
+    } finally {
+        await M.end();
+    }
+}
+
+/**
  * 더미 랭킹을 지운다. 순서·대상은 tests/recovery.mjs의 clean()과 같다(행 → 파티션 → 시즌 백업 테이블 → 제출 이력 → Redis 키).
  * 스케줄러 락을 쥐고 지워 워커가 그사이 시즌·파티션을 만들지 않게 한다.
  * @returns 없음
  */
 async function clean() {
-    const root = new URL('../dist/', import.meta.url).href;
-    const { createPool, withLock } = await import(root + 'core/db.js');
-    const { config } = await import(root + 'core/config.js');
-    const { SCHEDULE_LOCK } = await import(root + 'worker/scheduler.js');
+    const { createPool, withLock, config, SCHEDULE_LOCK } = await devModules();
     const { createClient } = await import('redis');
     const M = createPool('MIGRATE');
     const LM = createPool('MIGRATE', 'LOG');
@@ -183,4 +244,4 @@ async function seed() {
     }
 }
 
-await (process.argv.includes('--clean') ? clean() : seed());
+await (process.argv.includes('--clean') ? clean() : process.argv.includes('--review') ? seedReview() : seed());

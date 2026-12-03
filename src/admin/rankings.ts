@@ -473,6 +473,64 @@ export function registerRankingRoutes(app: FastifyInstance, deps: { pool: Pool; 
         return { result: 0, data: definitionData(r) };
     });
 
+    app.get<{ Params: { id: number }; Querystring: { offset: number; size: number } }>('/admin/v1/rankings/:id/seasons', {
+        onRequest: viewer,
+        schema: {
+            summary: '시즌 이력',
+            description: '랭킹의 시즌을 상태와 무관하게 최신 시즌부터 돌려준다. 끝난 시즌(정산·검수·전달·완료)을 여기서 본다. 역할: viewer. 없는 랭킹은 1002다.',
+            tags: ['rankings'],
+            security: [{ session: [] }],
+            params: idParams,
+            querystring: {
+                type: 'object',
+                properties: {
+                    offset: { type: 'integer', minimum: 0, maximum: 4294967295, default: 0, description: '시작 위치 (0부터)', example: 0 },
+                    size: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: '개수 (최대 100)', example: 20 },
+                },
+            },
+            response: {
+                200: okSchema({
+                    type: 'object',
+                    properties: {
+                        total: { type: 'integer', description: '시즌 수', example: 12 },
+                        items: {
+                            type: 'array',
+                            items: {
+                                type: 'object',
+                                properties: {
+                                    seasonNo: { type: 'integer', description: '시즌 번호', example: 3 },
+                                    status: { type: 'integer', description: '시즌 상태 (1: SCHEDULED ~ 8: SETTLED, 01_DESIGN 7.1)', example: 8 },
+                                    startAt: { type: 'string', format: 'date-time', description: '시작 (UTC, 포함)' },
+                                    endAt: { type: 'string', format: 'date-time', description: '종료 (UTC, 미포함)' },
+                                    reviewUntil: { type: ['string', 'null'], format: 'date-time', description: '검수 종료 (REVIEW부터)' },
+                                    reviewHold: { type: 'integer', description: '검수 보류 (1: 보류, 0: 없음)', example: 0 },
+                                    participants: { type: ['integer', 'null'], description: '확정 참가자 수 (제재 제외, FINALIZING부터)', example: 1000 },
+                                    settledAt: { type: ['string', 'null'], format: 'date-time', description: '완료(SETTLED) 시각' },
+                                    forcedBy: { type: ['integer', 'null'], description: '강제 종료한 계정 ID (정상 종료면 null)', example: null },
+                                    forcedByName: { type: ['string', 'null'], description: '그 계정의 지금 이름', example: null },
+                                    forcedReason: { type: ['string', 'null'], description: '강제 종료 사유', example: null },
+                                },
+                            },
+                        },
+                    },
+                }),
+                ...adminErrors,
+            },
+        },
+    }, async (req) => {
+        const rows = await callSpRows(pool, 'SP_LIST_RANKING_SEASON_PAGE', [req.params.id, req.query.offset, req.query.size]);
+        return {
+            result: 0,
+            data: {
+                total: rows[0].total_count,
+                items: rows.filter((r) => r.season_no !== null).map((r) => ({
+                    seasonNo: r.season_no, status: r.status, startAt: r.start_at, endAt: r.end_at, reviewUntil: r.review_until, reviewHold: r.review_hold,
+                    participants: r.participant_count, settledAt: r.settled_at, forcedBy: r.forced_by, forcedByName: r.forced_by_name, forcedReason: r.forced_reason,
+                })),
+            },
+        };
+    });
+
     app.post<{ Body: Record<string, any> }>('/admin/v1/rankings', {
         onRequest: operator,
         schema: {

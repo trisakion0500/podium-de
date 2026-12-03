@@ -94,7 +94,14 @@ async function q(sql, params = []) {
 function check(name, ok, detail = '') {
     results.push(ok);
     console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${detail}`);
+    if (!ok)
+        failures.push(`[${where}] ${name} ${detail}`);
 }
+
+/** 실패 줄. 긴 출력에서 찾지 않게 마지막 요약에 다시 보여 준다 */
+const failures = [];
+/** 지금 실행 중인 회차·구간 (하트비트와 실패 줄에 붙인다) */
+let where = '시작 전';
 
 /**
  * 테스트 랭킹의 흔적을 모두 지운다. 파티션까지 내려 테스트 전 상태로 돌린다.
@@ -1565,6 +1572,9 @@ async function backupRows(table) {
 async function archiveScenarios() {
     const { arc: id, arcLast: last } = IDS;
     const day = 86_400;
+    // 잡은 DB 전체를 본다. 테스트 밖 시즌(개발용 시드 등)을 먼저 한 번 처리해 두고, 그래도 기다리는 수를 기준으로 뺀다
+    const ext = (await runArchive(A)).waiting;
+    const ours = (expired) => expired.filter((b) => b.tableName.includes(`_r${id}_`) || b.tableName.includes(`_r${last}_`));
     // 반복 랭킹(FIXED): 시즌 1·2 SETTLED, 3 DELIVERING. 시즌 1은 45일 전에 끝나 보관 30일이 지났다
     await createDefinition(id, { cycleType: 4, cycleValue: 3600, startSec: -50 * day });
     await createSeason(id, 1, -50 * day, -45 * day, 8);
@@ -1591,32 +1601,32 @@ async function archiveScenarios() {
         eL: await backupRows(`ranking_entry_r${last}_s1`), kL: await backupRows(`ranking_submit_key_r${last}_s1`),
     };
     check('B1 SETTLED 시즌을 백업 테이블로 분리·빈 파티션 삭제: submit_key는 바로, entry는 다음 시즌 SETTLED(또는 마지막 시즌)일 때만',
-        r1.exchanged === 5 && r1.dropped === 5 && r1.waiting === 1 && !parts.s1 && parts.s2Entry && !parts.s2Key && parts.s3 && !parts.last
+        r1.exchanged === 5 && r1.dropped === 5 && r1.waiting === 1 + ext && !parts.s1 && parts.s2Entry && !parts.s2Key && parts.s3 && !parts.last
         && rows.e1 === 1 && rows.k1 === 1 && rows.e2 === -1 && rows.k2 === 1 && rows.eL === 1 && rows.kL === 1,
-        JSON.stringify({ ...r1, expired: r1.expired.length, parts, rows }));
+        JSON.stringify({ ...r1, ext, expired: r1.expired.length, parts, rows }));
 
     const [{ c }] = await q('SELECT TABLE_COMMENT c FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?', [`ranking_entry_r${id}_s1`]);
     check('B2 백업 COMMENT에 랭킹 코드·시즌 기간', c.includes(`RT${id}`) && c.includes('season 1') && c.includes('UTC'), `(${c})`);
 
-    const names = r1.expired.map((b) => b.tableName);
-    const msg = expiredMessage(r1.expired);
+    const names = ours(r1.expired).map((b) => b.tableName);
+    const msg = expiredMessage(ours(r1.expired));
     check('B3 보관 기간(30일)이 지난 백업만 경고 대상, 문구에 코드·종료일',
         names.length === 2 && names.includes(`ranking_entry_r${id}_s1`) && names.includes(`ranking_submit_key_r${id}_s1`) && msg.includes(`RT${id}`) && msg.includes('ended '),
         `(${msg})`);
 
     const r2 = await runArchive(A);
-    check('B4 다시 돌면 할 일 없음, 백업 데이터는 되돌아가지 않음', r2.exchanged === 0 && r2.dropped === 0 && r2.waiting === 1
-        && await backupRows(`ranking_entry_r${id}_s1`) === 1 && await backupRows(`ranking_submit_key_r${id}_s2`) === 1, JSON.stringify({ ...r2, expired: r2.expired.length }));
+    check('B4 다시 돌면 할 일 없음, 백업 데이터는 되돌아가지 않음', r2.exchanged === 0 && r2.dropped === 0 && r2.waiting === 1 + ext
+        && await backupRows(`ranking_entry_r${id}_s1`) === 1 && await backupRows(`ranking_submit_key_r${id}_s2`) === 1, JSON.stringify({ ...r2, ext, expired: r2.expired.length }));
 
     await q('UPDATE ranking_season SET status = 8 WHERE ranking_id = ? AND season_no = 3', [id]);
     const r3 = await runArchive(A);
     check('B5 다음 시즌이 SETTLED가 되면 기다리던 entry도 분리 (시즌 3 entry는 다음 시즌 행이 없어 기다림)',
-        r3.exchanged === 2 && r3.waiting === 1 && !await hasSeasonPart('ranking_entry', id, 2) && await backupRows(`ranking_entry_r${id}_s2`) === 1
-        && await hasSeasonPart('ranking_entry', id, 3) && !await hasSeasonPart('ranking_submit_key', id, 3), JSON.stringify({ ...r3, expired: r3.expired.length }));
+        r3.exchanged === 2 && r3.waiting === 1 + ext && !await hasSeasonPart('ranking_entry', id, 2) && await backupRows(`ranking_entry_r${id}_s2`) === 1
+        && await hasSeasonPart('ranking_entry', id, 3) && !await hasSeasonPart('ranking_submit_key', id, 3), JSON.stringify({ ...r3, ext, expired: r3.expired.length }));
 
     await q('UPDATE ranking_definition SET history_retention = 0 WHERE ranking_id = ?', [id]);
     const r4 = await runArchive(A);
-    check('B6 history_retention 0(무기한)은 경고 대상 아님', r4.expired.length === 0, `(${r4.expired.length})`);
+    check('B6 history_retention 0(무기한)은 경고 대상 아님', ours(r4.expired).length === 0, `(${ours(r4.expired).length})`);
 
     await q("DELETE FROM job_state WHERE job_name = 'archive'");
     startWorker('tA');
@@ -2811,7 +2821,7 @@ async function exclusionAdminScenarios() {
 }
 
 /**
- * 관리 API 검수·전달 조작 회귀 (01_DESIGN 7.5, 7.7, 10.4, D-78, D-82): 보류·해제·조기 확정의 기준 시각과 멱등, 거부 코드, 검수 목록(구간·정렬·페이징),
+ * 관리 API 검수·전달 조작 회귀 (01_DESIGN 7.5, 7.7, 10.4, D-78, D-82): 보류·해제·조기 확정의 기준 시각과 멱등, 거부 코드, 검수 목록(구간·정렬·페이징·보상 공백),
  * 작업 대기 시즌, 강제 종료(기록, 재시도, 빈 보상 목록, 늦은 ack, 백업 분리), 장기 보류 경고와 해제 뒤 확정, 감사 로그.
  * 포트: TEST_PORT+6.
  * @returns 없음
@@ -2922,6 +2932,14 @@ async function reviewAdminScenarios() {
     check('V7 검수 목록 페이징: 범위 밖이어도 total 유지', paged.body.data?.total === 3 && paged.body.data.items.map((x) => x.memberId).join() === 'n2'
         && past.body.data?.total === 3 && past.body.data.items.length === 0, `(${JSON.stringify(paged.body.data)}, ${JSON.stringify(past.body.data)})`);
 
+    // 구간 B를 상위 41~50%로 바꾸면 P=10에서 B는 5위만이라 3~4위가 빈다. 확인 뒤 되돌린다 (뒤의 해제·확정 검사가 원래 구간을 쓴다)
+    await q('UPDATE ranking_reward_tier SET range_from = 41 WHERE ranking_id = ? AND tier_no = 2', [R]);
+    const gapped = await act('GET', R, 2, 'review');
+    await q('UPDATE ranking_reward_tier SET range_from = 3 WHERE ranking_id = ? AND tier_no = 2', [R]);
+    check('V15 보상 공백: 가순위 참가자 수와 지금 구간으로 계산 (공백 없으면 빈 배열, 1~2위 + 41~50% → 3~4위)',
+        list.body.data?.participants === 10 && JSON.stringify(list.body.data?.rewardGaps) === '[]' && past.body.data?.participants === 10
+        && JSON.stringify(gapped.body.data?.rewardGaps) === '[{"from":3,"to":4}]', `(${JSON.stringify(list.body.data?.rewardGaps)}, ${JSON.stringify(gapped.body.data?.rewardGaps)})`);
+
     await act('POST', R, 2, 'review/hold');
     const actionable = await adm('GET', '/seasons/actionable?size=100', { token: viewer });
     const pick = (id) => actionable.body.data?.items?.find((x) => x.rankingId === id);
@@ -2939,6 +2957,15 @@ async function reviewAdminScenarios() {
         forced.status === 200 && forced.body.data?.remaining === 3 && forced.body.data?.forcedBy === rid && forced.body.data?.changed === true && s9.st === 8 && s9.fb === rid && s9.fr === 'integration retired'
         && status9.map((x) => x.r).join() === '1,1,1,2' && forcedAgain.status === 200 && forcedAgain.body.data?.changed === false && forcedAgain.body.data?.remaining === null
         && forcedAgain.body.data?.forcedReason === 'integration retired', `(${JSON.stringify(forced.body)}, ${JSON.stringify(forcedAgain.body)}, ${JSON.stringify(s9)})`);
+
+    const hist = (await adm('GET', `/rankings/${D}/seasons`, { token: viewer })).body;
+    const histR = (await adm('GET', `/rankings/${R}/seasons?offset=1&size=1`, { token: viewer })).body;
+    const histMissing = (await adm('GET', '/rankings/4000000000/seasons', { token: viewer })).body.result;
+    const [f1] = (hist.data?.items ?? []).filter((x) => x.seasonNo === 1);
+    check('V16 시즌 이력: 모든 상태를 최신 시즌부터, 강제 종료 계정·이름·사유, 페이징, 없는 랭킹 1002 (viewer)',
+        hist.data?.total === 2 && hist.data.items.map((x) => `${x.seasonNo}:${x.status}`).join() === '2:8,1:8' && f1?.forcedBy === rid && typeof f1.forcedByName === 'string'
+        && f1.forcedReason === 'integration retired' && f1.settledAt !== null && hist.data.items[0].forcedBy === null
+        && histR.data?.total === 3 && histR.data.items.map((x) => x.seasonNo).join() === '2' && histMissing === 1002, `(${JSON.stringify(hist.data)}, ${JSON.stringify(histR.data)}, ${histMissing})`);
 
     const rewardsAfter = await callSp(A, 'SP_LIST_REWARD', [D, 1, '', 100]);
     const pendingList = await callSp(A, 'SP_LIST_REWARD_PENDING', []);
@@ -3079,7 +3106,6 @@ const clock = () => {
     const s = Math.floor((Date.now() - t0) / 1000);
     return `[${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}]`;
 };
-let where = '시작 전';
 let sectionAt = Date.now();
 const heartbeat = setInterval(() => console.log(`${clock()} ... 진행 중: ${where} (${Math.round((Date.now() - sectionAt) / 1000)}s, 통과 ${results.filter(Boolean).length}/${results.length})`), HEARTBEAT_MS);
 
@@ -3125,6 +3151,8 @@ try {
 check('unhandled rejection 없음', unhandled.length === 0, unhandled.map(String).join('; '));
 check('테스트 항목 문서(docs/08_TEST_CASES.md)가 테스트와 일치', (await import('./cases-doc.mjs')).casesDocUpToDate(), '(다르면 node tests/cases-doc.mjs)');
 const failed = results.filter((ok) => !ok).length;
+if (failures.length)
+    console.log(`\n실패 ${failures.length}건:\n${failures.map((f) => `FAIL ${f}`).join('\n')}`);
 console.log(`\n${clock()} ${aborted ? 'ABORTED — ' : ''}${results.length - failed}/${results.length} passed`);
 (await import(root + 'core/logger.js')).shutdownLogger();
 process.exitCode = failed ? 1 : 0;

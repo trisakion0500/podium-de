@@ -271,8 +271,8 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
   - ✅ 설치 패키징 — 빌드된 tarball(`npm run package`), 서버는 `npm ci --omit=dev`만, 폐쇄망용 `package:offline`(`node_modules` 포함), 설치 요구사항·DEFINER 계정 경고 ([D-84](docs/02_DECISIONS.md#d-84))
 - ⬜ 7단계: 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](docs/02_DECISIONS.md#d-85))
   - ✅ 로그인·셸 — 관리 API가 `dist/web/` 제공(화면 내 경로는 `index.html`), 로그인, 초기 비밀번호 변경 강제, 역할별 메뉴, 비밀번호 변경·로그아웃
-  - ✅ 랭킹 — 목록(이름·상태 검색)·등록·조회·수정(바꾼 칸만 PATCH, 순위 규칙 잠금, ENDED 확인), 보상 구간 교체, viewer는 읽기 전용
-  - ⬜ 검수·전달 (보상 공백 표시, [D-69](docs/02_DECISIONS.md#d-69))
+  - ✅ 랭킹 — 목록(이름·상태 검색)·등록·조회·수정(바꾼 칸만 PATCH, 순위 규칙 잠금, ENDED 확인), 시즌 이력(모든 상태), 보상 구간 교체, viewer는 읽기 전용
+  - ✅ 검수·전달 — 작업 대기 시즌, 검수 목록, 보류·해제·조기 확정, 강제 종료(사유), 확정 전 예상 보상 공백 표시 ([D-69](docs/02_DECISIONS.md#d-69))
   - ⬜ 제재
   - ⬜ 계정·감사 로그
 

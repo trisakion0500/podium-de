@@ -6,6 +6,7 @@ import { requireRole } from './session.js';
 import { memberIdSchema } from '../api/ranks.js';
 import { AdminRole } from '../core/codes.js';
 import { callSp, callSpRows, throwIfSpFailed } from '../core/db.js';
+import { rewardGaps } from '../worker/settle.js';
 
 const okSchema = (data: object) => ({ type: 'object', properties: { result: { type: 'integer', example: 0 }, data } });
 const seasonParams = {
@@ -108,6 +109,8 @@ export function registerReviewRoutes(app: FastifyInstance, deps: { pool: Pool; a
                 '- REVIEW 시즌만 조회할 수 있다(1701). 없는 시즌은 1002다.',
                 '- 포인트는 판정이 아니라 지표다. 제재는 제재 API로 따로 등록한다.',
                 '- 순위는 가순위, 보상은 지금 구간 기준의 예상값이다. 제재로 순위가 당겨져 구간에 새로 들어오는 멤버는 나오지 않는다.',
+                '- `rewardGaps`는 보상받는 순위 사이에 어느 구간에도 들지 않는 순위다(D-69). 가순위 참가자 수(제재 전)와 지금 구간으로 계산한 예상값이다.',
+                '  구간은 확정(FINALIZING) 때 고정되므로, 검수 중에 랭킹의 보상 구간을 고치면 이 시즌에 반영된다.',
             ].join('\n'),
             tags: ['review'],
             security: [{ session: [] }],
@@ -118,6 +121,18 @@ export function registerReviewRoutes(app: FastifyInstance, deps: { pool: Pool; a
                     type: 'object',
                     properties: {
                         total: { type: 'integer', description: '후보 수', example: 2 },
+                        participants: { type: 'integer', description: '가순위 참가자 수 (제재 전)', example: 1000 },
+                        rewardGaps: {
+                            type: 'array',
+                            description: '보상 공백 순위 범위 (없으면 빈 배열). 마지막 보상 순위 뒤는 공백이 아니다',
+                            items: {
+                                type: 'object',
+                                properties: {
+                                    from: { type: 'integer', description: '시작 순위 (포함)', example: 11 },
+                                    to: { type: 'integer', description: '끝 순위 (포함)', example: 100 },
+                                },
+                            },
+                        },
                         items: {
                             type: 'array',
                             items: {
@@ -142,10 +157,14 @@ export function registerReviewRoutes(app: FastifyInstance, deps: { pool: Pool; a
     }, async (req) => {
         const { result, rows } = await callSp(pool, 'SP_LIST_REVIEW_CANDIDATE', [req.params.id, req.params.n, req.query.offset, req.query.size]);
         throwIfSpFailed('SP_LIST_REVIEW_CANDIDATE', result);
+        const participants = Number(rows[0].participant_count);
+        const tiers = typeof rows[0].tiers === 'string' ? JSON.parse(rows[0].tiers) : rows[0].tiers;
         return {
             result: 0,
             data: {
-                total: rows[0]?.total_count ?? 0,
+                total: rows[0].total_count,
+                participants,
+                rewardGaps: rewardGaps(tiers, participants).map(([from, to]) => ({ from, to })),
                 items: rows.filter((r) => r.member_id !== null).map((r) => ({
                     memberId: r.member_id, rank: r.final_rank, score: Number(r.score), rewardCode: r.reward_code, points: Number(r.points),
                     previousPoints: Number(r.previous_points), rejectedCount: r.rejected_count, excluded: r.excluded === 1,
