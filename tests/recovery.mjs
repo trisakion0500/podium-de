@@ -2417,7 +2417,7 @@ async function admUp() {
 /**
  * 관리 API 랭킹 등록·수정 회귀 (01_DESIGN 2.7, 2.8, 10.4, D-79, D-81): 등록과 시즌 생성, 검증 거부(2009~2012, 2001), 역할,
  * 시즌 일정 변경, 운영 값, 조기 종료와 빈 파티션 정리, 늘리기(잘린 시즌 재계산), 끝난 랭킹·지난 시각 거부, ENDED, 보상 구간 교체,
- * SP 역할 재확인, 스케줄러 락 겹침, 감사 로그.
+ * SP 역할 재확인, 스케줄러 락 겹침, 감사 로그, 목록 검색(이름·상태).
  * 포트: TEST_PORT+6.
  * @returns 없음
  */
@@ -2586,6 +2586,25 @@ async function rankingAdminScenarios() {
     check('K15 감사 로그: 등록·수정(변경 전·후)·구간 교체, 앱 검증·락 거부를 포함한 실패도 기록',
         create?.a?.timeBits === 26 && update?.b?.name === 'RK' && tierLog?.b?.tiers?.length === 2 && tierLog?.a?.tiers?.length === 1 && failed.length === 0,
         `(${audit.length}건, 빠짐 ${JSON.stringify(failed)})`);
+
+    // 목록 검색: id는 'RK renamed'·ACTIVE(K6), rkEnd는 ENDED(K11)다. 위 변수 이름과 겹치지 않게 블록으로 둔다.
+    // 조건 결과가 한 페이지(100개)를 넘지 않도록 고유한 이름으로 거른다. rkEnd는 픽스처 공용 이름('rtest')이라 먼저 바꾼다.
+    {
+        await adm('PATCH', `/rankings/${IDS.rkEnd}`, { token: root, body: { name: 'RK search ended' } });
+        const list = async (qs) => (await adm('GET', `/rankings?size=100&${qs}`, { token: viewer })).body;
+        const byName = await list(`name=${encodeURIComponent('rk RENAMED')}`);
+        const literal = await list(`name=${encodeURIComponent('R_ renamed')}`);
+        const ended = await list(`name=${encodeURIComponent('RK search ended')}&status=3`);
+        const both = await list(`name=${encodeURIComponent('renamed')}&status=1`);
+        const bothNone = await list(`name=${encodeURIComponent('renamed')}&status=3`);
+        const badStatus = await list('status=4');
+        const has = (b, rid = id) => b.data?.items.some((r) => r.rankingId === rid);
+        check('K16 목록 검색: 이름 부분 일치(대소문자 무시, _는 글자 그대로), 상태, 함께, total은 조건에 맞는 수, 모르는 상태 2001',
+            has(byName) && byName.data.items.every((r) => /rk renamed/i.test(r.name)) && byName.data.total === byName.data.items.length
+            && !has(literal) && has(ended, IDS.rkEnd) && !has(ended) && ended.data.items.every((r) => r.status === 3)
+            && has(both) && both.data.items.every((r) => r.status === 1) && !has(bothNone) && badStatus.result === 2001,
+            `(${byName.data?.total}, ${literal.data?.total}, ${ended.data?.total}, ${both.data?.total}, ${bothNone.data?.total}, ${badStatus.result})`);
+    }
 }
 
 /**

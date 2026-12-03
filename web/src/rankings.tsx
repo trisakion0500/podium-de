@@ -215,12 +215,27 @@ function RankingList({ me, go, onExpired }: Props) {
     const [offset, setOffset] = useState(0);
     const [page, setPage] = useState<{ total: number; items: RankingItem[] } | null>(null);
     const [error, setError] = useState('');
+    // 입력 중인 조건과 적용된 조건을 나눈다. 검색 버튼을 눌러야 다시 읽는다.
+    const [name, setName] = useState('');
+    const [status, setStatus] = useState('');
+    const [filter, setFilter] = useState({ name: '', status: '' });
 
     useEffect(() => {
         setError('');
-        api<{ total: number; items: RankingItem[] }>('GET', `/rankings?offset=${offset}&size=${PAGE_SIZE}`)
+        const qs = new URLSearchParams({ offset: String(offset), size: String(PAGE_SIZE) });
+        if (filter.name)
+            qs.set('name', filter.name);
+        if (filter.status)
+            qs.set('status', filter.status);
+        api<{ total: number; items: RankingItem[] }>('GET', `/rankings?${qs}`)
             .then(setPage, failWith(onExpired, setError));
-    }, [offset]);
+    }, [offset, filter]);
+
+    const search = (e: FormEvent) => {
+        e.preventDefault();
+        setOffset(0);
+        setFilter({ name: name.trim(), status });
+    };
 
     return (
         <section>
@@ -228,6 +243,14 @@ function RankingList({ me, go, onExpired }: Props) {
                 <h2>랭킹</h2>
                 {me.role >= Role.OPERATOR && <button onClick={() => go('/rankings/new')}>등록</button>}
             </div>
+            <form onSubmit={search} className="bar">
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="이름 (부분 일치)" maxLength={128} />
+                <select value={status} onChange={(e) => setStatus(e.target.value)}>
+                    <option value="">상태 전체</option>
+                    {STATUS.map(([k, l]) => <option key={k} value={k}>{l.split(' ')[0]}</option>)}
+                </select>
+                <button>검색</button>
+            </form>
             {error && <p className="error">{error}</p>}
             {page && (
                 <>
@@ -391,6 +414,7 @@ function RankingDetail({ me, go, onExpired, id }: Props & { id: number }) {
     const [tierNotice, setTierNotice] = useState('');
     const [busy, setBusy] = useState(false);
 
+    // 정의만 다시 채운다. 보상 구간은 따로 저장하므로 정의 저장이 고치던 구간을 덮어쓰지 않게 한다.
     const load = (d: Definition) => {
         const f: Form = {};
         for (const field of FIELDS)
@@ -398,11 +422,13 @@ function RankingDetail({ me, go, onExpired, id }: Props & { id: number }) {
         setDef(d);
         setInitial(f);
         setForm(f);
-        setTiers(d.tiers);
     };
 
     useEffect(() => {
-        api<Definition>('GET', `/rankings/${id}`).then(load, failWith(onExpired, setError));
+        api<Definition>('GET', `/rankings/${id}`).then((d) => {
+            load(d);
+            setTiers(d.tiers);
+        }, failWith(onExpired, setError));
     }, [id]);
 
     const save = async (e: FormEvent) => {

@@ -52,6 +52,7 @@ button.link { padding: 0; background: none; color: var(--accent); }
 /* 목록·상세 화면 */
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
 .bar h2 { margin: 0; }
+form.bar { flex-direction: row; }
 .panel { margin-bottom: 16px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .grid .wide { grid-column: 1 / -1; }

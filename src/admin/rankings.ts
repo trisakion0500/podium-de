@@ -404,16 +404,18 @@ export function registerRankingRoutes(app: FastifyInstance, deps: { pool: Pool; 
     const viewer = requireRole(pool, AdminRole.VIEWER);
     const operator = requireRole(pool, AdminRole.OPERATOR);
 
-    app.get<{ Querystring: { offset: number; size: number } }>('/admin/v1/rankings', {
+    app.get<{ Querystring: { name?: string; status?: number; offset: number; size: number } }>('/admin/v1/rankings', {
         onRequest: viewer,
         schema: {
             summary: '랭킹 목록',
-            description: '랭킹을 ID순으로 돌려준다. 역할: viewer.',
+            description: '랭킹을 ID순으로 돌려준다. `name`(부분 일치, 대소문자 무시)·`status`로 거를 수 있고 `total`은 조건에 맞는 수다. 역할: viewer.',
             tags: ['rankings'],
             security: [{ session: [] }],
             querystring: {
                 type: 'object',
                 properties: {
+                    name: { type: 'string', minLength: 1, maxLength: 128, description: '이름 부분 일치 (%, _는 글자 그대로)', example: '주간' },
+                    status: { type: 'integer', enum: [1, 2, 3], description: '상태 (1: ACTIVE, 2: PAUSED, 3: ENDED)', example: 1 },
                     offset: { type: 'integer', minimum: 0, maximum: 4294967295, default: 0, description: '시작 위치 (0부터)', example: 0 },
                     size: { type: 'integer', minimum: 1, maximum: 100, default: 20, description: '개수 (최대 100)', example: 20 },
                 },
@@ -442,7 +444,8 @@ export function registerRankingRoutes(app: FastifyInstance, deps: { pool: Pool; 
             },
         },
     }, async (req) => {
-        const rows = await callSpRows(pool, 'SP_LIST_RANKING_DEFINITION_PAGE', [req.query.offset, req.query.size]);
+        const { name, status, offset, size } = req.query;
+        const rows = await callSpRows(pool, 'SP_LIST_RANKING_DEFINITION_PAGE', [name ?? null, status ?? null, offset, size]);
         return {
             result: 0,
             data: {

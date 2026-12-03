@@ -1284,7 +1284,7 @@ CREATE TABLE `api_credential` (
 
 | 메서드 | 경로 | 역할 | 설명 |
 | --- | --- | --- | --- |
-| GET | `/admin/v1/rankings?offset&size` | viewer | 랭킹 목록 (ID순) |
+| GET | `/admin/v1/rankings?name&status&offset&size` | viewer | 랭킹 목록 (ID순, 이름 부분 일치·상태로 거르기) |
 | GET | `/admin/v1/rankings/{id}` | viewer | 정의, 보상 구간, 끝나지 않은 시즌 |
 | POST | `/admin/v1/rankings` | operator | 등록 (정의 + 보상 구간) → `rankingId` |
 | PATCH | `/admin/v1/rankings/{id}` | operator | 수정. 보낸 필드만 바뀐다. 불변 필드를 보내면 2001 |

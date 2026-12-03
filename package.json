@@ -19,7 +19,8 @@
         "admin": "node dist/adminctl.js",
         "upgrade": "node dist/upgrade.js",
         "credential": "node dist/apikey.js",
-        "seed": "node tests/seed.mjs"
+        "seed": "node tests/seed.mjs",
+        "seed:clean": "node tests/seed.mjs --clean"
     },
     "dependencies": {
         "@fastify/static": "10.1.12",
