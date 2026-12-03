@@ -364,7 +364,7 @@ flowchart TD
         IDEM -- "있음, 같은 내용" --> RP["재전송: 반영 안 함<br/>현재 entry 상태 반환, replayed = 1<br/>(이전에 거부였으면 같은 거부)"]
         IDEM -- "있음, 다른 내용" --> X3["IDEMPOTENCY_CONFLICT"]
         IDEM -- "없음" --> HARD{"하드 검증<br/>범위, max_delta, SUM 결과 ≤ score_max"}
-        HARD -- "위반" --> REJ["ranking_submit_key INSERT<br/>rejected = 사유"]
+        HARD -- "위반" --> REJ["ranking_submit_key INSERT<br/>rejected = 사유<br/>(REJECTED 규칙이 켜져 있으면 트랜잭션 밖에서<br/>ranking_suspicion에 근거 적재, D-83)"]
         REJ --> X4["거부 반환"]
         HARD -- "통과" --> RULE{"update_rule"}
         RULE -- "BEST" --> BEST["ranking_entry ODKU<br/>새 기록이 더 좋을 때만<br/>achieved_at, version, updated_at 갱신<br/>score는 마지막에 (4.3)"]
@@ -379,7 +379,7 @@ flowchart TD
         KEYW["ranking_submit_key INSERT<br/>member_id, input_value"] --> RET["COMMIT<br/>score, achieved_at, version, replayed = 0 반환"]
     end
 
-    RET --> RED["composite 계산 → Redis Lua (5.3)<br/>version = 0이면 생략, 센티넬 없으면 버림<br/>BEST: ZADD GT(ASC는 LT), SUM: version 비교 후 ZADD<br/>(바뀌지 않은 값은 GT·version 비교로 무시됨)"]
+    RET --> RED["composite 계산 → Redis Lua (5.3)<br/>version = 0이면 생략, 센티넬 없으면 버림<br/>제재 대상(제외 집합)이면 쓰지 않음 (D-75)<br/>BEST: ZADD GT(ASC는 LT), SUM: version 비교 후 ZADD<br/>(바뀌지 않은 값은 GT·version 비교로 무시됨)"]
     RP --> RED
     RED -- "실패 시 L1 재시도 (6.1)<br/>그래도 실패하면 리컨실러가 맞춤 (6.2)" --> OK["성공 응답"]
     OK & XN & X0 & X1 & X2 & X3 & X4 -.-> HIST["제출 이력 기록 (로그 DB, 4.5)<br/>모든 결과, result_code 포함<br/>실패해도 응답에 영향 없음"]

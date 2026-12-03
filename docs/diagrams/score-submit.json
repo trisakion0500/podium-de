@@ -42,7 +42,7 @@
     { "id": "x1", "lane": "check", "col": 0, "yOffset": -135, "type": "security", "icon": "failure", "label": "RANKING_INACTIVE", "sublabel": "멱등 키 없음" },
     { "id": "x2", "lane": "check", "col": 0, "yOffset": -45, "type": "security", "icon": "failure", "label": "SEASON_MISMATCH", "sublabel": "시즌 밖, 멱등 키 없음" },
     { "id": "x3", "lane": "check", "col": 0, "yOffset": 45, "type": "security", "icon": "failure", "label": "IDEMPOTENCY_CONFLICT", "sublabel": "같은 키, 다른 내용" },
-    { "id": "rej", "lane": "check", "col": 0, "yOffset": 135, "type": "database", "icon": "failure", "label": "거부 기록 후 반환", "sublabel": "submit_key INSERT, rejected=사유" },
+    { "id": "rej", "lane": "check", "col": 0, "yOffset": 135, "type": "database", "icon": "failure", "label": "거부 기록 후 반환", "sublabel": "submit_key rejected, 근거 적재" },
     { "id": "replay", "lane": "check", "col": 5, "yOffset": 45, "type": "backend", "icon": "waiting", "label": "재전송", "sublabel": "반영 안 함, 현재 entry 반환", "tag": "replayed = 1" },
 
     { "id": "rule", "lane": "apply", "col": 1, "yOffset": -90, "type": "backend", "icon": "decision", "label": "update_rule" },
@@ -54,7 +54,7 @@
     { "id": "keyw", "lane": "apply", "col": 3, "yOffset": 0, "type": "database", "label": "submit_key INSERT", "sublabel": "member_id, input_value" },
     { "id": "ret", "lane": "apply", "col": 4, "yOffset": 0, "type": "database", "label": "COMMIT", "sublabel": "score·achieved_at·version", "tag": "replayed = 0" },
 
-    { "id": "redis", "lane": "resp", "col": 4, "type": "messagebus", "label": "Redis Lua (5.3)", "sublabel": "version 0 생략, 센티넬 없으면 버림", "tag": "BEST ZADD GT/LT · SUM version 비교" },
+    { "id": "redis", "lane": "resp", "col": 4, "type": "messagebus", "label": "Redis Lua (5.3)", "sublabel": "version 0·센티넬 없음·제재 제외", "tag": "BEST ZADD GT/LT · SUM version 비교" },
     { "id": "ok", "lane": "resp", "col": 3, "type": "backend", "icon": "success", "label": "성공 응답", "sublabel": "Redis 실패여도 성공" },
     { "id": "hist", "lane": "resp", "col": 2, "type": "database", "label": "제출 이력 (로그 DB)", "sublabel": "성공·거부 모든 결과, 응답 후" }
   ],
@@ -98,7 +98,8 @@
       "items": [
         "1101·2006·RANKING_INACTIVE·SEASON_MISMATCH는 submit_key를 남기지 않는다",
         "하드 검증 위반은 submit_key에 rejected 사유를 남겨, 재전송에 같은 거부를 돌려준다",
-        "거부도 제출 이력(로그 DB)에 모두 남는다"
+        "거부도 제출 이력(로그 DB)에 모두 남는다",
+        "하드 검증 거부는 suspicion_config에 REJECTED가 켜져 있으면 ranking_suspicion에 근거를 남긴다 (트랜잭션 밖 자동 커밋, 한 번만, D-83)"
       ]
     },
     {
@@ -114,7 +115,8 @@
       "title": "Redis는 투영",
       "items": [
         "Redis 반영 실패 시 L1 재시도 (6.1), 그래도 실패하면 리컨실러가 updated_at 변경분으로 맞춘다 (6.2)",
-        "재전송도 현재 entry를 돌려주므로 Redis 반영을 다시 시도하고, 오래된 값은 version 비교로 무시된다 (D-43)"
+        "재전송도 현재 entry를 돌려주므로 Redis 반영을 다시 시도하고, 오래된 값은 version 비교로 무시된다 (D-43)",
+        "제재(시즌·전 시즌 제외 집합) 멤버의 제출은 MySQL에는 반영되고 순위표에는 쓰지 않는다 (D-75)"
       ]
     }
   ]

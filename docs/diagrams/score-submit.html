@@ -5204,7 +5204,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- Main Diagram -->
     <div class="diagram-container" data-detail-level="read"
          data-preset-badge-editorial-plate="ARCHIFY / 도판 04">
-      <svg viewBox="0 0 1082 1272" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
+      <svg viewBox="0 0 1068 1272" data-reader-fit="width-first" data-layout-contract="readable-v2" role="img" lang="ko" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="">
         <title id="archify-diagram-title">Podium DE (싱글테넌트 랭킹 플랫폼)</title>
         <desc id="archify-diagram-description">스코어 적용 (제출 한 건)</desc>
         <!-- Definitions -->
@@ -5251,442 +5251,442 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <rect width="100%" height="100%" fill="url(#grid)" />
 
         <!-- Swimlanes -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="1026" height="286" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-0" x="40" y="52" width="1012" height="286" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="74" class="t-muted" font-size="10" font-weight="600">01 / API 앱 · SP 호출 전</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="358" width="1026" height="368" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="358" width="1012" height="368" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="380" class="t-muted" font-size="10" font-weight="600">02 / SP_SUBMIT_SCORE · 검증</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="746" width="1026" height="276" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="746" width="1012" height="276" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="768" class="t-muted" font-size="10" font-weight="600">03 / SP_SUBMIT_SCORE · 반영 (한 트랜잭션)</text>
 
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="1042" width="1026" height="106" rx="10" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-3" x="40" y="1042" width="1012" height="106" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="1064" class="t-muted" font-size="10" font-weight="600">04 / API 앱 · SP 응답 후</text>
 
         <!-- Phase headers -->
 
 
         <!-- Workflow groups -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-0" x="44" y="396" width="1014" height="326" rx="9" class="c-lane" stroke-width="1"/>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-0" x="44" y="396" width="1000" height="326" rx="9" class="c-lane" stroke-width="1"/>
         <text x="54" y="394" class="t-messagebus" font-size="7" font-weight="600">SP_SUBMIT_SCORE</text>
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-1" x="52" y="784" width="880" height="234" rx="9" class="c-lane" stroke-width="1"/>
-        <text x="62" y="782" class="t-messagebus" font-size="7" font-weight="600">SP_SUBMIT_SCORE</text>
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="group" data-composition-frame-id="group-1" x="46" y="784" width="872" height="234" rx="9" class="c-lane" stroke-width="1"/>
+        <text x="56" y="782" class="t-messagebus" font-size="7" font-weight="600">SP_SUBMIT_SCORE</text>
 
         <!-- Edge paths -->
-        <path data-edge-from="act" data-edge-to="season" data-edge-label="예" data-edge-key="0" data-edge-id="act-season" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,451;327.2,489" d="M 327.2 451 L 327.2 489" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="act" data-edge-to="x1" data-edge-label="아니오" data-edge-key="1" data-edge-id="act-x1" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="275.2,425;182,425" d="M 275.2 425 L 182 425" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="best" data-edge-to="keyw" data-edge-key="2" data-edge-id="best-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="636.4,811;700,811;700,875" d="M 636.4 811 L 692 811 Q 700 811 700 819 L 700 875" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="def" data-edge-to="rate" data-edge-label="있음" data-edge-key="3" data-edge-id="def-rate" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,236;327.2,274" d="M 327.2 236 L 327.2 274" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="def" data-edge-to="xn" data-edge-label="없음" data-edge-key="4" data-edge-id="def-xn" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="281.2,210;176,210" d="M 281.2 210 L 176 210" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="hard" data-edge-to="rej" data-edge-label="위반" data-edge-key="5" data-edge-id="hard-rej" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="251.2,695;212,695" d="M 251.2 695 L 212 695" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="hard" data-edge-to="rule" data-edge-label="통과" data-edge-key="6" data-edge-id="hard-rule" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,721;327.2,785" d="M 327.2 721 L 327.2 785" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="idem" data-edge-to="hard" data-edge-label="없음" data-edge-key="7" data-edge-id="idem-hard" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,631;327.2,669" d="M 327.2 631 L 327.2 669" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="idem" data-edge-to="replay" data-edge-label="같은 내용" data-edge-key="8" data-edge-id="idem-replay" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="375.2,605;914,605" d="M 375.2 605 L 914 605" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="idem" data-edge-to="x3" data-edge-label="다른 내용" data-edge-key="9" data-edge-id="idem-x3" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="279.2,605;196,605" d="M 279.2 605 L 196 605" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="in" data-edge-to="def" data-edge-key="10" data-edge-id="in-def" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,154;327.2,184" d="M 327.2 154 L 327.2 184" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="keyw" data-edge-to="ret" data-edge-key="11" data-edge-id="keyw-ret" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="756,901;800,901" d="M 756 901 L 800 901" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="norow" data-edge-to="keyw" data-edge-key="12" data-edge-id="norow-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="130,927;130,1038;700,1038;700,927" d="M 130 927 L 130 1030 Q 130 1038 138 1038 L 692 1038 Q 700 1038 700 1030 L 700 927" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ok" data-edge-to="hist" data-edge-label="응답 후" data-edge-key="13" data-edge-id="ok-hist" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="654,1110;602.4,1110" d="M 654 1110 L 602.4 1110" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="rate" data-edge-to="act" data-edge-label="통과" data-edge-key="14" data-edge-id="rate-act" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,326;327.2,399" d="M 327.2 326 L 327.2 399" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="rate" data-edge-to="x0" data-edge-label="초과" data-edge-key="15" data-edge-id="rate-x0" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="245.2,300;176,300" d="M 245.2 300 L 176 300" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="redis" data-edge-to="ok" data-edge-key="16" data-edge-id="redis-ok" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="778,1110;746,1110" d="M 778 1110 L 746 1110" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="replay" data-edge-to="redis" data-edge-label="재반영 시도" data-edge-key="17" data-edge-id="replay-redis" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="984,639;984,1110;950,1110" d="M 984 639 L 984 1102 Q 984 1110 976 1110 L 950 1110" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="ret" data-edge-to="redis" data-edge-label="composite" data-edge-key="18" data-edge-id="ret-redis" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="864,935;864,1076" d="M 864 935 L 864 1076" class="a-emphasis" data-animate="edge" style="--step:10" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="rule" data-edge-to="best" data-edge-label="BEST" data-edge-key="19" data-edge-id="rule-best" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="373.2,811;440.4,811" d="M 373.2 811 L 440.4 811" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="rule" data-edge-to="sumq" data-edge-label="SUM" data-edge-key="20" data-edge-id="rule-sumq" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,837;327.2,875" d="M 327.2 837 L 327.2 875" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="season" data-edge-to="idem" data-edge-label="예" data-edge-key="21" data-edge-id="season-idem" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="327.2,541;327.2,579" d="M 327.2 541 L 327.2 579" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="season" data-edge-to="x2" data-edge-label="아니오" data-edge-key="22" data-edge-id="season-x2" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="233.2,515;180,515" d="M 233.2 515 L 180 515" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
-        <path data-edge-from="sumi" data-edge-to="keyw" data-edge-key="23" data-edge-id="sumi-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="602.4,901;644,901" d="M 602.4 901 L 644 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="sumq" data-edge-to="norow" data-edge-label="없음, ≤ 0" data-edge-key="24" data-edge-id="sumq-norow" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="265.2,901;204,901" d="M 265.2 901 L 204 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="sumq" data-edge-to="sumi" data-edge-label="없음, 증분 &gt; 0" data-edge-key="25" data-edge-id="sumq-sumi" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="389.2,901;474.4,901" d="M 389.2 901 L 474.4 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="sumq" data-edge-to="sumu" data-edge-label="있음" data-edge-key="26" data-edge-id="sumq-sumu" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="327.2,927;327.2,965" d="M 327.2 927 L 327.2 965" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="sumu" data-edge-to="keyw" data-edge-key="27" data-edge-id="sumu-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="419.2,991;676,991;676,927" d="M 419.2 991 L 668 991 Q 676 991 676 983 L 676 927" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="act" data-edge-to="season" data-edge-label="예" data-edge-key="0" data-edge-id="act-season" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,451;321.2,489" d="M 321.2 451 L 321.2 489" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="act" data-edge-to="x1" data-edge-label="아니오" data-edge-key="1" data-edge-id="act-x1" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="269.2,425;176,425" d="M 269.2 425 L 176 425" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="best" data-edge-to="keyw" data-edge-key="2" data-edge-id="best-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="630.4,811;692,811;692,875" d="M 630.4 811 L 684 811 Q 692 811 692 819 L 692 875" class="a-default" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="def" data-edge-to="rate" data-edge-label="있음" data-edge-key="3" data-edge-id="def-rate" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,236;321.2,274" d="M 321.2 236 L 321.2 274" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="def" data-edge-to="xn" data-edge-label="없음" data-edge-key="4" data-edge-id="def-xn" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="275.2,210;170,210" d="M 275.2 210 L 170 210" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="hard" data-edge-to="rej" data-edge-label="위반" data-edge-key="5" data-edge-id="hard-rej" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="245.2,695;200,695" d="M 245.2 695 L 200 695" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="hard" data-edge-to="rule" data-edge-label="통과" data-edge-key="6" data-edge-id="hard-rule" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,721;321.2,785" d="M 321.2 721 L 321.2 785" class="a-emphasis" data-animate="edge" style="--step:6" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="idem" data-edge-to="hard" data-edge-label="없음" data-edge-key="7" data-edge-id="idem-hard" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,631;321.2,669" d="M 321.2 631 L 321.2 669" class="a-default" data-animate="edge" style="--step:5" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="idem" data-edge-to="replay" data-edge-label="같은 내용" data-edge-key="8" data-edge-id="idem-replay" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="369.2,605;900,605" d="M 369.2 605 L 900 605" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="idem" data-edge-to="x3" data-edge-label="다른 내용" data-edge-key="9" data-edge-id="idem-x3" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="273.2,605;190,605" d="M 273.2 605 L 190 605" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="in" data-edge-to="def" data-edge-key="10" data-edge-id="in-def" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,154;321.2,184" d="M 321.2 154 L 321.2 184" class="a-default" data-animate="edge" style="--step:0" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="keyw" data-edge-to="ret" data-edge-key="11" data-edge-id="keyw-ret" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="748,901;786,901" d="M 748 901 L 786 901" class="a-default" data-animate="edge" style="--step:9" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="norow" data-edge-to="keyw" data-edge-key="12" data-edge-id="norow-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="124,927;124,1038;692,1038;692,927" d="M 124 927 L 124 1030 Q 124 1038 132 1038 L 684 1038 Q 692 1038 692 1030 L 692 927" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ok" data-edge-to="hist" data-edge-label="응답 후" data-edge-key="13" data-edge-id="ok-hist" data-composition-routing="workflow-v2-auto" data-edge-role="async" data-composition-points="646,1110;594.4,1110" d="M 646 1110 L 594.4 1110" class="a-dashed" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="rate" data-edge-to="act" data-edge-label="통과" data-edge-key="14" data-edge-id="rate-act" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,326;321.2,399" d="M 321.2 326 L 321.2 399" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="rate" data-edge-to="x0" data-edge-label="초과" data-edge-key="15" data-edge-id="rate-x0" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="239.2,300;170,300" d="M 239.2 300 L 170 300" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="redis" data-edge-to="ok" data-edge-key="16" data-edge-id="redis-ok" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="770,1110;738,1110" d="M 770 1110 L 738 1110" class="a-emphasis" data-animate="edge" style="--step:12" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="replay" data-edge-to="redis" data-edge-label="재반영 시도" data-edge-key="17" data-edge-id="replay-redis" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="970,639;970,1110;930,1110" d="M 970 639 L 970 1102 Q 970 1110 962 1110 L 930 1110" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="ret" data-edge-to="redis" data-edge-label="composite" data-edge-key="18" data-edge-id="ret-redis" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="850,935;850,1076" d="M 850 935 L 850 1076" class="a-emphasis" data-animate="edge" style="--step:10" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="rule" data-edge-to="best" data-edge-label="BEST" data-edge-key="19" data-edge-id="rule-best" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="367.2,811;434.4,811" d="M 367.2 811 L 434.4 811" class="a-default" data-animate="edge" style="--step:7" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="rule" data-edge-to="sumq" data-edge-label="SUM" data-edge-key="20" data-edge-id="rule-sumq" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,837;321.2,875" d="M 321.2 837 L 321.2 875" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="season" data-edge-to="idem" data-edge-label="예" data-edge-key="21" data-edge-id="season-idem" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="321.2,541;321.2,579" d="M 321.2 541 L 321.2 579" class="a-default" data-animate="edge" style="--step:4" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="season" data-edge-to="x2" data-edge-label="아니오" data-edge-key="22" data-edge-id="season-x2" data-composition-routing="workflow-v2-auto" data-edge-role="error" data-composition-points="227.2,515;172,515" d="M 227.2 515 L 172 515" class="a-security" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead-security)"/>
+        <path data-edge-from="sumi" data-edge-to="keyw" data-edge-key="23" data-edge-id="sumi-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="596.4,901;636,901" d="M 596.4 901 L 636 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="sumq" data-edge-to="norow" data-edge-label="없음, ≤ 0" data-edge-key="24" data-edge-id="sumq-norow" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="259.2,901;198,901" d="M 259.2 901 L 198 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="sumq" data-edge-to="sumi" data-edge-label="없음, 증분 &gt; 0" data-edge-key="25" data-edge-id="sumq-sumi" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="383.2,901;468.4,901" d="M 383.2 901 L 468.4 901" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="sumq" data-edge-to="sumu" data-edge-label="있음" data-edge-key="26" data-edge-id="sumq-sumu" data-composition-routing="workflow-v2-auto" data-edge-role="branch" data-composition-points="321.2,927;321.2,965" d="M 321.2 927 L 321.2 965" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="sumu" data-edge-to="keyw" data-edge-key="27" data-edge-id="sumu-keyw" data-composition-routing="workflow-v2-auto" data-edge-role="" data-composition-points="413.2,991;668,991;668,927" d="M 413.2 991 L 660 991 Q 668 991 668 983 L 668 927" class="a-default" data-animate="edge" style="--step:12" stroke-width="1.4" marker-end="url(#arrowhead)"/>
 
         <!-- Nodes -->
         <g id="node-x0" data-node-id="x0" data-node-label="2006" tabindex="0" role="button" aria-label="2006 포커스, 멱등 키 없음, API 앱 · SP 호출 전" aria-pressed="false" data-node-kind="security" data-node-sublabel="멱등 키 없음" data-node-context="API 앱 · SP 호출 전">
           <title>2006 · 멱등 키 없음 · API 앱 · SP 호출 전</title>
-          <rect x="84" y="274" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="84" y="274" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(90 280) scale(0.6875)">
+          <rect x="78" y="274" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="78" y="274" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(84 280) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="295" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">2006</text>
-          <text data-detail="context" x="130" y="312" class="t-muted" font-size="8" text-anchor="middle">멱등 키 없음</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="295" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">2006</text>
+          <text data-detail="context" x="124" y="312" class="t-muted" font-size="8" text-anchor="middle">멱등 키 없음</text>
         </g>
 
         <g id="node-xn" data-node-id="xn" data-node-label="1101" tabindex="0" role="button" aria-label="1101 포커스, RANKING_NOT_FOUND, API 앱 · SP 호출 전" aria-pressed="false" data-node-kind="security" data-node-sublabel="RANKING_NOT_FOUND" data-node-context="API 앱 · SP 호출 전">
           <title>1101 · RANKING_NOT_FOUND · API 앱 · SP 호출 전</title>
-          <rect x="84" y="184" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="84" y="184" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(90 190) scale(0.6875)">
+          <rect x="78" y="184" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="78" y="184" width="92" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(84 190) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="205" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">1101</text>
-          <text data-detail="context" x="130" y="222" class="t-muted" font-size="8" text-anchor="middle">RANKING_NOT_FOUND</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="205" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">1101</text>
+          <text data-detail="context" x="124" y="222" class="t-muted" font-size="8" text-anchor="middle">RANKING_NOT_FOUND</text>
         </g>
 
         <g id="node-def" data-node-id="def" data-node-label="랭킹 정의 캐시" tabindex="0" role="button" aria-label="랭킹 정의 캐시 포커스, 30초 재조회 (D-56), API 앱 · SP 호출 전" aria-pressed="false" data-node-kind="backend" data-node-sublabel="30초 재조회 (D-56)" data-node-context="API 앱 · SP 호출 전">
           <title>랭킹 정의 캐시 · 30초 재조회 (D-56) · API 앱 · SP 호출 전</title>
-          <rect x="281.2" y="184" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="281.2" y="184" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(287.2 190) scale(0.6875)">
+          <rect x="275.2" y="184" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="275.2" y="184" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(281.2 190) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="215" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">랭킹 정의 캐시</text>
-          <text data-detail="context" x="327.2" y="229.3" class="t-muted" font-size="7.7" text-anchor="middle">30초 재조회 (D-56)</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="215" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">랭킹 정의 캐시</text>
+          <text data-detail="context" x="321.2" y="229.3" class="t-muted" font-size="7.7" text-anchor="middle">30초 재조회 (D-56)</text>
         </g>
 
         <g id="node-in" data-node-id="in" data-node-label="스코어 제출" tabindex="0" role="button" aria-label="스코어 제출 포커스, 인증·형식 검사 통과, API 앱 · SP 호출 전" aria-pressed="false" data-node-kind="external" data-node-sublabel="인증·형식 검사 통과" data-node-tag="memberId·value·seasonNo·requestId" data-node-context="API 앱 · SP 호출 전">
           <title>스코어 제출 · 인증·형식 검사 통과 · API 앱 · SP 호출 전 · memberId·value·seasonNo·requestId</title>
-          <rect x="253.2" y="86" width="148" height="68" rx="8" class="c-mask"/>
-          <rect x="253.2" y="86" width="148" height="68" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(259.2 92) scale(0.6875)">
+          <rect x="247.2" y="86" width="148" height="68" rx="8" class="c-mask"/>
+          <rect x="247.2" y="86" width="148" height="68" rx="8" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(253.2 92) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="107" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">스코어 제출</text>
-          <text data-detail="context" x="327.2" y="124" class="t-muted" font-size="8" text-anchor="middle">인증·형식 검사 통과</text>
-        <text data-detail="fine" x="327.2" y="142" class="t-external" font-size="7" text-anchor="middle">memberId·value·seasonNo·requestId</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="107" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">스코어 제출</text>
+          <text data-detail="context" x="321.2" y="124" class="t-muted" font-size="8" text-anchor="middle">인증·형식 검사 통과</text>
+        <text data-detail="fine" x="321.2" y="142" class="t-external" font-size="7" text-anchor="middle">memberId·value·seasonNo·requestId</text>
         </g>
 
         <g id="node-rate" data-node-id="rate" data-node-label="제출 빈도" tabindex="0" role="button" aria-label="제출 빈도 포커스, max_submit_per_min, 장애 시 통과, API 앱 · SP 호출 전" aria-pressed="false" data-node-kind="backend" data-node-sublabel="max_submit_per_min, 장애 시 통과" data-node-context="API 앱 · SP 호출 전">
           <title>제출 빈도 · max_submit_per_min, 장애 시 통과 · API 앱 · SP 호출 전</title>
-          <rect x="245.2" y="274" width="164" height="52" rx="8" class="c-mask"/>
-          <rect x="245.2" y="274" width="164" height="52" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(251.2 280) scale(0.6875)">
+          <rect x="239.2" y="274" width="164" height="52" rx="8" class="c-mask"/>
+          <rect x="239.2" y="274" width="164" height="52" rx="8" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(245.2 280) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="295" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">제출 빈도</text>
-          <text data-detail="context" x="327.2" y="312" class="t-muted" font-size="8" text-anchor="middle">max_submit_per_min, 장애 시 통과</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="295" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">제출 빈도</text>
+          <text data-detail="context" x="321.2" y="312" class="t-muted" font-size="8" text-anchor="middle">max_submit_per_min, 장애 시 통과</text>
         </g>
 
-        <g id="node-rej" data-node-id="rej" data-node-label="거부 기록 후 반환" tabindex="0" role="button" aria-label="거부 기록 후 반환 포커스, submit_key INSERT, rejected=사유, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="submit_key INSERT, rejected=사유" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
-          <title>거부 기록 후 반환 · submit_key INSERT, rejected=사유 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="48" y="669" width="164" height="52" rx="8" class="c-mask"/>
-          <rect x="48" y="669" width="164" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+        <g id="node-rej" data-node-id="rej" data-node-label="거부 기록 후 반환" tabindex="0" role="button" aria-label="거부 기록 후 반환 포커스, submit_key rejected, 근거 적재, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="submit_key rejected, 근거 적재" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
+          <title>거부 기록 후 반환 · submit_key rejected, 근거 적재 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
+          <rect x="48" y="669" width="152" height="52" rx="8" class="c-mask"/>
+          <rect x="48" y="669" width="152" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-database" transform="translate(54 675) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="690" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">거부 기록 후 반환</text>
-          <text data-detail="context" x="130" y="707" class="t-muted" font-size="8" text-anchor="middle">submit_key INSERT, rejected=사유</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="690" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">거부 기록 후 반환</text>
+          <text data-detail="context" x="124" y="707" class="t-muted" font-size="8" text-anchor="middle">submit_key rejected, 근거 적재</text>
         </g>
 
         <g id="node-x1" data-node-id="x1" data-node-label="RANKING_INACTIVE" tabindex="0" role="button" aria-label="RANKING_INACTIVE 포커스, 멱등 키 없음, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="security" data-node-sublabel="멱등 키 없음" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>RANKING_INACTIVE · 멱등 키 없음 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="78" y="399" width="104" height="52" rx="8" class="c-mask"/>
-          <rect x="78" y="399" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(84 405) scale(0.6875)">
+          <rect x="72" y="399" width="104" height="52" rx="8" class="c-mask"/>
+          <rect x="72" y="399" width="104" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(78 405) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="430" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">RANKING_INACTIVE</text>
-          <text data-detail="context" x="130" y="444.6" class="t-muted" font-size="8" text-anchor="middle">멱등 키 없음</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="430" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">RANKING_INACTIVE</text>
+          <text data-detail="context" x="124" y="444.6" class="t-muted" font-size="8" text-anchor="middle">멱등 키 없음</text>
         </g>
 
         <g id="node-x2" data-node-id="x2" data-node-label="SEASON_MISMATCH" tabindex="0" role="button" aria-label="SEASON_MISMATCH 포커스, 시즌 밖, 멱등 키 없음, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="security" data-node-sublabel="시즌 밖, 멱등 키 없음" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>SEASON_MISMATCH · 시즌 밖, 멱등 키 없음 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="80" y="489" width="100" height="52" rx="8" class="c-mask"/>
-          <rect x="80" y="489" width="100" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(86 495) scale(0.6875)">
+          <rect x="76" y="489" width="96" height="52" rx="8" class="c-mask"/>
+          <rect x="76" y="489" width="96" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(82 495) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="520.3" class="t-primary" font-size="10.2" font-weight="600" text-anchor="middle">SEASON_MISMATCH</text>
-          <text data-detail="context" x="130" y="534.2" class="t-muted" font-size="7.3" text-anchor="middle">시즌 밖, 멱등 키 없음</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="519.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">SEASON_MISMATCH</text>
+          <text data-detail="context" x="124" y="532.9" class="t-muted" font-size="6.9" text-anchor="middle">시즌 밖, 멱등 키 없음</text>
         </g>
 
         <g id="node-x3" data-node-id="x3" data-node-label="IDEMPOTENCY_CONFLICT" tabindex="0" role="button" aria-label="IDEMPOTENCY_CONFLICT 포커스, 같은 키, 다른 내용, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="security" data-node-sublabel="같은 키, 다른 내용" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>IDEMPOTENCY_CONFLICT · 같은 키, 다른 내용 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="64" y="579" width="132" height="52" rx="8" class="c-mask"/>
-          <rect x="64" y="579" width="132" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(70 585) scale(0.6875)">
+          <rect x="58" y="579" width="132" height="52" rx="8" class="c-mask"/>
+          <rect x="58" y="579" width="132" height="52" rx="8" class="c-security" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="failure" class="semantic-sigil s-security" transform="translate(64 585) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.7 5.7 4.6 4.6m0-4.6-4.6 4.6"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="610.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">IDEMPOTENCY_CONFLICT</text>
-          <text data-detail="context" x="130" y="625.1" class="t-muted" font-size="8" text-anchor="middle">같은 키, 다른 내용</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="610.4" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">IDEMPOTENCY_CONFLICT</text>
+          <text data-detail="context" x="124" y="625.1" class="t-muted" font-size="8" text-anchor="middle">같은 키, 다른 내용</text>
         </g>
 
         <g id="node-act" data-node-id="act" data-node-label="status = ACTIVE?" tabindex="0" role="button" aria-label="status = ACTIVE? 포커스, ranking_definition, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ranking_definition" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>status = ACTIVE? · ranking_definition · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="275.2" y="399" width="104" height="52" rx="8" class="c-mask"/>
-          <rect x="275.2" y="399" width="104" height="52" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(281.2 405) scale(0.6875)">
+          <rect x="269.2" y="399" width="104" height="52" rx="8" class="c-mask"/>
+          <rect x="269.2" y="399" width="104" height="52" rx="8" class="c-backend" data-animate="node" style="--step:3" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(275.2 405) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="430" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">status = ACTIVE?</text>
-          <text data-detail="context" x="327.2" y="444.6" class="t-muted" font-size="8" text-anchor="middle">ranking_definition</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="430" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">status = ACTIVE?</text>
+          <text data-detail="context" x="321.2" y="444.6" class="t-muted" font-size="8" text-anchor="middle">ranking_definition</text>
         </g>
 
         <g id="node-hard" data-node-id="hard" data-node-label="하드 검증" tabindex="0" role="button" aria-label="하드 검증 포커스, 범위·max_delta·SUM ≤ score_max, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="범위·max_delta·SUM ≤ score_max" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>하드 검증 · 범위·max_delta·SUM ≤ score_max · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="251.2" y="669" width="152" height="52" rx="8" class="c-mask"/>
-          <rect x="251.2" y="669" width="152" height="52" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(257.2 675) scale(0.6875)">
+          <rect x="245.2" y="669" width="152" height="52" rx="8" class="c-mask"/>
+          <rect x="245.2" y="669" width="152" height="52" rx="8" class="c-backend" data-animate="node" style="--step:6" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(251.2 675) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="690" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">하드 검증</text>
-          <text data-detail="context" x="327.2" y="707" class="t-muted" font-size="8" text-anchor="middle">범위·max_delta·SUM ≤ score_max</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="690" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">하드 검증</text>
+          <text data-detail="context" x="321.2" y="707" class="t-muted" font-size="8" text-anchor="middle">범위·max_delta·SUM ≤ score_max</text>
         </g>
 
         <g id="node-idem" data-node-id="idem" data-node-label="같은 requestId?" tabindex="0" role="button" aria-label="같은 requestId? 포커스, ranking_submit_key, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="ranking_submit_key" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>같은 requestId? · ranking_submit_key · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="279.2" y="579" width="96" height="52" rx="8" class="c-mask"/>
-          <rect x="279.2" y="579" width="96" height="52" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(285.2 585) scale(0.6875)">
+          <rect x="273.2" y="579" width="96" height="52" rx="8" class="c-mask"/>
+          <rect x="273.2" y="579" width="96" height="52" rx="8" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(279.2 585) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="609.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">같은 requestId?</text>
-          <text data-detail="context" x="327.2" y="624.3" class="t-muted" font-size="8" text-anchor="middle">ranking_submit_key</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="609.7" class="t-primary" font-size="9.7" font-weight="600" text-anchor="middle">같은 requestId?</text>
+          <text data-detail="context" x="321.2" y="624.3" class="t-muted" font-size="8" text-anchor="middle">ranking_submit_key</text>
         </g>
 
         <g id="node-season" data-node-id="season" data-node-label="현재 시즌?" tabindex="0" role="button" aria-label="현재 시즌? 포커스, UTC_TIMESTAMP(3) ∈ [start_at, end_at), SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="UTC_TIMESTAMP(3) ∈ [start_at, end_at)" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>현재 시즌? · UTC_TIMESTAMP(3) ∈ [start_at, end_at) · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE</title>
-          <rect x="233.2" y="489" width="188" height="52" rx="8" class="c-mask"/>
-          <rect x="233.2" y="489" width="188" height="52" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(239.2 495) scale(0.6875)">
+          <rect x="227.2" y="489" width="188" height="52" rx="8" class="c-mask"/>
+          <rect x="227.2" y="489" width="188" height="52" rx="8" class="c-backend" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(233.2 495) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="510" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">현재 시즌?</text>
-          <text data-detail="context" x="327.2" y="527" class="t-muted" font-size="8" text-anchor="middle">UTC_TIMESTAMP(3) ∈ [start_at, end_at)</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="510" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">현재 시즌?</text>
+          <text data-detail="context" x="321.2" y="527" class="t-muted" font-size="8" text-anchor="middle">UTC_TIMESTAMP(3) ∈ [start_at, end_at)</text>
         </g>
 
         <g id="node-replay" data-node-id="replay" data-node-label="재전송" tabindex="0" role="button" aria-label="재전송 포커스, 반영 안 함, 현재 entry 반환, SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="반영 안 함, 현재 entry 반환" data-node-tag="replayed = 1" data-node-context="SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE">
           <title>재전송 · 반영 안 함, 현재 entry 반환 · SP_SUBMIT_SCORE · 검증 › SP_SUBMIT_SCORE · replayed = 1</title>
-          <rect x="914" y="571" width="140" height="68" rx="8" class="c-mask"/>
-          <rect x="914" y="571" width="140" height="68" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-backend" transform="translate(920 577) scale(0.6875)">
+          <rect x="900" y="571" width="140" height="68" rx="8" class="c-mask"/>
+          <rect x="900" y="571" width="140" height="68" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="waiting" class="semantic-sigil s-backend" transform="translate(906 577) scale(0.6875)">
             <path d="M4 2.5h8M4 13.5h8M5 3c0 2.8 2 3.2 3 5-1 1.8-3 2.2-3 5M11 3c0 2.8-2 3.2-3 5 1 1.8 3 2.2 3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="984" y="592" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">재전송</text>
-          <text data-detail="context" x="984" y="609" class="t-muted" font-size="8" text-anchor="middle">반영 안 함, 현재 entry 반환</text>
-        <text data-detail="fine" x="984" y="627" class="t-backend" font-size="7" text-anchor="middle">replayed = 1</text>
+          <text data-node-label="" data-detail-anchor="" x="970" y="592" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">재전송</text>
+          <text data-detail="context" x="970" y="609" class="t-muted" font-size="8" text-anchor="middle">반영 안 함, 현재 entry 반환</text>
+        <text data-detail="fine" x="970" y="627" class="t-backend" font-size="7" text-anchor="middle">replayed = 1</text>
         </g>
 
         <g id="node-norow" data-node-id="norow" data-node-label="행 만들지 않음" tabindex="0" role="button" aria-label="행 만들지 않음 포커스, score = 0, version = 0 (D-32), SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-sublabel="score = 0, version = 0 (D-32)" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>행 만들지 않음 · score = 0, version = 0 (D-32) · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="56" y="875" width="148" height="52" rx="8" class="c-mask"/>
-          <rect x="56" y="875" width="148" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(62 881) scale(0.6875)">
+          <rect x="50" y="875" width="148" height="52" rx="8" class="c-mask"/>
+          <rect x="50" y="875" width="148" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(56 881) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="130" y="896" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">행 만들지 않음</text>
-          <text data-detail="context" x="130" y="913" class="t-muted" font-size="8" text-anchor="middle">score = 0, version = 0 (D-32)</text>
+          <text data-node-label="" data-detail-anchor="" x="124" y="896" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">행 만들지 않음</text>
+          <text data-detail="context" x="124" y="913" class="t-muted" font-size="8" text-anchor="middle">score = 0, version = 0 (D-32)</text>
         </g>
 
         <g id="node-rule" data-node-id="rule" data-node-label="update_rule" tabindex="0" role="button" aria-label="update_rule 포커스, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>update_rule · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="281.2" y="785" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="281.2" y="785" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(287.2 791) scale(0.6875)">
+          <rect x="275.2" y="785" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="275.2" y="785" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:7" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(281.2 791) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" x="327.2" y="817.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">update_rule</text>
+          <text data-node-label="" x="321.2" y="817.2" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">update_rule</text>
         </g>
 
         <g id="node-sumq" data-node-id="sumq" data-node-label="SUM: entry 행 있음?" tabindex="0" role="button" aria-label="SUM: entry 행 있음? 포커스, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="backend" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>SUM: entry 행 있음? · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="265.2" y="875" width="124" height="52" rx="8" class="c-mask"/>
-          <rect x="265.2" y="875" width="124" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(271.2 881) scale(0.6875)">
+          <rect x="259.2" y="875" width="124" height="52" rx="8" class="c-mask"/>
+          <rect x="259.2" y="875" width="124" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="decision" class="semantic-sigil s-backend" transform="translate(265.2 881) scale(0.6875)">
             <path d="M8 2.2 13.8 8 8 13.8 2.2 8Z"/>
           </g>
-          <text data-node-label="" x="327.2" y="906.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">SUM: entry 행 있음?</text>
+          <text data-node-label="" x="321.2" y="906.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">SUM: entry 행 있음?</text>
         </g>
 
         <g id="node-sumu" data-node-id="sumu" data-node-label="entry UPDATE" tabindex="0" role="button" aria-label="entry UPDATE 포커스, GREATEST(score + 증분, 0), 바뀔 때만, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="GREATEST(score + 증분, 0), 바뀔 때만" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>entry UPDATE · GREATEST(score + 증분, 0), 바뀔 때만 · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="235.2" y="965" width="184" height="52" rx="8" class="c-mask"/>
-          <rect x="235.2" y="965" width="184" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(241.2 971) scale(0.6875)">
+          <rect x="229.2" y="965" width="184" height="52" rx="8" class="c-mask"/>
+          <rect x="229.2" y="965" width="184" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(235.2 971) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="327.2" y="986" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">entry UPDATE</text>
-          <text data-detail="context" x="327.2" y="1003" class="t-muted" font-size="8" text-anchor="middle">GREATEST(score + 증분, 0), 바뀔 때만</text>
+          <text data-node-label="" data-detail-anchor="" x="321.2" y="986" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">entry UPDATE</text>
+          <text data-detail="context" x="321.2" y="1003" class="t-muted" font-size="8" text-anchor="middle">GREATEST(score + 증분, 0), 바뀔 때만</text>
         </g>
 
         <g id="node-best" data-node-id="best" data-node-label="BEST: entry ODKU" tabindex="0" role="button" aria-label="BEST: entry ODKU 포커스, 더 좋을 때만 갱신, score는 마지막 (4.3), SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="더 좋을 때만 갱신, score는 마지막 (4.3)" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>BEST: entry ODKU · 더 좋을 때만 갱신, score는 마지막 (4.3) · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="440.4" y="785" width="196" height="52" rx="8" class="c-mask"/>
-          <rect x="440.4" y="785" width="196" height="52" rx="8" class="c-database" data-animate="node" style="--step:8" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(446.4 791) scale(0.6875)">
+          <rect x="434.4" y="785" width="196" height="52" rx="8" class="c-mask"/>
+          <rect x="434.4" y="785" width="196" height="52" rx="8" class="c-database" data-animate="node" style="--step:8" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(440.4 791) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="538.4" y="806" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">BEST: entry ODKU</text>
-          <text data-detail="context" x="538.4" y="823" class="t-muted" font-size="8" text-anchor="middle">더 좋을 때만 갱신, score는 마지막 (4.3)</text>
+          <text data-node-label="" data-detail-anchor="" x="532.4" y="806" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">BEST: entry ODKU</text>
+          <text data-detail="context" x="532.4" y="823" class="t-muted" font-size="8" text-anchor="middle">더 좋을 때만 갱신, score는 마지막 (4.3)</text>
         </g>
 
         <g id="node-sumi" data-node-id="sumi" data-node-label="entry INSERT" tabindex="0" role="button" aria-label="entry INSERT 포커스, score = 증분, version = 1, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="score = 증분, version = 1" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>entry INSERT · score = 증분, version = 1 · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="474.4" y="875" width="128" height="52" rx="8" class="c-mask"/>
-          <rect x="474.4" y="875" width="128" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(480.4 881) scale(0.6875)">
+          <rect x="468.4" y="875" width="128" height="52" rx="8" class="c-mask"/>
+          <rect x="468.4" y="875" width="128" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(474.4 881) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="538.4" y="896" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">entry INSERT</text>
-          <text data-detail="context" x="538.4" y="913" class="t-muted" font-size="8" text-anchor="middle">score = 증분, version = 1</text>
+          <text data-node-label="" data-detail-anchor="" x="532.4" y="896" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">entry INSERT</text>
+          <text data-detail="context" x="532.4" y="913" class="t-muted" font-size="8" text-anchor="middle">score = 증분, version = 1</text>
         </g>
 
         <g id="node-keyw" data-node-id="keyw" data-node-label="submit_key INSERT" tabindex="0" role="button" aria-label="submit_key INSERT 포커스, member_id, input_value, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="member_id, input_value" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>submit_key INSERT · member_id, input_value · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE</title>
-          <rect x="644" y="875" width="112" height="52" rx="8" class="c-mask"/>
-          <rect x="644" y="875" width="112" height="52" rx="8" class="c-database" data-animate="node" style="--step:9" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(650 881) scale(0.6875)">
+          <rect x="636" y="875" width="112" height="52" rx="8" class="c-mask"/>
+          <rect x="636" y="875" width="112" height="52" rx="8" class="c-database" data-animate="node" style="--step:9" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(642 881) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="700" y="906.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">submit_key INSERT</text>
-          <text data-detail="context" x="700" y="920.6" class="t-muted" font-size="7.8" text-anchor="middle">member_id, input_value</text>
+          <text data-node-label="" data-detail-anchor="" x="692" y="906.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">submit_key INSERT</text>
+          <text data-detail="context" x="692" y="920.6" class="t-muted" font-size="7.8" text-anchor="middle">member_id, input_value</text>
         </g>
 
         <g id="node-ret" data-node-id="ret" data-node-label="COMMIT" tabindex="0" role="button" aria-label="COMMIT 포커스, score·achieved_at·version, SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE" aria-pressed="false" data-node-kind="database" data-node-sublabel="score·achieved_at·version" data-node-tag="replayed = 0" data-node-context="SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE">
           <title>COMMIT · score·achieved_at·version · SP_SUBMIT_SCORE · 반영 (한 트랜잭션) › SP_SUBMIT_SCORE · replayed = 0</title>
-          <rect x="800" y="867" width="128" height="68" rx="8" class="c-mask"/>
-          <rect x="800" y="867" width="128" height="68" rx="8" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(806 873) scale(0.6875)">
+          <rect x="786" y="867" width="128" height="68" rx="8" class="c-mask"/>
+          <rect x="786" y="867" width="128" height="68" rx="8" class="c-database" data-animate="node" style="--step:10" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(792 873) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="864" y="888" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">COMMIT</text>
-          <text data-detail="context" x="864" y="905" class="t-muted" font-size="8" text-anchor="middle">score·achieved_at·version</text>
-        <text data-detail="fine" x="864" y="923" class="t-database" font-size="7" text-anchor="middle">replayed = 0</text>
+          <text data-node-label="" data-detail-anchor="" x="850" y="888" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">COMMIT</text>
+          <text data-detail="context" x="850" y="905" class="t-muted" font-size="8" text-anchor="middle">score·achieved_at·version</text>
+        <text data-detail="fine" x="850" y="923" class="t-database" font-size="7" text-anchor="middle">replayed = 0</text>
         </g>
 
         <g id="node-hist" data-node-id="hist" data-node-label="제출 이력 (로그 DB)" tabindex="0" role="button" aria-label="제출 이력 (로그 DB) 포커스, 성공·거부 모든 결과, 응답 후, API 앱 · SP 응답 후" aria-pressed="false" data-node-kind="database" data-node-sublabel="성공·거부 모든 결과, 응답 후" data-node-context="API 앱 · SP 응답 후">
           <title>제출 이력 (로그 DB) · 성공·거부 모든 결과, 응답 후 · API 앱 · SP 응답 후</title>
-          <rect x="474.4" y="1084" width="128" height="52" rx="8" class="c-mask"/>
-          <rect x="474.4" y="1084" width="128" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(480.4 1090) scale(0.6875)">
+          <rect x="470.4" y="1084" width="124" height="52" rx="8" class="c-mask"/>
+          <rect x="470.4" y="1084" width="124" height="52" rx="8" class="c-database" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(476.4 1090) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="538.4" y="1115.6" class="t-primary" font-size="10.5" font-weight="600" text-anchor="middle">제출 이력 (로그 DB)</text>
-          <text data-detail="context" x="538.4" y="1129.3" class="t-muted" font-size="7.1" text-anchor="middle">성공·거부 모든 결과, 응답 후</text>
+          <text data-node-label="" data-detail-anchor="" x="532.4" y="1115.2" class="t-primary" font-size="10.1" font-weight="600" text-anchor="middle">제출 이력 (로그 DB)</text>
+          <text data-detail="context" x="532.4" y="1128.6" class="t-muted" font-size="6.9" text-anchor="middle">성공·거부 모든 결과, 응답 후</text>
         </g>
 
         <g id="node-ok" data-node-id="ok" data-node-label="성공 응답" tabindex="0" role="button" aria-label="성공 응답 포커스, Redis 실패여도 성공, API 앱 · SP 응답 후" aria-pressed="false" data-node-kind="backend" data-node-sublabel="Redis 실패여도 성공" data-node-context="API 앱 · SP 응답 후">
           <title>성공 응답 · Redis 실패여도 성공 · API 앱 · SP 응답 후</title>
-          <rect x="654" y="1084" width="92" height="52" rx="8" class="c-mask"/>
-          <rect x="654" y="1084" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(660 1090) scale(0.6875)">
+          <rect x="646" y="1084" width="92" height="52" rx="8" class="c-mask"/>
+          <rect x="646" y="1084" width="92" height="52" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="success" class="semantic-sigil s-backend" transform="translate(652 1090) scale(0.6875)">
             <circle cx="8" cy="8" r="5.3"/>
             <path d="m5.2 8 1.8 1.8 3.8-4"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="702.7" y="1105" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">성공 응답</text>
-          <text data-detail="context" x="700" y="1122" class="t-muted" font-size="7.3" text-anchor="middle">Redis 실패여도 성공</text>
+          <text data-node-label="" data-detail-anchor="" x="694.7" y="1105" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">성공 응답</text>
+          <text data-detail="context" x="692" y="1122" class="t-muted" font-size="7.3" text-anchor="middle">Redis 실패여도 성공</text>
         </g>
 
-        <g id="node-redis" data-node-id="redis" data-node-label="Redis Lua (5.3)" tabindex="0" role="button" aria-label="Redis Lua (5.3) 포커스, version 0 생략, 센티넬 없으면 버림, API 앱 · SP 응답 후" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="version 0 생략, 센티넬 없으면 버림" data-node-tag="BEST ZADD GT/LT · SUM version 비교" data-node-context="API 앱 · SP 응답 후">
-          <title>Redis Lua (5.3) · version 0 생략, 센티넬 없으면 버림 · API 앱 · SP 응답 후 · BEST ZADD GT/LT · SUM version 비교</title>
-          <rect x="778" y="1076" width="172" height="68" rx="8" class="c-mask"/>
-          <rect x="778" y="1076" width="172" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step:11" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(784 1082) scale(0.6875)">
+        <g id="node-redis" data-node-id="redis" data-node-label="Redis Lua (5.3)" tabindex="0" role="button" aria-label="Redis Lua (5.3) 포커스, version 0·센티넬 없음·제재 제외, API 앱 · SP 응답 후" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="version 0·센티넬 없음·제재 제외" data-node-tag="BEST ZADD GT/LT · SUM version 비교" data-node-context="API 앱 · SP 응답 후">
+          <title>Redis Lua (5.3) · version 0·센티넬 없음·제재 제외 · API 앱 · SP 응답 후 · BEST ZADD GT/LT · SUM version 비교</title>
+          <rect x="770" y="1076" width="160" height="68" rx="8" class="c-mask"/>
+          <rect x="770" y="1076" width="160" height="68" rx="8" class="c-messagebus" data-animate="node" style="--step:11" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(776 1082) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="864" y="1097" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Redis Lua (5.3)</text>
-          <text data-detail="context" x="864" y="1114" class="t-muted" font-size="8" text-anchor="middle">version 0 생략, 센티넬 없으면 버림</text>
-        <text data-detail="fine" x="864" y="1132" class="t-messagebus" font-size="7" text-anchor="middle">BEST ZADD GT/LT · SUM version 비교</text>
+          <text data-node-label="" data-detail-anchor="" x="850" y="1097" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Redis Lua (5.3)</text>
+          <text data-detail="context" x="850" y="1114" class="t-muted" font-size="8" text-anchor="middle">version 0·센티넬 없음·제재 제외</text>
+        <text data-detail="fine" x="850" y="1132" class="t-messagebus" font-size="7" text-anchor="middle">BEST ZADD GT/LT · SUM version 비교</text>
         </g>
 
         <!-- Edge labels -->
         <g data-detail="context" data-edge-from="act" data-edge-to="season" data-edge-label="예" data-edge-key="0" data-edge-id="act-season">
-          <rect x="312.2" y="460" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="470" class="t-muted" font-size="8" text-anchor="middle">예</text>
+          <rect x="306.2" y="460" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="470" class="t-muted" font-size="8" text-anchor="middle">예</text>
         </g>
         <g data-detail="context" data-edge-from="act" data-edge-to="x1" data-edge-label="아니오" data-edge-key="1" data-edge-id="act-x1">
-          <rect x="209.2" y="405" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="228.6" y="415" class="t-edge-security" font-size="8" text-anchor="middle">아니오</text>
+          <rect x="203.2" y="405" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="222.6" y="415" class="t-edge-security" font-size="8" text-anchor="middle">아니오</text>
         </g>
 
         <g data-detail="context" data-edge-from="def" data-edge-to="rate" data-edge-label="있음" data-edge-key="3" data-edge-id="def-rate">
-          <rect x="312.2" y="245" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="255" class="t-muted" font-size="8" text-anchor="middle">있음</text>
+          <rect x="306.2" y="245" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="255" class="t-muted" font-size="8" text-anchor="middle">있음</text>
         </g>
         <g data-detail="context" data-edge-from="def" data-edge-to="xn" data-edge-label="없음" data-edge-key="4" data-edge-id="def-xn">
-          <rect x="213.6" y="190" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="228.6" y="200" class="t-edge-security" font-size="8" text-anchor="middle">없음</text>
+          <rect x="207.6" y="190" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="222.6" y="200" class="t-edge-security" font-size="8" text-anchor="middle">없음</text>
         </g>
         <g data-detail="context" data-edge-from="hard" data-edge-to="rej" data-edge-label="위반" data-edge-key="5" data-edge-id="hard-rej">
-          <rect x="216.6" y="675" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="231.6" y="685" class="t-edge-security" font-size="8" text-anchor="middle">위반</text>
+          <rect x="207.6" y="675" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="222.6" y="685" class="t-edge-security" font-size="8" text-anchor="middle">위반</text>
         </g>
         <g data-detail="context" data-edge-from="hard" data-edge-to="rule" data-edge-label="통과" data-edge-key="6" data-edge-id="hard-rule">
-          <rect x="312.2" y="743" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="753" class="t-edge-emphasis" font-size="8" text-anchor="middle">통과</text>
+          <rect x="306.2" y="743" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="753" class="t-edge-emphasis" font-size="8" text-anchor="middle">통과</text>
         </g>
         <g data-detail="context" data-edge-from="idem" data-edge-to="hard" data-edge-label="없음" data-edge-key="7" data-edge-id="idem-hard">
-          <rect x="312.2" y="640" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="650" class="t-muted" font-size="8" text-anchor="middle">없음</text>
+          <rect x="306.2" y="640" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="650" class="t-muted" font-size="8" text-anchor="middle">없음</text>
         </g>
         <g data-detail="context" data-edge-from="idem" data-edge-to="replay" data-edge-label="같은 내용" data-edge-key="8" data-edge-id="idem-replay">
-          <rect x="618" y="585" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="644.6" y="595" class="t-muted" font-size="8" text-anchor="middle">같은 내용</text>
+          <rect x="608" y="585" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="634.6" y="595" class="t-muted" font-size="8" text-anchor="middle">같은 내용</text>
         </g>
         <g data-detail="context" data-edge-from="idem" data-edge-to="x3" data-edge-label="다른 내용" data-edge-key="9" data-edge-id="idem-x3">
-          <rect x="211" y="585" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="237.6" y="595" class="t-edge-security" font-size="8" text-anchor="middle">다른 내용</text>
+          <rect x="205" y="585" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="231.6" y="595" class="t-edge-security" font-size="8" text-anchor="middle">다른 내용</text>
         </g>
 
 
 
         <g data-detail="context" data-edge-from="ok" data-edge-to="hist" data-edge-label="응답 후" data-edge-key="13" data-edge-id="ok-hist">
-          <rect x="606.4000000000001" y="1090" width="43.6" height="14" rx="3" class="c-mask"/>
-          <text x="628.2" y="1100" class="t-edge-dashed" font-size="8" text-anchor="middle">응답 후</text>
+          <rect x="598.4000000000001" y="1090" width="43.6" height="14" rx="3" class="c-mask"/>
+          <text x="620.2" y="1100" class="t-edge-dashed" font-size="8" text-anchor="middle">응답 후</text>
         </g>
         <g data-detail="context" data-edge-from="rate" data-edge-to="act" data-edge-label="통과" data-edge-key="14" data-edge-id="rate-act">
-          <rect x="312.2" y="352.5" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="362.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">통과</text>
+          <rect x="306.2" y="352.5" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="362.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">통과</text>
         </g>
         <g data-detail="context" data-edge-from="rate" data-edge-to="x0" data-edge-label="초과" data-edge-key="15" data-edge-id="rate-x0">
-          <rect x="195.6" y="280" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="210.6" y="290" class="t-edge-security" font-size="8" text-anchor="middle">초과</text>
+          <rect x="189.6" y="280" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="204.6" y="290" class="t-edge-security" font-size="8" text-anchor="middle">초과</text>
         </g>
 
         <g data-detail="context" data-edge-from="replay" data-edge-to="redis" data-edge-label="재반영 시도" data-edge-key="17" data-edge-id="replay-redis">
-          <rect x="952.6" y="864.5" width="62.8" height="14" rx="3" class="c-mask"/>
-          <text x="984" y="874.5" class="t-muted" font-size="8" text-anchor="middle">재반영 시도</text>
+          <rect x="938.6" y="864.5" width="62.8" height="14" rx="3" class="c-mask"/>
+          <text x="970" y="874.5" class="t-muted" font-size="8" text-anchor="middle">재반영 시도</text>
         </g>
         <g data-detail="context" data-edge-from="ret" data-edge-to="redis" data-edge-label="composite" data-edge-key="18" data-edge-id="ret-redis">
-          <rect x="837.4" y="995.5" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="864" y="1005.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">composite</text>
+          <rect x="823.4" y="995.5" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="850" y="1005.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">composite</text>
         </g>
         <g data-detail="context" data-edge-from="rule" data-edge-to="best" data-edge-label="BEST" data-edge-key="19" data-edge-id="rule-best">
-          <rect x="391.79999999999995" y="791" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="406.79999999999995" y="801" class="t-muted" font-size="8" text-anchor="middle">BEST</text>
+          <rect x="385.79999999999995" y="791" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="400.79999999999995" y="801" class="t-muted" font-size="8" text-anchor="middle">BEST</text>
         </g>
         <g data-detail="context" data-edge-from="rule" data-edge-to="sumq" data-edge-label="SUM" data-edge-key="20" data-edge-id="rule-sumq">
-          <rect x="312.2" y="846" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="856" class="t-muted" font-size="8" text-anchor="middle">SUM</text>
+          <rect x="306.2" y="846" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="856" class="t-muted" font-size="8" text-anchor="middle">SUM</text>
         </g>
         <g data-detail="context" data-edge-from="season" data-edge-to="idem" data-edge-label="예" data-edge-key="21" data-edge-id="season-idem">
-          <rect x="312.2" y="550" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="560" class="t-muted" font-size="8" text-anchor="middle">예</text>
+          <rect x="306.2" y="550" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="560" class="t-muted" font-size="8" text-anchor="middle">예</text>
         </g>
         <g data-detail="context" data-edge-from="season" data-edge-to="x2" data-edge-label="아니오" data-edge-key="22" data-edge-id="season-x2">
-          <rect x="187.2" y="495" width="38.8" height="14" rx="3" class="c-mask"/>
-          <text x="206.6" y="505" class="t-edge-security" font-size="8" text-anchor="middle">아니오</text>
+          <rect x="180.2" y="495" width="38.8" height="14" rx="3" class="c-mask"/>
+          <text x="199.6" y="505" class="t-edge-security" font-size="8" text-anchor="middle">아니오</text>
         </g>
 
         <g data-detail="context" data-edge-from="sumq" data-edge-to="norow" data-edge-label="없음, ≤ 0" data-edge-key="24" data-edge-id="sumq-norow">
-          <rect x="208" y="881" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
-          <text x="234.6" y="891" class="t-muted" font-size="8" text-anchor="middle">없음, ≤ 0</text>
+          <rect x="202" y="881" width="53.199999999999996" height="14" rx="3" class="c-mask"/>
+          <text x="228.6" y="891" class="t-muted" font-size="8" text-anchor="middle">없음, ≤ 0</text>
         </g>
         <g data-detail="context" data-edge-from="sumq" data-edge-to="sumi" data-edge-label="없음, 증분 &gt; 0" data-edge-key="25" data-edge-id="sumq-sumi">
-          <rect x="393.19999999999993" y="881" width="77.2" height="14" rx="3" class="c-mask"/>
-          <text x="431.79999999999995" y="891" class="t-muted" font-size="8" text-anchor="middle">없음, 증분 &gt; 0</text>
+          <rect x="387.19999999999993" y="881" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="425.79999999999995" y="891" class="t-muted" font-size="8" text-anchor="middle">없음, 증분 &gt; 0</text>
         </g>
         <g data-detail="context" data-edge-from="sumq" data-edge-to="sumu" data-edge-label="있음" data-edge-key="26" data-edge-id="sumq-sumu">
-          <rect x="312.2" y="936" width="30" height="14" rx="3" class="c-mask"/>
-          <text x="327.2" y="946" class="t-muted" font-size="8" text-anchor="middle">있음</text>
+          <rect x="306.2" y="936" width="30" height="14" rx="3" class="c-mask"/>
+          <text x="321.2" y="946" class="t-muted" font-size="8" text-anchor="middle">있음</text>
         </g>
 
 
@@ -5900,6 +5900,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <li>1101·2006·RANKING_INACTIVE·SEASON_MISMATCH는 submit_key를 남기지 않는다</li>
           <li>하드 검증 위반은 submit_key에 rejected 사유를 남겨, 재전송에 같은 거부를 돌려준다</li>
           <li>거부도 제출 이력(로그 DB)에 모두 남는다</li>
+          <li>하드 검증 거부는 suspicion_config에 REJECTED가 켜져 있으면 ranking_suspicion에 근거를 남긴다 (트랜잭션 밖 자동 커밋, 한 번만, D-83)</li>
         </ul>
       </div>
 
@@ -5922,6 +5923,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <ul>
           <li>Redis 반영 실패 시 L1 재시도 (6.1), 그래도 실패하면 리컨실러가 updated_at 변경분으로 맞춘다 (6.2)</li>
           <li>재전송도 현재 entry를 돌려주므로 Redis 반영을 다시 시도하고, 오래된 값은 version 비교로 무시된다 (D-43)</li>
+          <li>제재(시즌·전 시즌 제외 집합) 멤버의 제출은 MySQL에는 반영되고 순위표에는 쓰지 않는다 (D-75)</li>
         </ul>
       </div>
     </div>
