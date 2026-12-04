@@ -267,7 +267,9 @@ export function registerResultRoutes(app: FastifyInstance, deps: { pool: Pool })
             description: [
                 '보상 전달 중(DELIVERING)인 시즌과 남은 건수를 오래된 시즌부터 돌려준다. 권한: reward.',
                 '',
-                '- 게임 서버는 이 목록을 주기적으로 확인해 `remaining`이 있는 시즌의 `rewards`를 가져간다. 장애에서 복구하면 밀린 시즌을 위에서부터 처리한다.',
+                '- 게임 서버는 이 목록을 주기적으로(권장 1분) 확인해 `remaining`이 있는 시즌의 `rewards`를 가져간다. 장애에서 복구하면 밀린 시즌을 위에서부터 처리한다.',
+                '- 호출마다 시즌별 남은 수를 세므로 초 단위로 부르지 않는다. 보상은 검수 기간 뒤에 나가므로 1분 늦어도 차이가 없다.',
+                '- 가져가는 인스턴스가 여럿이면 같은 행을 함께 받을 수 있다. 지급 멱등 키 `(rankingId, seasonNo, memberId)`로 거른다.',
                 '- `remaining`이 0인 시즌은 워커가 곧 완료로 넘겨 목록에서 빠진다.',
             ].join('\n'),
             tags: ['rewards'],

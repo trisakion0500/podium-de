@@ -886,7 +886,8 @@ UPDATE ranking_entry_settling s
 - 백업으로 분리된 시즌([8.2](#s-8-2))의 ack도 결과 0이지만, 운영 테이블에 행이 없어 보낸 `member_id`가 모두 `notApplied`다. 이미 DELIVERED였던 건도 같다. 게임 서버는 SETTLED 시즌의 `notApplied`를 미지급으로 보지 않고 재시도하지 않는다. 지급 여부는 게임 서버의 지급 멱등 키 기록으로 판단한다.
 - ack가 유실되면 해당 행은 다음 조회에 다시 나온다. 게임 서버는 지급 멱등 키 `(ranking_id, season_no, member_id)`로 중복 발송을 거른다.
 - 목록은 `member_id` 오름차순 커서로 페이징한다. 한 페이지와 ack 한 번의 최대 건수는 같은 상한(1,000)을 둔다. 대량 처리를 짧은 트랜잭션으로 나누기 위해서다.
-- 게임 서버는 전달 대기 시즌 목록(`GET /v1/rewards/pending`: DELIVERING 상태 (ranking_id, season_no)와 남은 건수)을 주기적으로 조회한다.
+- 게임 서버는 전달 대기 시즌 목록(`GET /v1/rewards/pending`: DELIVERING 상태 (ranking_id, season_no)와 남은 건수)을 주기적으로 조회한다. 권장 주기는 1분이다. 호출마다 DELIVERING 시즌별 PENDING 수를 인덱스로 세므로 초 단위 조회는 피한다. 보상은 검수 기간 뒤에 나가므로 1분 늦어도 차이가 없다. 조회 API에는 빈도 제한을 두지 않는다 — 권장 주기를 넘는 호출이 실제로 생기면 그때 둔다.
+- 보상을 가져가는 게임 서버 인스턴스가 여럿이면 같은 페이지를 함께 받을 수 있다. 지급 멱등 키 `(ranking_id, season_no, member_id)`로 거른다(ack 유실 때와 같다).
 
 ### <a id="s-7-8"></a>7.8 제재 처리
 
