@@ -549,7 +549,7 @@ function RankingDetail({ me, go, onExpired, id }: Props & { id: number }) {
                     <div className="panel">
                         <h2>{form.name} <span className="note">ID {def.rankingId} · {form.rankingCode}</span></h2>
                         <p className="note">
-                            시간 비트 {def.timeBits} · 등록 {fmt(def.createdAt)} · 수정 {fmt(def.updatedAt)}
+                            시간 비트 {def.timeBits} · 등록 {fmt(def.createdAt)} · 수정 {fmt(def.updatedAt)} · <Link to={`/exclusions/${id}`} go={go}>제재</Link>
                         </p>
                     </div>
 

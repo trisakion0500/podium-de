@@ -114,6 +114,7 @@ async function devModules() {
  * 검수·전달 화면용 랭킹 하나를 DB에 직접 넣는다. 시즌이 끝나 검수에 들어가려면 하루가 걸리고 점수 제출에는 API 키가 필요해서다.
  * 정의는 ENDED라 스케줄러가 시즌을 더 만들지 않는다. 시즌 1은 DELIVERING(남은 전달 2건), 시즌 2는 REVIEW(참가 10명, 검수 기간 1일)다.
  * 보상 구간은 1~2위 GOLD + 상위 41~50% SILVER라 참가 10명이면 3~4위가 보상 공백이다(D-69).
+ * 제재 화면용으로 시즌 2·시즌 1·전 시즌 제재를 하나씩 넣는다.
  * 회귀 테스트 픽스처(createDefinition, createSeason)와 같은 방식이다.
  * @returns 없음
  */
@@ -143,8 +144,9 @@ async function seedReview() {
             }
             const now = new Date();
             // 시즌 1(확정, 참가 4명): 1~2위 GOLD 전달 대기. SILVER 41~50%는 4명이면 0명이라 3·4위는 보상 없음(마지막 보상 뒤라 공백 아님)
-            await q('INSERT INTO ranking_entry (ranking_id, season_no, member_id, score, achieved_at, version, updated_at, final_rank, reward_code, reward_status) VALUES ?',
-                [[0, 1, 2, 3].map((i) => [insertId, 1, `dummy-w${i}`, 5000 - i * 100, now, 1, now, i + 1, i < 2 ? 'GOLD' : null, i < 2 ? 1 : 0])]);
+            // w3은 검수 뒤 제재라 순위·보상은 그대로이고 sanctioned 표시만 붙는다(D-78)
+            await q('INSERT INTO ranking_entry (ranking_id, season_no, member_id, score, achieved_at, version, updated_at, final_rank, reward_code, reward_status, sanctioned) VALUES ?',
+                [[0, 1, 2, 3].map((i) => [insertId, 1, `dummy-w${i}`, 5000 - i * 100, now, 1, now, i + 1, i < 2 ? 'GOLD' : null, i < 2 ? 1 : 0, i === 3 ? 1 : 0])]);
             await q('INSERT INTO ranking_entry (ranking_id, season_no, member_id, score, achieved_at, version, updated_at, final_rank) VALUES ?',
                 [Array.from({ length: 10 }, (_, i) => [insertId, 2, `dummy-n${i}`, 7000 - i * 300, now, 1, now, i + 1])]);
             // 검수 대상: n1(2위 GOLD, 포인트 70), n4(5위 SILVER, 거부 2회). n3(4위)은 공백 순위라 목록에 나오지 않는다
@@ -153,9 +155,13 @@ async function seedReview() {
                 [[sus('dummy-n1', 'VELOCITY', 40), sus('dummy-n1', 'RANK_JUMP', 30), sus('dummy-n3', 'VELOCITY', 50)]]);
             await q('INSERT INTO ranking_submit_key (ranking_id, season_no, request_id, member_id, input_value, rejected, created_at) VALUES ?',
                 [[1, 2].map((k) => [insertId, 2, `dummy-r${k}`, 'dummy-n4', 9999, 'SCORE_RANGE', now])]);
+            // 제재: n4(시즌 2, 검수 중이라 해제 가능), w3(시즌 1, 검수 뒤라 해제 1603), x0(전 시즌, 참가 기록 없음). 등록자는 SYSTEM(0)
+            const excl = (no, m, reason) => [insertId, no, m, reason, 0, now];
+            await q('INSERT INTO ranking_exclusion (ranking_id, season_no, member_id, reason, created_by, created_at) VALUES ?',
+                [[excl(2, 'dummy-n4', '더미: 스코어 범위 거부 반복'), excl(1, 'dummy-w3', '더미: 지급 후 적발'), excl(0, 'dummy-x0', '더미: 전 시즌 제재')]]);
             return insertId;
         });
-        console.log(`랭킹 등록: rankingId=${id} ${code} — 시즌 1 DELIVERING(남은 전달 2건), 시즌 2 REVIEW(3~4위 보상 공백). 지우기는 npm run seed:clean`);
+        console.log(`랭킹 등록: rankingId=${id} ${code} — 시즌 1 DELIVERING(남은 전달 2건), 시즌 2 REVIEW(3~4위 보상 공백), 제재 3건. 지우기는 npm run seed:clean`);
     } finally {
         await M.end();
     }

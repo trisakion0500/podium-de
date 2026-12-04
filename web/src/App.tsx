@@ -6,6 +6,7 @@
  */
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, errorText, Role, ROLE_NAMES, UNAUTHORIZED, type Me } from './api';
+import { Exclusions } from './exclusions';
 import { Rankings } from './rankings';
 import { Review } from './review';
 
@@ -183,7 +184,9 @@ function Shell({ me, path, go, setMe }: { me: Me; path: string; go: (to: string)
                         ? <Rankings me={me} path={path} go={go} onExpired={() => setMe(null)} />
                         : current?.path === '/review'
                             ? <Review me={me} path={path} go={go} onExpired={() => setMe(null)} />
-                            : current && <Placeholder label={current.label} />}
+                            : current?.path === '/exclusions'
+                                ? <Exclusions me={me} path={path} go={go} onExpired={() => setMe(null)} />
+                                : current && <Placeholder label={current.label} />}
             </main>
         </div>
     );

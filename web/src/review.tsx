@@ -175,7 +175,7 @@ function ReviewPanel({ season: s, canAct, go, onExpired, onChanged }: PanelProps
                             </p>
                         )}
                     <h3>검수 대상</h3>
-                    <p className="note">보상 구간 안에서 어뷰징 포인트나 검증 거부가 있는 멤버입니다. 포인트는 판정이 아니라 지표이고, 제재는 제재 화면에서 등록합니다.</p>
+                    <p className="note">보상 구간 안에서 어뷰징 포인트나 검증 거부가 있는 멤버입니다. 포인트는 판정이 아니라 지표입니다. 제재 링크는 제재 화면에 이 시즌·멤버를 채워 엽니다.</p>
                     <div className="scroll">
                         <table>
                             <thead>
@@ -185,7 +185,7 @@ function ReviewPanel({ season: s, canAct, go, onExpired, onChanged }: PanelProps
                                 {page.items.map((c) => (
                                     <tr key={c.memberId}>
                                         <td>{c.memberId}</td><td>{c.rank}</td><td>{c.score}</td><td>{c.rewardCode}</td>
-                                        <td>{c.points}</td><td>{c.previousPoints}</td><td>{c.rejectedCount}</td><td>{c.excluded ? '제재됨' : '-'}</td>
+                                        <td>{c.points}</td><td>{c.previousPoints}</td><td>{c.rejectedCount}</td><td>{c.excluded ? '제재됨' : <Link to={`/exclusions/${s.rankingId}?seasonNo=${s.seasonNo}&memberId=${encodeURIComponent(c.memberId)}`} go={go}>제재</Link>}</td>
                                     </tr>
                                 ))}
                                 {page.items.length === 0 && <tr><td colSpan={8} className="note">검수 대상이 없습니다.</td></tr>}

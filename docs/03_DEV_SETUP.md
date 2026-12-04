@@ -147,8 +147,8 @@ node dist/adminctl.js reset-password --login-id <아이디>   # 모든 admin이 
 지울 때는 `npm run seed:clean`을 실행한다. 코드가 `dummy-`로 시작하는 랭킹을 보여 주고 확인받은 뒤, 시즌·점수·파티션·Redis 키까지 지운다(감사 로그는 남긴다).
 랭킹 삭제 API가 없어 migrate 계정으로 DB를 직접 지우므로 개발 DB 전용이다.
 검수·전달 화면용 데이터는 `npm run seed:review`로 넣는다(관리 API 불필요, `npm run build` 필요). 시즌이 검수에 들어가려면 하루가 걸리고 점수 제출에는 API 키가 필요해, migrate 계정으로 DB에 직접 넣는다.
-종료(ENDED)된 `dummy-review-*` 랭킹 하나에 DELIVERING 시즌(남은 전달 2건)과 REVIEW 시즌(참가 10명, 검수 기간 1일, 3\~4위 보상 공백, 검수 대상 2명)을 만든다. `seed:clean`이 함께 지운다.
-제재 화면용 데이터는 7단계 해당 화면에서 추가할 예정이다.
+종료(ENDED)된 `dummy-review-*` 랭킹 하나에 DELIVERING 시즌(남은 전달 2건)과 REVIEW 시즌(참가 10명, 검수 기간 1일, 3\~4위 보상 공백, 검수 대상 2명)을 만든다.
+제재 화면용으로 제재 3건(REVIEW 시즌 1건은 해제 가능, DELIVERING 시즌 1건은 검수 뒤라 해제 1603, 전 시즌 1건)도 넣는다. `seed:clean`이 함께 지운다.
 
 로컬에서는 API·워커(필요하면 관리 API)를 터미널마다 직접 띄우고 Ctrl+C로 끈다(정상 종료 처리됨).
 `.env`의 `UPGRADE_STOP_CMD`/`UPGRADE_START_CMD`는 비워 두며, 이 상태에서 `npm run upgrade`는
