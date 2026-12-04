@@ -13,7 +13,7 @@
 
 - **핵심 기술**: Node.js 22 + TypeScript · MySQL 8.4(모든 DB 로직은 Stored Procedure,
   LIST COLUMNS 파티션) · Redis 7.4(실시간 순위표, MySQL의 투영)
-- **정량 현황**: 5단계(아카이브 로테이션)까지 완료, 6단계 진행 중(관리 API 기반, 랭킹 등록·수정, 제재 완료). 로컬 PC 1대 기준 API 1대당 제출 1,500건/초 안정, 피크 2,300건/초는 API 2대로 처리 ([06_LOAD_TEST](docs/06_LOAD_TEST.md))
+- **정량 현황**: 1차 범위 7단계(운영 웹)까지 완료. 로컬 PC 1대 기준 API 1대당 제출 1,500건/초 안정, 피크 2,300건/초는 API 2대로 처리 ([06_LOAD_TEST](docs/06_LOAD_TEST.md))
 - **기술적 강조점**: 시즌 단위 파티션 EXCHANGE 아카이브 · composite score 동점 처리 ·
   동기화 시각 차분 리컨실러 기반 자가 복구 · 동적 SQL을 `SP_EXEC_DDL` 하나로 격리
 
@@ -21,6 +21,7 @@
 [`docs/02_DECISIONS.md`](docs/02_DECISIONS.md)(결정과 이유)다. 01과 02가 다르면 현재 설계인 01을 따른다.
 이 README는 프로젝트 개요와 빠른 시작만 두고, 상세는 [문서 목록](#문서-목록)의 각 문서에 둔다.
 처음 보는 용어(원장, 센티넬, 리컨실러, `D-xx` 등)는 [00_GLOSSARY](docs/00_GLOSSARY.md)에 있다.
+운영 웹 사용법과 게임 서버 연동 방법은 [10_GUIDE](docs/10_GUIDE.md)(사용 가이드)에 있다.
 
 ---
 
@@ -153,7 +154,6 @@ API, 워커, 관리 API는 같은 코드베이스의 별도 엔트리다. 테이
 
 | 문서 | 내용 |
 |---|---|
-| [10_GUIDE.md](docs/10_GUIDE.md) | 사용 가이드 — 운영 웹 화면별 사용법(스크린샷), 게임 서버 연동 안내·체크리스트 |
 | [00_GLOSSARY.md](docs/00_GLOSSARY.md) | 용어집. 처음 읽을 때 옆에 둔다 |
 | [01_DESIGN.md](docs/01_DESIGN.md) | 현재 설계(단일 기준) |
 | [02_DECISIONS.md](docs/02_DECISIONS.md) | 결정 기록 — 배경, 검토한 대안, 이유 |
@@ -164,6 +164,7 @@ API, 워커, 관리 API는 같은 코드베이스의 별도 엔트리다. 테이
 | [07_K6_LOAD_TEST.md](docs/07_K6_LOAD_TEST.md) | k6 부하 테스트 결과와 따라 하기 (설치, 실행, 결과 해석, 정리) |
 | [08_TEST_CASES.md](docs/08_TEST_CASES.md) | 회귀 테스트 항목 번호별 설명 (tests/cases-doc.mjs가 생성) |
 | [09_OPERATIONS.md](docs/09_OPERATIONS.md) | 운영·배포 (프로세스와 대수, 패키지와 설치, 중단 패치·롤링, upgrade, migrate 거부 대응, 마이그레이션 규칙) |
+| [10_GUIDE.md](docs/10_GUIDE.md) | 사용 가이드 — 운영 웹 화면별 사용법(스크린샷), 게임 서버 연동 안내·체크리스트 |
 
 ---
 
@@ -183,8 +184,8 @@ podiumDE/
 ├── config/log4js.json   # 로깅 설정(재빌드 없이 파일만 수정하면 반영)
 ├── scripts/package.mjs  # 배포 패키지 생성(npm run package, D-84)
 ├── loadtest/            # 부하 테스트 스크립트(로컬 전용, docs/06·07)
-├── tests/               # 회귀 테스트 recovery.mjs, 항목 문서 생성 cases-doc.mjs(로컬 전용, docs/03 4.4·08)
-└── docs/                # 문서(위 목록)
+├── tests/               # 회귀 테스트 recovery.mjs, 항목 문서 생성 cases-doc.mjs, 가이드 스크린샷 screenshots.mjs(로컬 전용, docs/03 4.4·08·10)
+└── docs/                # 문서(위 목록), 가이드 스크린샷 screenshots/
 ```
 
 ---
