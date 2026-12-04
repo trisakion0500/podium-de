@@ -7,7 +7,7 @@
  */
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, Role } from './api';
-import { failWith, fmt, Link, type Props } from './rankings';
+import { failWith, fmt, Link, Pager, type Props } from './rankings';
 
 const PAGE_SIZE = 20;
 const SEASON_STATUS = ['', 'SCHEDULED', 'OPEN', 'CLOSED', 'SETTLING', 'REVIEW', 'FINALIZING', 'DELIVERING', 'SETTLED'];
@@ -168,6 +168,7 @@ function RankingExclusions({ me, go, onExpired, id }: Props & { id: number }) {
                 </form>
                 {page && (
                     <>
+                        <p className="total">전체 {page.total}건</p>
                         <div className="scroll">
                             <table>
                                 <thead>
@@ -188,11 +189,8 @@ function RankingExclusions({ me, go, onExpired, id }: Props & { id: number }) {
                                 </tbody>
                             </table>
                         </div>
-                        <div className="bar">
-                            <span className="note">전체 {page.total}건 · 해제는 검수 종료 전(REVIEW까지) 시즌과 전 시즌 제재만 됩니다(1603).</span>
-                            <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
-                            <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
-                        </div>
+                        <p className="note">해제는 검수 종료 전(REVIEW까지) 시즌과 전 시즌 제재만 됩니다(1603).</p>
+                        <Pager offset={offset} size={PAGE_SIZE} total={page.total} onChange={setOffset} />
                     </>
                 )}
             </div>

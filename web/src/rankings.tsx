@@ -210,6 +210,35 @@ export function Link({ to, go, children }: { to: string; go: (to: string) => voi
     return <a href={to} onClick={(e) => { e.preventDefault(); go(to); }}>{children}</a>;
 }
 
+/** 페이지 번호를 10개씩 묶어 보여 준다 */
+const PAGE_BLOCK = 10;
+
+/**
+ * 페이지 이동 `<< < 1 2 3 > >>`. <<·>>는 처음·끝, <·>는 한 페이지씩 옮긴다. 현재 페이지는 굵게 표시하고 누를 수 없다.
+ * @param offset 현재 시작 위치
+ * @param size 페이지 크기
+ * @param total 전체 건수
+ * @param onChange 새 시작 위치
+ */
+export function Pager({ offset, size, total, onChange }: { offset: number; size: number; total: number; onChange: (offset: number) => void }) {
+    const last = Math.max(0, Math.ceil(total / size) - 1);
+    const cur = Math.floor(offset / size);
+    const start = Math.floor(cur / PAGE_BLOCK) * PAGE_BLOCK;
+    const pages = Array.from({ length: Math.min(PAGE_BLOCK, last - start + 1) }, (_, i) => start + i);
+    const to = (p: number) => onChange(p * size);
+    return (
+        <span className="pager">
+            <button className="link" disabled={cur === 0} onClick={() => to(0)} title="처음">{'<<'}</button>
+            <button className="link" disabled={cur === 0} onClick={() => to(cur - 1)} title="이전">{'<'}</button>
+            {pages.map((p) => p === cur
+                ? <strong key={p} aria-current="page">{p + 1}</strong>
+                : <button key={p} className="link" onClick={() => to(p)}>{p + 1}</button>)}
+            <button className="link" disabled={cur >= last} onClick={() => to(cur + 1)} title="다음">{'>'}</button>
+            <button className="link" disabled={cur >= last} onClick={() => to(last)} title="끝">{'>>'}</button>
+        </span>
+    );
+}
+
 function RankingList({ me, go, onExpired }: Props) {
     const [offset, setOffset] = useState(0);
     const [page, setPage] = useState<{ total: number; items: RankingItem[] } | null>(null);
@@ -253,6 +282,7 @@ function RankingList({ me, go, onExpired }: Props) {
             {error && <p className="error">{error}</p>}
             {page && (
                 <>
+                    <p className="total">전체 {page.total}개</p>
                     <div className="scroll">
                         <table>
                             <thead>
@@ -276,11 +306,7 @@ function RankingList({ me, go, onExpired }: Props) {
                             </tbody>
                         </table>
                     </div>
-                    <div className="bar">
-                        <span className="note">전체 {page.total}개</span>
-                        <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
-                        <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
-                    </div>
+                    <Pager offset={offset} size={PAGE_SIZE} total={page.total} onChange={setOffset} />
                 </>
             )}
         </section>
@@ -435,6 +461,7 @@ function SeasonHistory({ id, go, onExpired }: { id: number; go: (to: string) => 
             {error && <p className="error">{error}</p>}
             {page && (
                 <>
+                    <p className="total">전체 {page.total}개</p>
                     <div className="scroll">
                         <table>
                             <thead>
@@ -457,11 +484,7 @@ function SeasonHistory({ id, go, onExpired }: { id: number; go: (to: string) => 
                             </tbody>
                         </table>
                     </div>
-                    <div className="bar">
-                        <span className="note">전체 {page.total}개</span>
-                        <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
-                        <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
-                    </div>
+                    <Pager offset={offset} size={PAGE_SIZE} total={page.total} onChange={setOffset} />
                 </>
             )}
         </div>

@@ -269,12 +269,12 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
   - ✅ Anti-cheat — 소프트 탐지 4규칙(리컨실러 Redis 기준선, 거부는 제출 SP), 시즌·멤버·규칙당 1회 적재 ([D-76](docs/02_DECISIONS.md#d-76), [D-77](docs/02_DECISIONS.md#d-77), [D-83](docs/02_DECISIONS.md#d-83))
   - ✅ 정리 — `reward_held` 조건 제거(SP, 회귀 테스트, 03_DEV_SETUP 문구) ([D-77](docs/02_DECISIONS.md#d-77))
   - ✅ 설치 패키징 — 빌드된 tarball(`npm run package`), 서버는 `npm ci --omit=dev`만, 폐쇄망용 `package:offline`(`node_modules` 포함), 설치 요구사항·DEFINER 계정 경고 ([D-84](docs/02_DECISIONS.md#d-84))
-- ⬜ 7단계: 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](docs/02_DECISIONS.md#d-85))
+- ✅ 7단계: 운영 웹 프론트엔드 (`web/`, React+Vite, 관리 API가 제공, [D-85](docs/02_DECISIONS.md#d-85))
   - ✅ 로그인·셸 — 관리 API가 `dist/web/` 제공(화면 내 경로는 `index.html`), 로그인, 초기 비밀번호 변경 강제, 역할별 메뉴, 비밀번호 변경·로그아웃
   - ✅ 랭킹 — 목록(이름·상태 검색)·등록·조회·수정(바꾼 칸만 PATCH, 순위 규칙 잠금, ENDED 확인), 시즌 이력(모든 상태), 보상 구간 교체, viewer는 읽기 전용
   - ✅ 검수·전달 — 작업 대기 시즌, 검수 목록, 보류·해제·조기 확정, 강제 종료(사유), 확정 전 예상 보상 공백 표시 ([D-69](docs/02_DECISIONS.md#d-69))
   - ✅ 제재 — 랭킹별 목록(시즌·멤버 검색)·등록·해제, 검수 대상에서 시즌·멤버를 채워 바로 등록 ([D-75](docs/02_DECISIONS.md#d-75), [D-78](docs/02_DECISIONS.md#d-78))
-  - ⬜ 계정·감사 로그
+  - ✅ 계정·감사 로그 — 계정 목록·생성·수정(바꾼 칸만)·비밀번호 초기화·잠금 해제(초기 비밀번호는 한 번만 표시), 감사 로그 조회(실행자·조작 검색, 변경 전·후 펼쳐 보기) ([D-74](docs/02_DECISIONS.md#d-74))
 
 ---
 

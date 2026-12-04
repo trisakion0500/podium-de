@@ -59,7 +59,14 @@ form.bar { flex-direction: row; }
 textarea { font-family: ui-monospace, Consolas, monospace; resize: vertical; }
 input:disabled, select:disabled, textarea:disabled { opacity: 0.7; }
 .scroll { overflow-x: auto; }
+.total { margin: 0 0 6px; text-align: right; color: var(--muted); }
+.scroll + .note { margin-top: 8px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+.pager button:disabled { color: var(--muted); }
+.pager > * { min-width: 1.5em; text-align: center; font-size: 15px; font-family: ui-monospace, Consolas, monospace; }
 table { width: 100%; border-collapse: collapse; background: var(--panel); }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 th { color: var(--muted); font-weight: 500; }
 td input, td select { width: 100%; min-width: 80px; }
+td.actions > * { margin-right: 12px; }
+td pre { margin: 0; white-space: pre-wrap; font-size: 12px; }

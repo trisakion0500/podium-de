@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, Role } from './api';
-import { failWith, fmt, Link, type Props } from './rankings';
+import { failWith, fmt, Link, Pager, type Props } from './rankings';
 
 const PAGE_SIZE = 20;
 const REVIEW = 5;
@@ -65,6 +65,7 @@ export function Review({ me, go, onExpired }: Props) {
             {notice && <p className="note">{notice}</p>}
             {page && (
                 <>
+                    <p className="total">전체 {page.total}개</p>
                     <div className="scroll">
                         <table>
                             <thead>
@@ -88,11 +89,7 @@ export function Review({ me, go, onExpired }: Props) {
                             </tbody>
                         </table>
                     </div>
-                    <div className="bar">
-                        <span className="note">전체 {page.total}개</span>
-                        <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
-                        <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
-                    </div>
+                    <Pager offset={offset} size={PAGE_SIZE} total={page.total} onChange={setOffset} />
                 </>
             )}
             {current && (current.status === REVIEW
@@ -176,6 +173,7 @@ function ReviewPanel({ season: s, canAct, go, onExpired, onChanged }: PanelProps
                         )}
                     <h3>검수 대상</h3>
                     <p className="note">보상 구간 안에서 어뷰징 포인트나 검증 거부가 있는 멤버입니다. 포인트는 판정이 아니라 지표입니다. 제재 링크는 제재 화면에 이 시즌·멤버를 채워 엽니다.</p>
+                    <p className="total">전체 {page.total}명</p>
                     <div className="scroll">
                         <table>
                             <thead>
@@ -192,11 +190,7 @@ function ReviewPanel({ season: s, canAct, go, onExpired, onChanged }: PanelProps
                             </tbody>
                         </table>
                     </div>
-                    <div className="bar">
-                        <span className="note">전체 {page.total}명</span>
-                        <button disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}>이전</button>
-                        <button disabled={offset + PAGE_SIZE >= page.total} onClick={() => setOffset(offset + PAGE_SIZE)}>다음</button>
-                    </div>
+                    <Pager offset={offset} size={PAGE_SIZE} total={page.total} onChange={setOffset} />
                 </>
             )}
         </div>

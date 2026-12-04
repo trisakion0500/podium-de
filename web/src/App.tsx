@@ -6,6 +6,8 @@
  */
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { api, ApiError, errorText, Role, ROLE_NAMES, UNAUTHORIZED, type Me } from './api';
+import { Accounts } from './accounts';
+import { Audit } from './audit';
 import { Exclusions } from './exclusions';
 import { Rankings } from './rankings';
 import { Review } from './review';
@@ -186,13 +188,10 @@ function Shell({ me, path, go, setMe }: { me: Me; path: string; go: (to: string)
                             ? <Review me={me} path={path} go={go} onExpired={() => setMe(null)} />
                             : current?.path === '/exclusions'
                                 ? <Exclusions me={me} path={path} go={go} onExpired={() => setMe(null)} />
-                                : current && <Placeholder label={current.label} />}
+                                : current?.path === '/accounts'
+                                    ? <Accounts me={me} path={path} go={go} onExpired={() => setMe(null)} />
+                                    : current?.path === '/audit' && <Audit key={location.search} me={me} path={path} go={go} onExpired={() => setMe(null)} />}
             </main>
         </div>
     );
-}
-
-/** 7단계 하위 순서(01_DESIGN 12.3)대로 채울 화면 */
-function Placeholder({ label }: { label: string }) {
-    return <section><h2>{label}</h2><p className="note">7단계에서 구현 예정입니다.</p></section>;
 }
