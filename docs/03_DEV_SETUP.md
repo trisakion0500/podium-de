@@ -190,10 +190,10 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 | 시즌 백업 분리 (B) | `$env:ONLY='백업'; node tests/recovery.mjs 1` | 3초 |
 | 관리 API (G) | `$env:ONLY='관리 API'; node tests/recovery.mjs 1` | 11초 |
 | 관리 랭킹 (K) | `$env:ONLY='관리 랭킹'; node tests/recovery.mjs 1` | 10초 |
-| 관리 제재 (J) | `$env:ONLY='제재'; node tests/recovery.mjs 1` | 9초 |
+| 관리 제재 (J) | `$env:ONLY='제재'; node tests/recovery.mjs 1` | 12초 |
 | 관리 검수 (V) | `$env:ONLY='검수'; node tests/recovery.mjs 1` | 11초 |
 | 소프트 탐지 (Q) | `$env:ONLY='소프트'; node tests/recovery.mjs 1` | 12초 |
-| 관리 네 구간 | `$env:ONLY='관리'; node tests/recovery.mjs 1` | 약 40초 |
+| 관리 네 구간 | `$env:ONLY='관리'; node tests/recovery.mjs 1` | 44초 |
 | 장애 주입 API (X) | `$env:ONLY='장애 주입 API'; node tests/recovery.mjs 1` | 33초 |
 | 장애 주입 워커 (X) | `$env:ONLY='장애 주입 워커'; node tests/recovery.mjs 1` | 12초 |
 | 장애 주입 두 구간 | `$env:ONLY='장애'; node tests/recovery.mjs 1` | 45초 |
