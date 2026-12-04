@@ -150,6 +150,9 @@ node dist/adminctl.js reset-password --login-id <아이디>   # 모든 admin이 
 종료(ENDED)된 `dummy-review-*` 랭킹 하나에 DELIVERING 시즌(남은 전달 2건)과 REVIEW 시즌(참가 10명, 검수 기간 1일, 3\~4위 보상 공백, 검수 대상 2명)을 만든다.
 제재 화면용으로 제재 3건(REVIEW 시즌 1건은 해제 가능, DELIVERING 시즌 1건은 검수 뒤라 해제 1603, 전 시즌 1건)도 넣는다. `seed:clean`이 함께 지운다.
 
+사용 가이드(`docs/10_GUIDE.md`)의 스크린샷은 `npm run screenshots`로 다시 찍는다(관리 API가 떠 있고 `seed`·`seed:review` 데이터가 있어야 한다). 설치된 Edge(없으면 Chrome)를 `playwright-core`로 띄워 `docs/screenshots/`에 12장을 저장한다.
+찍는 계정은 스크립트가 migrate 계정으로 만들거나 초기화하는 admin `dummy-shot`이고, 비밀번호는 실행 중에만 쓰고 끝나면 다시 초기화해 버린다. 초기 비밀번호 화면은 `dummy-gm`으로 찍고 값을 가린다. 화면을 바꾸면 다시 실행한다.
+
 로컬에서는 API·워커(필요하면 관리 API)를 터미널마다 직접 띄우고 Ctrl+C로 끈다(정상 종료 처리됨).
 `.env`의 `UPGRADE_STOP_CMD`/`UPGRADE_START_CMD`는 비워 두며, 이 상태에서 `npm run upgrade`는
 아무것도 멈추지 않고 중단한다. DB 변경(테이블·SP)을 반영할 때는 모두 끄고 → `npm run build` →

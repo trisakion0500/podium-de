@@ -21,7 +21,8 @@
         "credential": "node dist/apikey.js",
         "seed": "node tests/seed.mjs",
         "seed:review": "node tests/seed.mjs --review",
-        "seed:clean": "node tests/seed.mjs --clean"
+        "seed:clean": "node tests/seed.mjs --clean",
+        "screenshots": "node tests/screenshots.mjs"
     },
     "dependencies": {
         "@fastify/static": "10.1.12",
@@ -39,6 +40,7 @@
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.3.0",
         "husky": "9.1.7",
+        "playwright-core": "1.65.2",
         "react": "19.3.1",
         "react-dom": "19.3.1",
         "typescript": "7.0.2",

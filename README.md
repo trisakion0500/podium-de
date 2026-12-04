@@ -153,6 +153,7 @@ API, 워커, 관리 API는 같은 코드베이스의 별도 엔트리다. 테이
 
 | 문서 | 내용 |
 |---|---|
+| [10_GUIDE.md](docs/10_GUIDE.md) | 사용 가이드 — 운영 웹 화면별 사용법(스크린샷), 게임 서버 연동 안내·체크리스트 |
 | [00_GLOSSARY.md](docs/00_GLOSSARY.md) | 용어집. 처음 읽을 때 옆에 둔다 |
 | [01_DESIGN.md](docs/01_DESIGN.md) | 현재 설계(단일 기준) |
 | [02_DECISIONS.md](docs/02_DECISIONS.md) | 결정 기록 — 배경, 검토한 대안, 이유 |
