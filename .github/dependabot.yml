@@ -1,0 +1,29 @@
+# 의존성 갱신 PR. 버전은 package.json에 고정된 채 정확한 새 버전으로 바뀐다.
+# CI가 없으므로 병합 전에 로컬에서 npm ci, npm run build, 회귀 테스트(tests/recovery.mjs)로 확인한다.
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: weekly
+          day: monday
+          time: "09:00"
+          timezone: Asia/Seoul
+      groups:
+          # react와 react-dom은 버전이 같아야 해서 메이저도 함께 올린다
+          react:
+              patterns:
+                  - react
+                  - react-dom
+                  - "@types/react"
+                  - "@types/react-dom"
+          # 나머지 마이너·패치는 PR 하나로 묶고, 메이저는 패키지마다 따로 연다
+          minor-patch:
+              update-types:
+                  - minor
+                  - patch
+      ignore:
+          # 지원하는 최저 Node(engines: >=22)에 맞춘다
+          - dependency-name: "@types/node"
+            update-types:
+                - version-update:semver-major
