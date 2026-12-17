@@ -25,7 +25,7 @@
         "screenshots": "node tests/screenshots.mjs"
     },
     "dependencies": {
-        "@fastify/static": "10.1.12",
+        "@fastify/static": "11.0.0",
         "@fastify/swagger": "9.9.1",
         "@fastify/swagger-ui": "6.1.1",
         "ajv": "8.20.0",
