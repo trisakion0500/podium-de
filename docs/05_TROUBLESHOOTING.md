@@ -27,6 +27,8 @@
 | `no active api credential — all requests will be rejected` | 활성 API 키가 없다 | `node dist/apikey.js create <이름> <권한>` |
 | `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER` (1419, migrate가 `CREATE FUNCTION`에서 멈춤) | binlog가 켜진 MySQL에서 `log_bin_trust_function_creators = 0` | root로 `SET PERSIST log_bin_trust_function_creators = 1;` 후 다시 migrate ([D-80](02_DECISIONS.md#d-80)) |
 | `ER_NO_SUCH_USER` (1449, 모든 SP 호출 실패) | SP DEFINER인 migrate 계정이 지워졌거나 호스트가 바뀌었다 | 같은 이름·호스트로 migrate 계정과 권한을 다시 만든다 ([09_OPERATIONS 2](09_OPERATIONS.md#2-패키지와-설치)) |
+| `환경 변수 DB_SSL_CA이(가) 설정되지 않았습니다. 루프백이 아닌 DB 호스트(...)는 TLS CA가 필요합니다` (기동 거부, `DB_LOG_SSL_CA`도 같음) | DB가 다른 호스트인데 CA 인증서 경로가 없다 | MySQL 서버의 CA 인증서(자동 생성이면 데이터 디렉터리의 `ca.pem`)를 앱 서버에 두고 경로를 넣는다. 끄는 설정은 없다 ([D-86](02_DECISIONS.md#d-86)) |
+| `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` (`Server requested authentication using caching_sha2_password, which needs the server's RSA public key`) | TLS 없이 접속했다. 서버 재기동 뒤 첫 접속처럼 전체 인증이 필요할 때 mysql2 3.27부터 공개키 조회가 막혀 있다 | 이 패키지는 항상 TLS로 접속하므로, 서버에 TLS가 꺼져 있는지(`SHOW VARIABLES LIKE 'tls_version'`가 비었는지) 확인하고 켠다 ([D-86](02_DECISIONS.md#d-86)) |
 | `admin listening ... (ADMIN_ORIGINS empty: browser writes are rejected)` | 허용 Origin이 비어 있다 | 운영 화면 주소를 `ADMIN_ORIGINS`에 넣는다. curl·CLI처럼 Origin이 없는 호출은 그대로 된다 |
 | upgrade `[2/5 wait stop] ... 멈추지 않았습니다` | 중지 명령 후에도 하트비트가 남았다 | 남은 인스턴스를 확인해 중지. 비정상 종료면 30초 뒤 재실행 |
 
@@ -239,3 +241,9 @@
 - **증상:** `npm run package:offline`이 tar 단계에서 상태 코드 3221225477(`0xC0000005`, 접근 위반)로 실패했다. 출력은 없었다.
 - **원인:** Windows 기본 tar(bsdtar 3.8.9)가 시스템 코드 페이지(CP949)로 표현 못 하는 파일 이름에서 충돌한다. `@fastify/send`의 테스트 폴더 `snow ☃`가 그렇다. `--options hdrcharset=UTF-8`을 줘도 같았다.
 - **해결:** 실행에 쓰지 않는 `node_modules/@fastify/send/test`를 압축에서 뺀다(`scripts/package.mjs`). 의존성을 더한 뒤 같은 충돌이 나면, 패키지 폴더별로 나눠 압축해 원인 경로를 찾고 제외 목록에 더한다 ([D-84](02_DECISIONS.md#d-84)).
+
+## 2.20 mysql2 3.27로 올리자 빈 MySQL에서 migrate가 접속하지 못함
+
+- **증상:** Dependabot 묶음 PR의 CI에서 `npm run migrate`가 `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`로 실패했다. 로컬은 그대로 됐다.
+- **원인:** `caching_sha2_password` 계정은 서버에 비밀번호 캐시가 없을 때(새 서버, 재기동 직후) 전체 인증을 한다. TLS가 없으면 서버 RSA 공개키를 받아야 하는데, mysql2 3.27부터 기본으로 막혔다. CI는 매번 새 MySQL이라 바로 드러났고, 로컬은 캐시가 있어 지나갔다. 로컬도 MySQL을 재기동하면 같은 실패가 난다.
+- **해결:** 모든 풀을 항상 TLS로 접속한다. 루프백이 아닌 호스트는 CA 경로를 필수로 둔다. 공개키 조회 허용(`allowPublicKeyRetrieval`)은 중간자 위험이 있어 쓰지 않았다 ([D-86](02_DECISIONS.md#d-86)).
