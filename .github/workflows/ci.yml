@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # package.json engines는 >=22라 로컬 개발 버전과 맞춘다.
+  NODE_VERSION: "22.15.0"
+  # 앱은 .env가 없으면 프로세스 환경 변수를 읽는다(src/core/config.ts). 비밀번호는 첫 단계에서 실행마다 만든다.
+  # Dependabot PR은 Actions secret을 읽지 못하므로 secret을 쓰지 않는다.
+  DB_HOST: 127.0.0.1
+  DB_PORT: "3306"
+  DB_NAME: podium_de
+  DB_APP_USER: podium_app
+  DB_MIGRATE_USER: podium_migrate
+  DB_LOG_HOST: 127.0.0.1
+  DB_LOG_PORT: "3306"
+  DB_LOG_NAME: podium_de_log
+  DB_LOG_APP_USER: podium_app
+  DB_LOG_MIGRATE_USER: podium_migrate
+  REDIS_URL: redis://127.0.0.1:6379
+  REDIS_KEY_PREFIX: "ped:"
+
+jobs:
+  test:
+    name: 빌드/회귀 테스트
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: CI 전용 비밀번호 생성 (실행마다 새로)
+        run: |
+          for name in MYSQL_ROOT_PASSWORD DB_MIGRATE_PASSWORD DB_APP_PASSWORD REDIS_PASSWORD; do
+            value=$(openssl rand -hex 16)
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+
+      - name: 로그 DB 비밀번호 (로컬처럼 메인과 같은 계정)
+        run: |
+          echo "DB_LOG_APP_PASSWORD=$DB_APP_PASSWORD" >> "$GITHUB_ENV"
+          echo "DB_LOG_MIGRATE_PASSWORD=$DB_MIGRATE_PASSWORD" >> "$GITHUB_ENV"
+
+      # 로컬과 같은 버전. host 네트워크라 러너의 접속이 127.0.0.1 TCP가 되어 docs/03_DEV_SETUP 3.1의 계정 호스트를 그대로 쓴다.
+      - name: MySQL 8.4.9, Redis 7.4.10 기동
+        run: |
+          docker run -d --name mysql --network host -e MYSQL_ROOT_PASSWORD mysql:8.4.9
+          # 비밀번호를 명령줄에 두지 않게 설정 파일로 넘긴다. maxmemory·정책은 로컬과 같다(03_DEV_SETUP 1장).
+          printf 'requirepass %s\nmaxmemory 512mb\nmaxmemory-policy noeviction\n' "$REDIS_PASSWORD" > "$RUNNER_TEMP/redis.conf"
+          chmod 644 "$RUNNER_TEMP/redis.conf"
+          docker run -d --name redis --network host -v "$RUNNER_TEMP/redis.conf:/usr/local/etc/redis/redis.conf:ro" \
+            redis:7.4.10 redis-server /usr/local/etc/redis/redis.conf
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 빌드(타입 검사 포함)
+        run: npm run build
+
+      - name: 테스트 항목 문서 일치
+        run: node tests/cases-doc.mjs --check
+
+      - name: 스키마·계정 생성 (docs/03_DEV_SETUP 3.1)
+        run: |
+          root() { docker exec -i -e MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql mysql -uroot -h127.0.0.1 "$@"; }
+          # 이미지의 초기화(임시 서버, 네트워크 꺼짐) 뒤 TCP로 접속돼야 준비된 것이다.
+          for i in $(seq 1 90); do root -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done
+          root -e 'SELECT VERSION()'
+          root <<SQL
+          CREATE DATABASE podium_de DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+          CREATE DATABASE podium_de_log DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+          CREATE USER 'podium_migrate'@'localhost' IDENTIFIED BY '$DB_MIGRATE_PASSWORD';
+          CREATE USER 'podium_migrate'@'127.0.0.1' IDENTIFIED BY '$DB_MIGRATE_PASSWORD';
+          GRANT ALL PRIVILEGES ON podium_de.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON podium_de_log.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+          GRANT PROCESS ON *.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+          CREATE USER 'podium_app'@'localhost' IDENTIFIED BY '$DB_APP_PASSWORD';
+          CREATE USER 'podium_app'@'127.0.0.1' IDENTIFIED BY '$DB_APP_PASSWORD';
+          GRANT EXECUTE ON podium_de.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+          GRANT EXECUTE ON podium_de_log.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+          SET PERSIST log_bin_trust_function_creators = 1;
+          SQL
+          root -e "SHOW GRANTS FOR 'podium_app'@'127.0.0.1'; SHOW GRANTS FOR 'podium_migrate'@'127.0.0.1'"
+          for i in $(seq 1 30); do [ "$(docker exec -e REDISCLI_AUTH="$REDIS_PASSWORD" redis redis-cli ping)" = "PONG" ] && break; sleep 1; done
+
+      - name: 마이그레이션 (빈 DB)
+        run: npm run migrate
+
+      # 성능 수치로 쓰지 않는다(공유 러너). 부하 테스트(loadtest/)와 스크린샷은 돌리지 않는다.
+      - name: 회귀 테스트 1회 (npm test)
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee "$RUNNER_TEMP/test.log"
+
+      - name: 결과 요약
+        if: always()
+        run: |
+          {
+            echo "### 회귀 테스트"
+            echo '```'
+            grep -E "passed$|^FAIL |^실패 " "$RUNNER_TEMP/test.log" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 실패 시 API/워커/관리 API, MySQL, Redis 로그 출력
+        if: failure()
+        run: |
+          for f in logs/err.log.*; do [ -f "$f" ] && { echo "===== $f ====="; tail -n 200 "$f"; }; done
+          for f in logs/app.log.*; do [ -f "$f" ] && { echo "===== $f ====="; tail -n 100 "$f"; }; done
+          echo "===== mysql ====="; docker logs mysql 2>&1 | tail -n 200 || true
+          echo "===== redis ====="; docker logs redis 2>&1 | tail -n 100 || true
