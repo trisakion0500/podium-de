@@ -11,20 +11,20 @@ permissions:
 env:
   # package.json engines는 >=22라 로컬 개발 버전과 맞춘다.
   NODE_VERSION: "22.15.0"
-  # 앱은 .env가 없으면 프로세스 환경 변수를 읽는다(src/core/config.ts). 비밀번호는 첫 단계에서 실행마다 만든다.
+  # 앱은 .env가 없으면 프로세스 환경 변수를 읽는다(src/core/config.ts). DB 이름은 회귀 테스트 가드에 맞춰 _e2e로 끝난다. 비밀번호는 첫 단계에서 실행마다 만든다.
   # Dependabot PR은 Actions secret을 읽지 못하므로 secret을 쓰지 않는다.
   DB_HOST: 127.0.0.1
   DB_PORT: "3306"
-  DB_NAME: podium_de
+  DB_NAME: podium_de_e2e
   DB_APP_USER: podium_app
   DB_MIGRATE_USER: podium_migrate
   DB_LOG_HOST: 127.0.0.1
   DB_LOG_PORT: "3306"
-  DB_LOG_NAME: podium_de_log
+  DB_LOG_NAME: podium_de_log_e2e
   DB_LOG_APP_USER: podium_app
   DB_LOG_MIGRATE_USER: podium_migrate
   REDIS_URL: redis://127.0.0.1:6379
-  REDIS_KEY_PREFIX: "ped:"
+  REDIS_KEY_PREFIX: "pede2e:"
 
 jobs:
   test:
@@ -78,17 +78,17 @@ jobs:
           for i in $(seq 1 90); do root -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 1; done
           root -e 'SELECT VERSION()'
           root <<SQL
-          CREATE DATABASE podium_de DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-          CREATE DATABASE podium_de_log DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+          CREATE DATABASE podium_de_e2e DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+          CREATE DATABASE podium_de_log_e2e DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
           CREATE USER 'podium_migrate'@'localhost' IDENTIFIED BY '$DB_MIGRATE_PASSWORD';
           CREATE USER 'podium_migrate'@'127.0.0.1' IDENTIFIED BY '$DB_MIGRATE_PASSWORD';
-          GRANT ALL PRIVILEGES ON podium_de.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
-          GRANT ALL PRIVILEGES ON podium_de_log.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON podium_de_e2e.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+          GRANT ALL PRIVILEGES ON podium_de_log_e2e.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
           GRANT PROCESS ON *.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
           CREATE USER 'podium_app'@'localhost' IDENTIFIED BY '$DB_APP_PASSWORD';
           CREATE USER 'podium_app'@'127.0.0.1' IDENTIFIED BY '$DB_APP_PASSWORD';
-          GRANT EXECUTE ON podium_de.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
-          GRANT EXECUTE ON podium_de_log.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+          GRANT EXECUTE ON podium_de_e2e.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+          GRANT EXECUTE ON podium_de_log_e2e.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
           SET PERSIST log_bin_trust_function_creators = 1;
           SQL
           root -e "SHOW GRANTS FOR 'podium_app'@'127.0.0.1'; SHOW GRANTS FOR 'podium_migrate'@'127.0.0.1'"

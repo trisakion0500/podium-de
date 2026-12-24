@@ -74,6 +74,17 @@ GRANT ALL PRIVILEGES ON podium_de_log.* TO 'podium_migrate'@'localhost', 'podium
 GRANT EXECUTE ON podium_de_log.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
 ```
 
+회귀 테스트는 테스트 전용 DB(`podium_de_e2e`, `podium_de_log_e2e`)에서만 돈다(4.4). 같은 계정에 권한만 더한다.
+
+```sql
+CREATE DATABASE `podium_de_e2e` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE `podium_de_log_e2e` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+GRANT ALL PRIVILEGES ON podium_de_e2e.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON podium_de_log_e2e.* TO 'podium_migrate'@'localhost', 'podium_migrate'@'127.0.0.1';
+GRANT EXECUTE ON podium_de_e2e.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+GRANT EXECUTE ON podium_de_log_e2e.* TO 'podium_app'@'localhost', 'podium_app'@'127.0.0.1';
+```
+
 - 호스트를 `localhost`와 `127.0.0.1` 둘 다 만드는 이유: MySQL은 소켓·named pipe 접속을
   `localhost`로, TCP 접속(`.env`의 `DB_HOST=127.0.0.1`)을 `127.0.0.1`로 구분해 매칭한다.
   다른 호스트에서 접속하는 배포 환경은 그 호스트(또는 `'%'`)로 만든다.
@@ -177,7 +188,10 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 
 ## 4.4 회귀 테스트
 
-먼저 `npm run build`를 한다. 명령은 프로젝트 루트의 PowerShell에서 실행한다.
+테스트는 이름이 `_e2e`로 끝나는 메인·로그 DB에서만 돈다(아니면 시작하지 않는다). 처음 한 번 `.env.test.example`을 `.env.test`로 복사한다.
+`.env.test`의 DB 이름·Redis 접두어(`pede2e:`)가 `.env`를 덮고, 계정·비밀번호·포트는 `.env`를 쓴다.
+
+먼저 `npm run build`를 하고, 마이그레이션이 바뀌었으면 `npm run migrate:e2e`로 e2e DB에도 적용한다. 명령은 프로젝트 루트의 PowerShell에서 실행한다.
 
 | 대상 | 명령 | 1회 소요 |
 | --- | --- | --- |
@@ -205,7 +219,7 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 - `$env:ONLY`는 그 PowerShell 창에 남는다. 전체 명령 앞의 `Remove-Item`이 지운다.
 - 반복 횟수는 마지막 인자다(기본 3). `KEEP_BACKUP_TABLES=1`은 아래 설명을 본다.
 
-로컬 DB·Redis에서 워커·API를 직접 띄워 확인한다. 테스트 랭킹 940\~982를 쓰고 끝나면 지운다(시즌 백업 테이블 포함). API 포트는 TEST_PORT(기본 3199)부터 6개(3199\~3204)를 쓴다. 끝난 뒤 30초 동안은 migrate가 거부된다(강제 종료로 남은 하트비트).
+e2e DB와 같은 Redis(`pede2e:` 접두어)에서 워커·API를 직접 띄워 확인한다. 테스트 랭킹 940\~982를 쓰고 끝나면 지운다(시즌 백업 테이블 포함). API 포트는 TEST_PORT(기본 3199)부터 6개(3199\~3204)를 쓴다. 끝난 뒤 30초 동안은 migrate가 거부된다(강제 종료로 남은 하트비트).
 관리 API는 그다음 포트 2개(3205, Redis 없는 관리 API 3206)를 쓰고, `rtest-`로 시작하는 관리 계정·세션·감사 로그를 만들고 지운다.
 직접 띄운 관리 API·워커는 끄고 돌린다. 관리 API 기본 포트 3200이 테스트 API 포트와 겹치고, 외부 워커는 같은 DB·Redis에서 잡을 돌려 시간에 민감한 항목을 흔든다. 개발용 시드(`dummy-`) 랭킹은 남아 있어도 된다.
 `ONLY`는 구간 이름에 그 문자열이 든 구간만 돌린다. 고치는 중 확인용이고, 커밋 전에는 전체 3회를 돌린다.
