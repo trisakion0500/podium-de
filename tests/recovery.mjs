@@ -478,7 +478,9 @@ async function recoveryScenarios() {
     const t2Before = logCount('t2', `rebuilt ranking=${IDS.best} `);
     await R.del(best.ready);
     await waitConsistent('S5b 락 보유 워커 강제 종료 → 남은 워커가 이어받음');
-    check('S5b t2가 재구축', logCount('t2', `rebuilt ranking=${IDS.best} `) > t2Before);
+    // ready는 재구축 끝 로그보다 먼저 선다(finishRebuild → job_state 기록 → 로그). 로그가 나올 때까지 기다린다
+    const t2Rebuilt = await until(async () => logCount('t2', `rebuilt ranking=${IDS.best} `) > t2Before, 5000);
+    check('S5b t2가 재구축', t2Rebuilt >= 0, `(${t2Rebuilt}ms)`);
     await killAll();
 
     // S7: RDB 스냅샷 복원 흉내 — 스냅샷 뒤 반영분을 잃은 채 센티넬이 돌아와도 센티넬 값부터 다시 읽어 메운다
