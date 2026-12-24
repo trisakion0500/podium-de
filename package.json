@@ -26,7 +26,7 @@
         "test": "node tests/recovery.mjs 1"
     },
     "dependencies": {
-        "@fastify/static": "10.1.12",
+        "@fastify/static": "11.0.0",
         "@fastify/swagger": "9.10.0",
         "@fastify/swagger-ui": "6.1.5",
         "ajv": "8.20.0",
