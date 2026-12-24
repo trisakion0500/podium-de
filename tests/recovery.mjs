@@ -2,7 +2,8 @@
  * 3단계 자가 복구 회귀 테스트 (01_DESIGN 6장, D-60). Redis를 강제로 MySQL과 어긋나게 만들고 복구되는지 본다.
  * 4단계 시즌 스케줄러(01_DESIGN 3.3, 3.5)의 시즌 계산·선행 생성·상태 전이와 정산(7.1~7.6), 결과 조회·보상 전달(7.7, 8.5),
  * 로그 DB 일 파티션 정리·월 테이블 이동(4.5), 시즌 백업 분리(8.2, 8.3), 관리 API·GM 인증·랭킹 등록·수정·제재(10.4, 2.8, 7.8)와 장애 주입(요청 오류, 동시성, 의존 서비스 장애·무응답, 프로세스 강제 종료)도 함께 본다.
- * 로컬 개발 DB·Redis 전용이다. 운영 DB에 실행하지 않는다.
+ * 테스트 전용 DB(이름이 _e2e로 끝나는 메인·로그 DB)에서만 돈다. .env.test(.env.test.example 복사)가 .env의 DB 이름·Redis 접두어를 덮고,
+ * 다른 이름이면 시작하지 않는다. e2e DB 준비: docs/03_DEV_SETUP 3.1, npm run migrate:e2e.
  *
  * 순서 (프로젝트 루트에서):
  *   npm run build
@@ -32,6 +33,15 @@ import { connect, createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
+// .env보다 먼저 읽는다. loadEnvFile은 이미 있는 값을 덮지 않아 .env.test 값이 이기고, 띄우는 워커·API·migrate도 이 환경을 물려받는다.
+for (const f of ['.env.test', '.env'])
+    if (existsSync(f))
+        process.loadEnvFile(f);
+for (const name of ['DB_NAME', 'DB_LOG_NAME'])
+    if (!process.env[name]?.endsWith('_e2e')) {
+        console.log(`${name}=${process.env[name] ?? ''}: 테스트는 _e2e로 끝나는 DB에서만 돈다. .env.test.example을 .env.test로 복사한다(docs/03_DEV_SETUP 4.4).`);
+        process.exit(1);
+    }
 const root = new URL('../dist/', import.meta.url).href;
 const { createPool, callSp } = await import(root + 'core/db.js');
 const { config } = await import(root + 'core/config.js');

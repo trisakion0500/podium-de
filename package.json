@@ -13,6 +13,7 @@
         "package": "node scripts/package.mjs",
         "package:offline": "node scripts/package.mjs --offline",
         "migrate": "node dist/migrate.js",
+        "migrate:e2e": "node --env-file=.env.test dist/migrate.js",
         "start:api": "node dist/api.js",
         "start:worker": "node dist/worker.js",
         "start:admin": "node dist/admin.js",

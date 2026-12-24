@@ -3,6 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
+!.env.test.example
 CLAUDE.local.md
 **/.claude/settings.local.json
 .mcp.json
