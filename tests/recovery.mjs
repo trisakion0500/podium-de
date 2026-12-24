@@ -3113,6 +3113,12 @@ const unhandled = [];
 process.on('unhandledRejection', (e) => unhandled.push(e));
 let aborted = null;
 try {
+    // 관리 API로 등록한 랭킹(AUTO_INCREMENT)이 픽스처 ID와 겹치지 않게 한다. 빈 DB에서는 앞 구간 픽스처 INSERT로 카운터가 940~982 안에 들어와
+    // 뒤 구간의 픽스처 INSERT가 PK 충돌로 멈춘다. 이미 크면 그대로 둔다(낮추지 않는다).
+    await q('SET SESSION information_schema_stats_expiry = 0');
+    const [{ ai }] = await q("SELECT AUTO_INCREMENT ai FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'ranking_definition'");
+    if (ai <= Math.max(...ALL_IDS))
+        await q(`ALTER TABLE ranking_definition AUTO_INCREMENT = ${Math.max(...ALL_IDS) + 1}`);
     const times = Number(process.argv[2] ?? 3);
     for (let i = 1; i <= times; i++) {
         console.log(`\n${clock()} === run ${i} ===`);
