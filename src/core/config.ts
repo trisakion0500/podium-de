@@ -62,11 +62,26 @@ export function dbCredential(account: DbAccount, target: DbTarget = 'MAIN'): { u
     return { user: required(`${prefix}${account}_USER`), password: process.env[`${prefix}${account}_PASSWORD`] ?? '' };
 }
 
+/**
+ * DB TLS CA 경로를 읽는다. 루프백이 아닌 호스트는 CA가 필수다 — 빠뜨리면 검증 없는 TLS로 조용히 떠 중간자를 막지 못하므로 기동을 막는다(D-86).
+ * @param name CA 경로 환경 변수 이름
+ * @param host DB 호스트
+ * @returns CA 경로 (루프백이고 비었으면 '')
+ */
+function sslCa(name: string, host: string): string {
+    const ca = process.env[name] ?? '';
+    if (!ca && !['localhost', '127.0.0.1', '::1'].includes(host))
+        throw new Error(`환경 변수 ${name}이(가) 설정되지 않았습니다. 루프백이 아닌 DB 호스트(${host})는 TLS CA가 필요합니다.`);
+    return ca;
+}
+
 const mainDb = {
     host: required('DB_HOST'),
     port: int('DB_PORT', 3306),
     database: required('DB_NAME'),
     poolSize: int('DB_POOL_SIZE', 10),
+    /** TLS CA 인증서 파일 경로. 주면 서버 인증서 체인을 검증한다. 루프백 호스트만 비울 수 있고 그때는 암호화만 한다(로컬·CI) */
+    sslCa: sslCa('DB_SSL_CA', required('DB_HOST')),
 };
 
 /**
@@ -83,6 +98,7 @@ const mainDb = {
  * @modified 2026-10-16 trisakion 처리 제한 기본 5초, API DB 호출 제한 시간 추가
  * @modified 2026-10-20 trisakion 로그 월 테이블 보관 개월 수 추가
  * @modified 2026-10-22 trisakion 관리 API 설정 추가
+ * @modified 2026-12-24 trisakion DB TLS CA 경로 추가 (DB_SSL_CA, DB_LOG_SSL_CA)
  */
 export const config = {
     db: mainDb,
@@ -95,6 +111,7 @@ export const config = {
         port: int('DB_LOG_PORT', 3306),
         database: required('DB_LOG_NAME'),
         poolSize: int('DB_LOG_POOL_SIZE', 5),
+        sslCa: sslCa('DB_LOG_SSL_CA', required('DB_LOG_HOST')),
     },
     /** 로그 DB 제출 이력 보관 일수 (01_DESIGN 4.5). 0을 "무제한"으로 넣으면 오늘을 뺀 로그가 모두 지워지므로 1 미만은 기동을 막는다 */
     logRetentionDays: int('LOG_RETENTION_DAYS', 90, 1),

@@ -24,6 +24,9 @@ API와 워커 대수는 따로 정한다. API는 처리량에 맞춰 늘린다. 
 풀(`DB_POOL_SIZE`)을 따로 가지므로, (API 수 + 워커 수 + 관리 API 수) × `DB_POOL_SIZE`가 MySQL
 `max_connections`를 넘지 않게 한다.
 
+DB 접속은 항상 TLS다([D-86](02_DECISIONS.md#d-86)). DB 호스트가 루프백이 아니면 `DB_SSL_CA`·`DB_LOG_SSL_CA`에 CA 인증서
+경로가 있어야 기동한다. 인증서 체인만 검증하고 호스트명은 보지 않는다.
+
 필요할 때 실행하는 명령 — 실행하고 끝나는 명령이며, 상시 프로세스가 아니다.
 
 | 명령 | 설명 |
