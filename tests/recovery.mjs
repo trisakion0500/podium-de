@@ -3120,6 +3120,7 @@ try {
     if (ai <= Math.max(...ALL_IDS))
         await q(`ALTER TABLE ranking_definition AUTO_INCREMENT = ${Math.max(...ALL_IDS) + 1}`);
     const times = Number(process.argv[2] ?? 3);
+    check('CI 실패 확인용 임시 FAIL (되돌릴 커밋)', false);
     for (let i = 1; i <= times; i++) {
         console.log(`\n${clock()} === run ${i} ===`);
         for (const [name, fn] of [['복구 시나리오', recoveryScenarios], ['락 대기 제한', lockWait], ['API 경유', apiScenarios], ['시즌 스케줄러', schedulerScenarios], ['정산', settlementScenarios], ['보상 전달', deliveryScenarios], ['로그 정리', logCleanupScenarios], ['시즌 백업 분리', archiveScenarios],
