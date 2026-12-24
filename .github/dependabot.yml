@@ -1,5 +1,5 @@
 # 의존성 갱신 PR. 버전은 package.json에 고정된 채 정확한 새 버전으로 바뀐다.
-# CI가 없으므로 병합 전에 로컬에서 npm ci, npm run build, 회귀 테스트(tests/recovery.mjs)로 확인한다.
+# PR마다 CI(.github/workflows/ci.yml)가 빌드와 회귀 테스트 1회를 돈다. 통과를 확인한 뒤 병합한다.
 version: 2
 updates:
     - package-ecosystem: npm
