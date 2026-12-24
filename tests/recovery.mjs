@@ -313,7 +313,7 @@ async function tcpProxy(host, port) {
 }
 
 /**
- * 테스트가 의도해서 프로세스 하나를 끈다 (예기치 않은 종료로 세지 않는다).
+ * 테스트가 의도해서 프로세스 하나를 강제 종료한다 (예기치 않은 종료로 세지 않는다). Windows의 kill()은 원래 강제 종료지만 Linux는 SIGTERM이라 정상 종료 훅이 돈다 — OS와 무관하게 SIGKILL로 둔다.
  * @param id 인스턴스 ID
  * @returns 없음
  */
@@ -322,7 +322,7 @@ function stopProcess(id) {
     if (!p)
         return;
     p.stopping = true;
-    p.kill();
+    p.kill('SIGKILL');
     workers.delete(id);
 }
 
@@ -1652,7 +1652,7 @@ async function runUntilExit(kind, id, env, ms = 20000) {
     const p = spawn(process.execPath, [`dist/${kind}.js`], { stdio: 'ignore', env: { ...process.env, INSTANCE_ID: id, ...env } });
     return await new Promise((ok) => {
         const t = setTimeout(() => {
-            p.kill();
+            p.kill('SIGKILL');
             ok(null);
         }, ms);
         p.on('exit', (code) => {
