@@ -12,7 +12,7 @@ MySQL을 어떤 조건으로 준비해야 하는지에 대한 설명이다.
 | 항목 | 버전 |
 |---|---|
 | Node.js | 22 이상 — `process.loadEnvFile`(네이티브 `.env` 로딩)을 쓴다 |
-| MySQL | 8.4 |
+| MySQL | 8.4 — TLS가 켜져 있어야 한다(기본값, 인증서 자동 생성). 앱은 항상 TLS로 접속한다([D-86](02_DECISIONS.md#d-86)) |
 | Redis | 7.4 — 순위 반영과 조회에 필요하다. 없어도 API는 뜨고 제출은 MySQL에 저장된다. `maxmemory-policy noeviction`으로 두고, `maxmemory`는 진행 중인 시즌 키 합 + 가장 큰 시즌 하나 이상으로 잡는다([01_DESIGN 1.7](01_DESIGN.md#s-1-7)). 로컬도 같다 — 재구축 중 축출되면 순위표가 조용히 빈다 |
 | Git | 최신 버전 |
 

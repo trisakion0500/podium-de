@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import mysql from 'mysql2/promise';
 import type { Pool, PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { ApiResult } from './codes.js';
@@ -60,6 +61,7 @@ function noteDbState(db: object, err?: unknown): void {
  * @modified 2026-10-10 trisakion 시간대 원칙 주석 갱신 (D-66)
  * @modified 2026-10-14 trisakion 연결 상태 로그용 대상 DB 등록
  * @modified 2026-10-16 trisakion 대기열 상한, 호출 제한 시간 인자 추가
+ * @modified 2026-12-24 trisakion 항상 TLS로 접속 (mysql2 3.27부터 비TLS caching_sha2_password 전체 인증의 공개키 조회 차단)
  */
 export function createPool(account: DbAccount, target: DbTarget = 'MAIN', queryTimeoutMs = 0): Pool {
     const db = target === 'MAIN' ? config.db : config.logDb;
@@ -74,6 +76,9 @@ export function createPool(account: DbAccount, target: DbTarget = 'MAIN', queryT
         timezone: 'Z',
         // score_max는 2^53 이하(01_DESIGN 2.4)라 number로 정확히 표현된다. 그 이상만 문자열로 받는다.
         supportBigNumbers: true,
+        // 항상 TLS. 비TLS에서 caching_sha2_password 전체 인증(서버 재기동 뒤 첫 접속)은 공개키 조회가 필요한데 mysql2 3.27부터 막혀 있다.
+        // CA를 주면 체인을 검증한다(호스트명은 보지 않음). CA 없이는 루프백 호스트만 허용되고(config) 암호화만 한다.
+        ssl: db.sslCa ? { ca: readFileSync(db.sslCa) } : { rejectUnauthorized: false },
     });
     // 'connection' 이벤트는 새 커넥션의 첫 쿼리보다 먼저 큐에 들어가므로 이후 모든 쿼리에 적용된다.
     // 이벤트 인자는 실제로 콜백형 커넥션이라 타입이 맞는 내부 풀(pool.pool)에 건다.
