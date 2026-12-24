@@ -1,5 +1,7 @@
 # podium-de (Podium DE)
 
+[![CI](https://github.com/trisakion0500/podium-de/actions/workflows/ci.yml/badge.svg)](https://github.com/trisakion0500/podium-de/actions/workflows/ci.yml)
+
 > 게임 프로젝트에 시즌 기반 랭킹·정산·보상 전달을 제공하는 싱글테넌트(Dedicated Edition)
 > 랭킹 플랫폼 — MySQL 원장 + Redis 투영 구조를 실제로 부딪혀 보기 위한 포트폴리오 프로젝트
 
@@ -13,7 +15,7 @@
 
 - **핵심 기술**: Node.js 22 + TypeScript · MySQL 8.4(모든 DB 로직은 Stored Procedure,
   LIST COLUMNS 파티션) · Redis 7.4(실시간 순위표, MySQL의 투영)
-- **정량 현황**: 1차 범위 7단계(운영 웹)까지 완료. 로컬 PC 1대 기준 API 1대당 제출 1,500건/초 안정, 피크 2,300건/초는 API 2대로 처리 ([06_LOAD_TEST](docs/06_LOAD_TEST.md))
+- **정량 현황**: 1차 범위 7단계(운영 웹)까지 완료. 회귀 테스트 202/202 통과(2026-12-24, CI). 로컬 PC 1대 기준 API 1대당 제출 1,500건/초 안정, 피크 2,300건/초는 API 2대로 처리 ([06_LOAD_TEST](docs/06_LOAD_TEST.md))
 - **기술적 강조점**: 시즌 단위 파티션 EXCHANGE 아카이브 · composite score 동점 처리 ·
   동기화 시각 차분 리컨실러 기반 자가 복구 · 동적 SQL을 `SP_EXEC_DDL` 하나로 격리
 
@@ -277,6 +279,7 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
   - ✅ 검수·전달 — 작업 대기 시즌, 검수 목록, 보류·해제·조기 확정, 강제 종료(사유), 확정 전 예상 보상 공백 표시 ([D-69](docs/02_DECISIONS.md#d-69))
   - ✅ 제재 — 랭킹별 목록(시즌·멤버 검색)·등록·해제, 검수 대상에서 시즌·멤버를 채워 바로 등록 ([D-75](docs/02_DECISIONS.md#d-75), [D-78](docs/02_DECISIONS.md#d-78))
   - ✅ 계정·감사 로그 — 계정 목록·생성·수정(바꾼 칸만)·비밀번호 초기화·잠금 해제(초기 비밀번호는 한 번만 표시), 감사 로그 조회(실행자·조작 검색, 변경 전·후 펼쳐 보기) ([D-74](docs/02_DECISIONS.md#d-74))
+- ✅ CI (GitHub Actions) — PR·main push마다 빌드, 테스트 항목 문서 일치, 빈 DB에 migrate, 회귀 테스트 전체 1회(`npm test`). MySQL 8.4.9·Redis 7.4.10, 앱(EXECUTE만)·migrate 계정 분리, 비밀번호는 실행마다 생성. 부하 테스트·스크린샷은 제외
 
 ---
 
@@ -286,6 +289,7 @@ MySQL에 `podium_de`, `podium_de_log` 스키마와 두 계정(migrate, 앱)을 �
   밖이다. 목록: [01_DESIGN 12.2](docs/01_DESIGN.md#s-12-2)
 - **처리량은 단일 장비 측정치** — 로컬 PC 한 대에서 API 2개로 피크 추정치(2,300건/초)를
   처리했다. DB·Redis·API를 분리한 환경의 상한은 미측정이다.
+  CI(공유 러너)의 실행 시간은 성능 수치로 쓰지 않는다.
   결과: [06_LOAD_TEST](docs/06_LOAD_TEST.md), 근거: [D-02](docs/02_DECISIONS.md#d-02)
 - **DB 변경 배포는 점검 시간이 필요하다** — 테이블·SP 변경이 있으면 전체 중지 → migrate →
   기동으로 배포한다. 점검 없이 상시 운영하는 게임을 지원하려면 무중단 마이그레이션을 검토한

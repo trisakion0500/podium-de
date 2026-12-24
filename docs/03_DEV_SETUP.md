@@ -183,6 +183,7 @@ API·워커·관리 API는 기동 시 DB 스키마가 패키지와 같은지 확
 | --- | --- | --- |
 | 전체 3회 (커밋 전) | `Remove-Item Env:ONLY -ErrorAction Ignore; node tests/recovery.mjs` | 약 3분 40초 (3회 약 11분) |
 | 전체 1회 | `Remove-Item Env:ONLY -ErrorAction Ignore; node tests/recovery.mjs 1` | 약 3분 40초 |
+| 전체 1회 (CI와 같음) | `npm test` | 약 3분 40초 |
 | 복구 시나리오 (S) | `$env:ONLY='복구'; node tests/recovery.mjs 1` | 49초 |
 | 락 대기 제한 (L) | `$env:ONLY='락 대기'; node tests/recovery.mjs 1` | 6초 |
 | API 경유 (A) | `$env:ONLY='API 경유'; node tests/recovery.mjs 1` | 6초 |

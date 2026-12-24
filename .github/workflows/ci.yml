@@ -30,7 +30,7 @@ jobs:
   test:
     name: 빌드/회귀 테스트
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
