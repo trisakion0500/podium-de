@@ -10,7 +10,7 @@
     "repository": {
       "url": "https://github.com/trisakion0500/podium-de.git",
       "provider": "github",
-      "revision": "72f7803e9620a77fb07c8ab560af7f64dda730dc"
+      "revision": "98d680f714f81d359a6de6328dbb16cb4cef8fc5"
     }
   },
   "components": [
@@ -27,13 +27,13 @@
     { "id": "redis", "type": "database", "label": "Redis", "sublabel": "실시간 순위 (MySQL의 투영)", "pos": [300, 40], "size": [770, 64],
       "sources": [{ "path": "src/core/redis.ts", "line": 139, "label": "createRedis" }] },
     { "id": "main", "type": "database", "label": "MySQL 메인 DB", "sublabel": "원장 · 모든 로직은 SP", "pos": [300, 420], "size": [480, 64],
-      "sources": [{ "path": "src/core/bootstrap.ts", "line": 24, "label": "메인 풀" }, { "path": "src/core/db.ts", "line": 64, "end_line": 65, "label": "MAIN·LOG 선택" }] },
+      "sources": [{ "path": "src/core/bootstrap.ts", "line": 24, "label": "메인 풀" }, { "path": "src/core/db.ts", "line": 67, "label": "MAIN·LOG 선택" }, { "path": "src/core/db.ts", "line": 79, "end_line": 81, "label": "항상 TLS" }] },
     { "id": "logdb", "type": "database", "label": "MySQL 로그 DB", "sublabel": "제출 이력 · 감사 로그", "pos": [880, 420], "size": [190, 64],
-      "sources": [{ "path": "src/core/db.ts", "line": 64, "end_line": 65, "label": "MAIN·LOG 선택" }, { "path": "src/admin.ts", "line": 22, "end_line": 24, "label": "감사 로그 전용 풀" }] }
+      "sources": [{ "path": "src/core/db.ts", "line": 67, "label": "MAIN·LOG 선택" }, { "path": "src/admin.ts", "line": 22, "end_line": 24, "label": "감사 로그 전용 풀" }] }
   ],
   "boundaries": [
     { "kind": "region", "label": "Node.js 프로세스 (pm2)", "wraps": ["api", "worker", "admin"] },
-    { "kind": "region", "label": "MySQL 8.4", "wraps": ["main", "logdb"] }
+    { "kind": "region", "label": "MySQL", "wraps": ["main", "logdb"] }
   ],
   "connections": [
     { "id": "game-api", "from": "game", "to": "api", "label": "제출·조회·보상 ack", "variant": "emphasis" },
@@ -50,7 +50,7 @@
   ],
   "cards": [
     { "dot": "emerald", "title": "원장과 투영", "items": ["MySQL이 원장, Redis는 투영이라 언제든 재구축한다 (01_DESIGN 1.5)", "워커 리컨실러가 이격을 찾아 Redis를 맞춘다 (6.2)"] },
-    { "dot": "cyan", "title": "프로세스 분리", "items": ["관리 API는 S2S API와 다른 프로세스·포트 (D-74)", "운영 웹은 관리 API가 같은 출처로 제공 (D-85)", "로그 DB는 전용 풀로 쓴다 (D-48)"] },
+    { "dot": "cyan", "title": "프로세스 분리", "items": ["관리 API는 S2S API와 다른 프로세스·포트 (D-74)", "운영 웹은 관리 API가 같은 출처로 제공 (D-85)", "로그 DB는 전용 풀로 쓴다 (D-48)", "MySQL 접속은 항상 TLS, 루프백 밖 호스트는 CA 필수 (D-86)"] },
     { "dot": "rose", "title": "보상 전달", "items": ["게임 서버가 보상 목록을 가져가고 ack한다 (7.7)", "DB 변경은 npm run migrate로만 한다"] }
   ]
 }
