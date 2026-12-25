@@ -1620,6 +1620,8 @@ GET_LOCK('podium:migrate') → 하트비트 검사 → 역행 검사 → 적용 
 
 배포 단위는 빌드된 tarball(`npm run package`)이고, 서버에서는 빌드하지 않는다 ([D-84](02_DECISIONS.md#d-84)).
 
+앱의 MySQL 접속(메인·로그 DB)은 항상 TLS다. 호스트가 루프백이 아니면 `DB_SSL_CA`·`DB_LOG_SSL_CA`에 CA 인증서 경로가 있어야 기동하고, 루프백은 CA 없이 암호화만 한다 ([D-86](02_DECISIONS.md#d-86)).
+
 | 배포 유형 | 방식 |
 | --- | --- |
 | DB 변경 없음 (앱 코드만) | 롤링 무중단 |
