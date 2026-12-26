@@ -30,7 +30,7 @@
 OPEN(제출 받음) → 시즌 종료 → 정산(가순위) → REVIEW(검수 기간) → 확정 → DELIVERING(게임 서버가 보상을 가져감) → SETTLED(끝)
 ```
 
-상태별 설명과 전이 조건은 [시즌 상태 다이어그램](diagrams/season-status.html)과 [01_DESIGN 7](01_DESIGN.md#s-7)에 있습니다.
+상태별 설명과 전이 조건은 [시즌 상태 다이어그램](https://trisakion0500.github.io/podium-de/diagrams/season-status.html)과 [01_DESIGN 7](01_DESIGN.md#s-7)에 있습니다.
 
 ## 2. 시작하기
 
