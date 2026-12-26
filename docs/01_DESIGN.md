@@ -27,7 +27,7 @@
 | MySQL | 8.4 | 원장. 모든 DB 로직은 Stored Procedure |
 | Redis | 7.4 | 실시간 랭킹 (MySQL의 투영) |
 
-프로세스(S2S API, 워커, 관리 API+운영 웹)와 저장소(Redis, MySQL 메인·로그 DB)의 archify 다이어그램: [diagrams/architecture.html](diagrams/architecture.html) (브라우저에서 열기, 원본 `diagrams/architecture.json`). 프로세스나 저장소 연결을 바꾸면 이 그림도 고친다.
+프로세스(S2S API, 워커, 관리 API+운영 웹)와 저장소(Redis, MySQL 메인·로그 DB)의 archify 다이어그램: [diagrams/architecture.html](https://trisakion0500.github.io/podium-de/diagrams/architecture.html) (브라우저에서 열기, 원본 `diagrams/architecture.json`). 프로세스나 저장소 연결을 바꾸면 이 그림도 고친다.
 
 ### <a id="s-1-4"></a>1.4 명명 규칙
 
@@ -339,7 +339,7 @@ SCHEDULED ──start_at──▶ OPEN ──end_at──▶ CLOSED ──settle
   ──▶ REVIEW ──review_until (검수 보류 없음)──▶ FINALIZING ──▶ DELIVERING ──▶ SETTLED
 ```
 
-시즌 상태 전이의 archify 다이어그램(workflow 형식, 전이 주체별 레인과 예외 경로): [diagrams/season-status.html](diagrams/season-status.html) (브라우저에서 열기, 원본 `diagrams/season-status.json`). 상태나 전이 조건을 바꾸면 이 그림도 고친다.
+시즌 상태 전이의 archify 다이어그램(workflow 형식, 전이 주체별 레인과 예외 경로): [diagrams/season-status.html](https://trisakion0500.github.io/podium-de/diagrams/season-status.html) (브라우저에서 열기, 원본 `diagrams/season-status.json`). 상태나 전이 조건을 바꾸면 이 그림도 고친다.
 
 | 상태 | 내용 |
 | --- | --- |

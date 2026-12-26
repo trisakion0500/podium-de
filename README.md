@@ -5,6 +5,8 @@
 > 게임 프로젝트에 시즌 기반 랭킹·정산·보상 전달을 제공하는 싱글테넌트(Dedicated Edition)
 > 랭킹 플랫폼 — MySQL 원장 + Redis 투영 구조를 실제로 부딪혀 보기 위한 포트폴리오 프로젝트
 
+다이어그램(아키텍처·스코어 제출·시즌 상태·시즌 데이터): <https://trisakion0500.github.io/podium-de/diagrams/>
+
 ---
 
 ## 요약
