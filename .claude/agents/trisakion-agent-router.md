@@ -34,6 +34,7 @@ model: haiku
 - diff 안에 `CREATE TABLE`이 새로 보이거나, 기존 테이블 정의 파일에서 컬럼 추가/타입 변경/인덱스·FK 변경이 보이는 경우 → `trisakion-table-convention-validator` 후보
 - 트랜잭션 안에서 여러 테이블에 접근하는 SP 변경(`START TRANSACTION`~`COMMIT` 사이에 서로 다른 테이블을 대상으로 한 `UPDATE`/`INSERT`/`SELECT ... FOR UPDATE`가 둘 이상 보이는 경우) → `trisakion-table-lock-order-auditor` 후보
 - 재고 차감, 카운터 증감, 포인트/잔액 갱신, 상태값 전이(status/state 컬럼 갱신) 등 동시성이 걸릴 법한 쓰기 로직 변경 → `trisakion-race-condition-checker` 후보
+- 메모리 캐시·설정·기획 데이터의 reload/교체 로직 변경(공유 객체 필드를 연달아 대입하는 코드, 그 데이터를 여러 번 나눠 꺼내 쓰는 코드 등) → `trisakion-race-condition-checker` 후보
 - 크론/스케줄 등록, 워커/폴링 프로세스, `SIGTERM`/`SIGINT` 종료 훅, 파일 로거 설정 등 배치·프로세스 라이프사이클 관련 파일 → `trisakion-batch-lifecycle-auditor` 후보
 - 인증/인가 미들웨어, API Key/서명 검증, 쿠키 설정, 에러 응답 핸들러, 마스킹/민감정보 처리 코드 → `trisakion-security-audit-agent` 후보
 
