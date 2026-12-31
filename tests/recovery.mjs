@@ -1294,14 +1294,23 @@ async function deliveryScenarios() {
     // 남은 f3 f5까지 ack → 워커 첫 주기에 두 시즌 SETTLED
     await call(`${s}/rewards/ack`, rewardKey, { memberIds: ['f3', 'f5'] });
     const early = await callSp(A, 'SP_UPDATE_SEASON_SETTLED', [IDS.dlvReview, 1]);
-    startWorker('t9');
-    const settled = await until(async () => {
-        const rows = await q('SELECT status, settled_at FROM ranking_season WHERE ranking_id IN (?) AND season_no = 1', [[IDS.dlv, IDS.dlvEmpty]]);
-        return rows.length === 2 && rows.every((r) => r.status === 8 && r.settled_at !== null);
-    }, 30000);
-    const after = await call(`${s}/rewards/ack`, rewardKey, { memberIds: ['f0'] });
+    // t9의 백업 분리 잡이 첫 주기에 SETTLED 시즌을 분리하면 뒤 ack가 notApplied가 된다(7.7, V11이 따로 검사). 분리 락을 테스트가 쥔다
+    const holder = await A.getConnection();
+    let got, settled, after;
+    try {
+        [[{ got }]] = await holder.query("SELECT GET_LOCK('podium:archive', 10) got");
+        startWorker('t9');
+        settled = await until(async () => {
+            const rows = await q('SELECT status, settled_at FROM ranking_season WHERE ranking_id IN (?) AND season_no = 1', [[IDS.dlv, IDS.dlvEmpty]]);
+            return rows.length === 2 && rows.every((r) => r.status === 8 && r.settled_at !== null);
+        }, 30000);
+        after = await call(`${s}/rewards/ack`, rewardKey, { memberIds: ['f0'] });
+    } finally {
+        await holder.query("SELECT RELEASE_LOCK('podium:archive')");
+        holder.release();
+    }
     check('R7 남은 대상 0 → 워커가 SETTLED (빈 시즌 포함), SETTLED 뒤 ack 재시도 성공, 확정 전 시즌 전이 1003',
-        settled >= 0 && after.result === 0 && notApplied(after) === '' && early.result === 1003, `(${settled}ms, ${early.result})`);
+        got === 1 && settled >= 0 && after.result === 0 && notApplied(after) === '' && early.result === 1003, `(${settled}ms, ${early.result}, lock ${got})`);
 
     // 경고 판정 (createDeliveryWatch): 정체 1회, 변화 시 해소, 사라진 시즌은 잊음, 적체 시작·해소 각 1회
     const w = createDeliveryWatch(1000, 2);
