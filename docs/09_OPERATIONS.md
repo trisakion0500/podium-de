@@ -82,7 +82,7 @@ Remove-Item $t -Recurse -Force
 | `Push-Location $t` | 임시 폴더로 이동한다. 끝나면 `Pop-Location`으로 저장소로 돌아온다 | 저장소의 `node_modules`나 `.env`를 쓰지 않는다 |
 | `npm ci --omit=dev --ignore-scripts` | lock 파일에 적힌 버전 그대로 운영 의존성만 설치한다. `prepare`(husky) 같은 설치 스크립트는 실행하지 않는다 | lock 파일과 `package.json`이 맞는다(어긋나면 실패). 서버에 husky가 없어도 설치된다 |
 | `Test-Path node_modules\typescript` | 개발 의존성이 있는지 본다 | `False`여야 한다. `True`면 `--omit=dev`가 빠졌거나 의존성 분류가 잘못되었다 |
-| `npm audit --omit=dev` | 설치된 운영 의존성의 알려진 취약점을 조회한다 | `found 0 vulnerabilities`. 나오면 갱신 여부를 정한 뒤 배포한다 |
+| `npm audit --omit=dev` | 설치된 운영 의존성의 알려진 취약점을 조회한다 | [SECURITY.md](../SECURITY.md)에 적힌 항목만 나오면 통과다. 거기에 없는 경고가 나오면 갱신 여부를 정한 뒤 배포한다 |
 | `Remove-Item $t ...` | 임시 폴더를 지운다 | — |
 
 이 확인은 설치까지만 본다. migrate와 기동은 회귀 테스트가 확인한다.
