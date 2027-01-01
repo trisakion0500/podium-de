@@ -169,6 +169,7 @@ API, 워커, 관리 API는 같은 코드베이스의 별도 엔트리다. 테이
 | [08_TEST_CASES.md](docs/08_TEST_CASES.md) | 회귀 테스트 항목 번호별 설명 (tests/cases-doc.mjs가 생성) |
 | [09_OPERATIONS.md](docs/09_OPERATIONS.md) | 운영·배포 (프로세스와 대수, 패키지와 설치, 중단 패치·롤링, upgrade, migrate 거부 대응, 마이그레이션 규칙) |
 | [10_GUIDE.md](docs/10_GUIDE.md) | 사용 가이드 — 운영 웹 화면별 사용법(스크린샷), 게임 서버 연동 안내·체크리스트 |
+| [SECURITY.md](SECURITY.md) | 보안 — 의존성 취약점 점검 방식, 조치하지 않은 알려진 취약점과 이유 |
 
 ---
 
